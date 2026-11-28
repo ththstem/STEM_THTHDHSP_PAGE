@@ -1,9 +1,9 @@
-<!-- điên mất thoi - feri - 28.11.2026 -->
+<!-- đin mất thoi 28112026 14:10 -->
 <!DOCTYPE html>
 <html lang="vi" data-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>STEM Club | Experimental High School HCMUE</title>
 
     <!-- FAVICON -->
@@ -90,6 +90,7 @@
             overflow-x: hidden;
             position: relative;
             transition: background-color .25s, color .25s;
+            -webkit-text-size-adjust: 100%;
         }
         .brand-font { font-family: 'Fraunces', serif; font-style: italic; font-weight: 800; }
         .accent { color: var(--accent); }
@@ -108,26 +109,28 @@
         }
         .nav-link {
             color: var(--nav-text);
-            padding: .5rem .85rem;
+            padding: .45rem .7rem;
             border-radius: .6rem;
-            font-size: .95rem; font-weight: 500;
+            font-size: .875rem; font-weight: 500;
             transition: color .2s, background .2s;
-            display: inline-flex; align-items: center; gap: .5rem;
+            display: inline-flex; align-items: center; gap: .45rem;
+            white-space: nowrap; flex-shrink: 0;
         }
+        @media (min-width: 1280px) { .nav-link { font-size: .95rem; padding: .5rem .85rem; } }
         .nav-link:hover { color: var(--nav-strong); }
         .nav-link.active { color: var(--nav-accent); background: var(--nav-line); }
         .nav-btn {
             color: var(--nav-strong);
             border: 1px solid var(--nav-line);
-            padding: .55rem 1rem;
+            padding: .5rem .8rem;
             border-radius: .6rem;
-            font-size: .9rem; font-weight: 600;
+            font-size: .875rem; font-weight: 600;
             display: inline-flex; align-items: center; gap: .45rem;
-            transition: background .2s;
+            transition: background .2s; white-space: nowrap;
         }
         .nav-btn:hover { background: var(--nav-line); }
         .nav-icon-btn {
-            width: 2.4rem; height: 2.4rem;
+            min-width: 2.4rem; height: 2.4rem;
             display: inline-flex; align-items: center; justify-content: center;
             color: var(--nav-strong);
             border: 1px solid var(--nav-line);
@@ -136,21 +139,24 @@
             transition: background .2s;
         }
         .nav-icon-btn:hover { background: var(--nav-line); }
+        .auth-text { display: none; }
+        @media (min-width: 640px) and (max-width: 1023px) { .auth-text { display: inline; } }
+        @media (min-width: 1280px) { .auth-text { display: inline; } }
 
         /* HERO / TYPO */
-        .hero-title { font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: var(--on-bg); }
+        .hero-title { font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: var(--on-bg); overflow-wrap: anywhere; }
         .hero-soft { color: var(--on-bg-soft); }
         .section-title { color: var(--on-bg); }
         .btn-light {
             background: var(--hero-btn-bg); color: var(--hero-btn-text); font-weight: 600;
-            border-radius: .5rem; padding: .95rem 1.6rem; font-size: 1rem;
+            border-radius: .5rem; padding: .85rem 1.4rem; font-size: .95rem;
             display: inline-flex; align-items: center; gap: .6rem;
             transition: transform .2s, box-shadow .2s;
         }
         .btn-light:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
         .btn-outline {
             border: 1px solid var(--on-bg-line); color: var(--on-bg); font-weight: 600;
-            border-radius: .5rem; padding: .95rem 1.6rem; font-size: 1rem;
+            border-radius: .5rem; padding: .85rem 1.4rem; font-size: .95rem;
             display: inline-flex; align-items: center; gap: .6rem;
             transition: background .2s;
         }
@@ -163,8 +169,14 @@
         }
         .arrow-btn:hover { background: var(--on-bg-line); }
         .stat-row { border-top: 1px solid var(--on-bg-line); }
-        .stat-num { font-size: 3rem; font-weight: 600; line-height: 1; color: var(--on-bg); }
-        .stat-lbl { color: var(--on-bg-soft); font-size: 1.05rem; margin-top: .6rem; }
+        .stat-num { font-size: 2.5rem; font-weight: 600; line-height: 1; color: var(--on-bg); }
+        .stat-lbl { color: var(--on-bg-soft); font-size: 1rem; margin-top: .6rem; }
+        @media (min-width: 768px) { .stat-num { font-size: 3rem; } .stat-lbl { font-size: 1.05rem; } }
+
+        .hero-img {
+            display: block; width: 100%; height: auto; max-height: 26rem; min-height: 12rem;
+            object-fit: cover; border-radius: .75rem; background: var(--field);
+        }
 
         /* CARDS & FORMS */
         .card-bg {
@@ -183,11 +195,12 @@
             border: 1px solid var(--line);
             color: var(--ink);
             border-radius: .75rem;
-            padding: .6rem 1rem;
-            font-size: .875rem;
+            padding: .65rem 1rem;
+            font-size: 16px; /* tránh iOS tự zoom khi focus */
             outline: none;
             transition: border-color .2s;
         }
+        @media (min-width: 768px) { .field { font-size: .875rem; } }
         .field:focus { border-color: #A35139; }
         .field::placeholder { color: #8d95a3; }
         .btn-primary {
@@ -196,6 +209,7 @@
             transition: transform .2s, opacity .2s;
         }
         .btn-primary:hover { transform: scale(1.02); opacity: .92; }
+        .btn-primary:disabled { opacity: .6; cursor: not-allowed; transform: none; }
         .btn-ghost {
             background: transparent; color: var(--ink);
             border: 1px solid var(--line);
@@ -203,8 +217,6 @@
             transition: background .2s;
         }
         .btn-ghost:hover { background: rgba(27,38,50,.07); }
-        .btn-flame { background: #FFB162; color: #1B2632; font-weight: 600; transition: transform .2s, opacity .2s; }
-        .btn-flame:hover { transform: scale(1.02); opacity: .92; }
         .tag-stem { background: #FFB162; color: #1B2632; }
         .tag-sp { background: #A35139; color: #EEE9DF; }
         .file-input::file-selector-button {
@@ -216,9 +228,115 @@
         .footer-bg { background: var(--nav); color: var(--nav-text); border-top: 1px solid var(--nav-line); }
         .footer-bg a:hover { color: var(--nav-strong); }
 
+        /* ====== TRANG BÀI VIẾT ====== */
+        .post-layout { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+        @media (min-width: 1024px) {
+            .post-layout { grid-template-columns: minmax(0, 1fr) 20rem; gap: 2rem; align-items: start; }
+            .post-aside-inner { position: sticky; top: 5.5rem; }
+        }
+        .meta-chip {
+            display: inline-flex; align-items: center; gap: .4rem;
+            font-size: .75rem; font-weight: 600; color: var(--on-bg-soft);
+            border: 1px solid var(--on-bg-line); border-radius: 9999px; padding: .3rem .7rem;
+        }
+        .post-title { overflow-wrap: anywhere; word-break: break-word; }
+        .post-cover {
+            position: relative; display: block; width: 100%; padding: 0;
+            border-radius: 1rem; overflow: hidden; background: var(--field);
+            border: 1px solid var(--line); box-shadow: var(--shadow);
+            aspect-ratio: 4 / 3; cursor: zoom-in;
+        }
+        @media (min-width: 640px)  { .post-cover { aspect-ratio: 16 / 9; } }
+        @media (min-width: 1024px) { .post-cover { aspect-ratio: 2 / 1; max-height: 32rem; } }
+        .post-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+        .post-cover:hover img { transform: scale(1.03); }
+        .photo-count {
+            position: absolute; right: .75rem; bottom: .75rem;
+            background: rgba(27,38,50,.85); color: #EEE9DF;
+            font-size: .75rem; font-weight: 600; padding: .35rem .75rem; border-radius: 9999px;
+            display: inline-flex; gap: .4rem; align-items: center;
+        }
+        .post-lead {
+            border-left: 4px solid #FFB162; padding: .25rem 0 .25rem 1rem;
+            font-size: 1.05rem; line-height: 1.7; font-weight: 500; font-style: italic;
+            overflow-wrap: anywhere;
+        }
+        [data-theme="light"] .post-lead { border-left-color: #A35139; }
+        .post-body { font-size: 1rem; line-height: 1.85; white-space: pre-line; overflow-wrap: anywhere; word-break: break-word; }
+        @media (min-width: 640px) { .post-body { font-size: 1.0625rem; } }
+        .post-body a, .post-link { color: var(--link); text-decoration: underline; font-weight: 600; }
+        .post-hr { border: 0; border-top: 1px solid var(--line); margin: 1.1rem 0; }
+        .gal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+        .gal-item {
+            position: relative; overflow: hidden; border-radius: .9rem; padding: 0;
+            border: 1px solid var(--line); background: var(--field);
+            aspect-ratio: 4 / 3; cursor: zoom-in;
+        }
+        .gal-item.wide { grid-column: span 2; aspect-ratio: 16 / 9; }
+        .gal-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+        .gal-item:hover img { transform: scale(1.05); }
+        .info-row {
+            display: flex; justify-content: space-between; align-items: center; gap: .75rem;
+            padding: .65rem 0; border-bottom: 1px solid var(--line); font-size: .85rem;
+        }
+        .info-row:last-child { border-bottom: 0; }
+        .info-row dt { color: var(--ink-soft); display: flex; gap: .5rem; align-items: center; }
+        .info-row dd { font-weight: 600; text-align: right; }
+        .more-item {
+            display: flex; gap: .75rem; align-items: center; width: 100%; text-align: left;
+            padding: .5rem; border-radius: .75rem; transition: background .2s;
+        }
+        .more-item:hover { background: rgba(27,38,50,.07); }
+        .more-item img { width: 3.5rem; height: 3.5rem; border-radius: .6rem; object-fit: cover; flex: none; background: var(--field); }
+        .arrow-chip {
+            flex: none; width: 2.25rem; height: 2.25rem; border-radius: .6rem;
+            background: var(--btn); color: var(--btn-text);
+            display: inline-flex; align-items: center; justify-content: center; font-size: .75rem;
+        }
+
+        /* ====== LIGHTBOX ====== */
+        #lightbox { touch-action: pan-y; }
+        .lb-btn {
+            position: absolute; width: 2.75rem; height: 2.75rem; border-radius: 9999px;
+            background: rgba(238,233,223,.14); color: #EEE9DF;
+            display: flex; align-items: center; justify-content: center;
+            border: 1px solid rgba(238,233,223,.25); z-index: 2;
+        }
+        .lb-btn:hover { background: rgba(238,233,223,.28); }
+        #lightbox-img { max-width: 100%; max-height: calc(100vh - 6rem); object-fit: contain; border-radius: .75rem; }
+
+        /* ====== LIÊN HỆ ====== */
+        .contact-head { display: grid; gap: 1.5rem; }
+        @media (min-width: 1024px) { .contact-head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
+        .contact-layout { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+        @media (min-width: 1024px) { .contact-layout { grid-template-columns: minmax(0, 1fr) 22rem; gap: 2rem; align-items: start; } }
+        .topic-grid { display: grid; gap: .6rem; grid-template-columns: minmax(0, 1fr); }
+        @media (min-width: 640px) { .topic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        .topic-btn {
+            display: block; text-align: left; border: 1px solid var(--line); background: var(--field);
+            border-radius: .75rem; padding: .75rem .9rem; cursor: pointer; transition: all .2s; position: relative;
+        }
+        .topic-btn:hover { border-color: #A35139; }
+        .topic-btn:focus-within { outline: 2px solid #A35139; outline-offset: 2px; }
+        .topic-btn.active { background: var(--chip-active-bg); color: var(--chip-active-text); border-color: var(--chip-active-bg); }
+        .topic-btn .sub { display: block; font-size: .72rem; opacity: .75; margin-top: .15rem; line-height: 1.35; }
+        .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+        .status-ok  { background: rgba(15,122,87,.12); border: 1px solid #0f7a57; color: #0b5c42; }
+        .status-err { background: rgba(163,81,57,.12); border: 1px solid #A35139; color: #7a3624; }
+
+        /* TOAST */
+        #toast {
+            position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 1rem);
+            background: #1B2632; color: #EEE9DF; padding: .6rem 1.1rem; border-radius: 9999px;
+            font-size: .85rem; font-weight: 600; opacity: 0; pointer-events: none;
+            transition: all .3s; z-index: 80; border: 1px solid rgba(238,233,223,.2);
+            max-width: calc(100vw - 2rem); text-align: center;
+        }
+        #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
         /* EFFECTS */
         .click-ripple {
-            position: absolute; border-radius: 50%;
+            position: fixed; border-radius: 50%;
             background: radial-gradient(circle, rgba(var(--accent-rgb), .75) 0%, rgba(var(--accent-rgb), .25) 50%, rgba(0,0,0,0) 80%);
             transform: scale(0);
             animation: ripple-animation 0.6s ease-out forwards;
@@ -232,6 +350,10 @@
         }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        @media (prefers-reduced-motion: reduce) {
+            .fade-in, .click-ripple { animation: none; }
+            html { scroll-behavior: auto; }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -241,18 +363,18 @@
 
     <!-- THANH ĐIỀU HƯỚNG -->
     <header class="topnav">
-        <div class="max-w-7xl mx-auto px-4 md:px-8 py-3 flex flex-col lg:flex-row justify-between items-center gap-3">
-            <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 py-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+            <div class="order-1 flex items-center gap-3 cursor-pointer min-w-0" onclick="navigateTo('home')">
                 <div class="w-10 h-10 rounded-lg p-1 flex items-center justify-center overflow-hidden shrink-0" style="background:#EEE9DF">
                     <img src="STEM_THTHDHSP_LOGO.png" alt="STEM Club Logo" class="w-full h-full object-contain" onerror="this.src='https://via.placeholder.com/150?text=STEM'">
                 </div>
-                <div class="leading-tight">
-                    <span class="brand-font text-2xl block" style="color:var(--nav-strong)">STEM Club</span>
-                    <span class="text-[10px] block" style="color:var(--nav-text)">Experimental High School HCMUE</span>
+                <div class="leading-tight min-w-0">
+                    <span class="brand-font text-xl sm:text-2xl block" style="color:var(--nav-strong)">STEM Club</span>
+                    <span class="text-[10px] block truncate" style="color:var(--nav-text)">Experimental High School HCMUE</span>
                 </div>
             </div>
 
-            <nav class="flex items-center gap-1 flex-wrap justify-center">
+            <nav class="order-3 lg:order-2 w-full lg:w-auto flex items-center gap-1 overflow-x-auto no-scrollbar lg:overflow-visible" aria-label="Main navigation">
                 <button onclick="navigateTo('home')" id="nav-home" class="nav-link active">
                     <i class="fa-solid fa-house text-xs"></i> <span data-i18n="navHome">Trang Chủ</span>
                 </button>
@@ -262,11 +384,14 @@
                 <button onclick="navigateTo('sp')" id="nav-sp" class="nav-link">
                     <i class="fa-solid fa-microchip text-xs"></i> <span data-i18n="navSp">Sản Phẩm Kỹ Thuật</span>
                 </button>
+                <button onclick="navigateTo('contact')" id="nav-contact" class="nav-link">
+                    <i class="fa-solid fa-envelope text-xs"></i> <span data-i18n="navContact">Liên Hệ</span>
+                </button>
             </nav>
 
-            <div class="flex items-center gap-2 flex-wrap justify-center">
+            <div class="order-2 lg:order-3 flex items-center gap-2">
                 <!-- NÚT SONG NGỮ -->
-                <button onclick="toggleLang()" class="nav-icon-btn" title="Language / Ngôn ngữ" style="width:auto;padding:0 .7rem;gap:.4rem;">
+                <button onclick="toggleLang()" class="nav-icon-btn" title="Language / Ngôn ngữ" style="padding:0 .7rem;gap:.4rem;">
                     <i class="fa-solid fa-globe"></i> <span id="lang-label">VI</span>
                 </button>
                 <!-- NÚT SÁNG / TỐI -->
@@ -275,14 +400,14 @@
                 </button>
                 <!-- NÚT ĐĂNG NHẬP / ĐĂNG XUẤT (trá hình) -->
                 <button id="btn-auth" onclick="toggleAdminLogin()" class="nav-btn">
-                    <i class="fa-solid fa-paper-plane" id="admin-auth-icon" style="color:#FFB162"></i> <span id="admin-auth-text">Nhắn gửi thông điệp</span>
+                    <i class="fa-solid fa-paper-plane" id="admin-auth-icon" style="color:#FFB162"></i> <span id="admin-auth-text" class="auth-text">Nhắn gửi thông điệp</span>
                 </button>
             </div>
         </div>
     </header>
 
     <!-- MAIN CONTENT -->
-    <main class="max-w-7xl mx-auto px-4 md:px-8 py-10 flex-1 w-full relative z-10">
+    <main class="max-w-7xl mx-auto px-4 md:px-8 py-6 md:py-10 flex-1 w-full relative z-10">
         <div id="app-content">
             <div class="text-center py-20 hero-soft">
                 <i class="fa-solid fa-circle-notch fa-spin text-3xl mb-3 accent"></i>
@@ -292,8 +417,8 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="footer-bg pt-14 pb-8 text-sm relative z-10 mt-12">
-        <div class="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
+    <footer class="footer-bg pt-12 pb-8 text-sm relative z-10 mt-12">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
             <div class="space-y-4">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-lg p-1 flex items-center justify-center overflow-hidden shrink-0" style="background:#EEE9DF">
@@ -312,6 +437,7 @@
                     <li><a href="#home" class="transition flex items-center gap-2"><i class="fa-solid fa-angle-right text-[10px]"></i> <span data-i18n="footHome">Trang chủ</span></a></li>
                     <li><a href="#stem" class="transition flex items-center gap-2"><i class="fa-solid fa-angle-right text-[10px]"></i> <span data-i18n="footRecent">Hoạt động Gần Đây</span></a></li>
                     <li><a href="#sp" class="transition flex items-center gap-2"><i class="fa-solid fa-angle-right text-[10px]"></i> <span data-i18n="footTech">Sản phẩm Kỹ thuật</span></a></li>
+                    <li><a href="#contact" class="transition flex items-center gap-2"><i class="fa-solid fa-angle-right text-[10px]"></i> <span data-i18n="navContact">Liên Hệ</span></a></li>
                 </ul>
             </div>
 
@@ -324,11 +450,16 @@
                         <i class="fa-solid fa-building mt-0.5"></i>
                         <span data-i18n="footAddr">280 An Dương Vương, Phường Chợ Quán, TP. HCM</span>
                     </li>
-                    <li class="flex items-center gap-2.5">
-                        <i class="fa-solid fa-envelope"></i>
-                        <a href="mailto:ththstem@hcmue.edu.vn" class="transition">ththstem@hcmue.edu.vn</a>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-envelope mt-0.5"></i>
+                        <a href="mailto:ththstem@hcmue.edu.vn" class="transition break-all">ththstem@hcmue.edu.vn</a>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-brands fa-facebook mt-0.5"></i>
+                        <a href="https://www.facebook.com/STEMthth?locale=vi_VN" target="_blank" rel="noopener noreferrer" class="transition break-all">facebook.com/STEMthth</a>
                     </li>
                 </ul>
+                <a href="#contact" class="nav-btn mt-4 !text-xs"><i class="fa-solid fa-paper-plane" style="color:#FFB162"></i> <span data-i18n="cSend">Gửi tin nhắn</span></a>
             </div>
 
             <div>
@@ -339,6 +470,9 @@
                     <a href="https://www.facebook.com/STEMthth?locale=vi_VN" target="_blank" rel="noopener noreferrer" class="nav-icon-btn" title="Facebook STEM Club">
                         <i class="fa-brands fa-facebook-f text-base"></i>
                     </a>
+                    <a href="mailto:ththstem@hcmue.edu.vn" class="nav-icon-btn" title="Email">
+                        <i class="fa-solid fa-envelope text-base"></i>
+                    </a>
                 </div>
             </div>
         </div>
@@ -348,10 +482,17 @@
         </div>
     </footer>
 
-    <!-- LIGHTBOX -->
-    <div id="lightbox" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4 backdrop-blur-md cursor-zoom-out" onclick="closeLightbox()">
-        <img id="lightbox-img" src="" class="max-w-full max-h-[90vh] rounded-2xl shadow-2xl object-contain">
+    <!-- LIGHTBOX (có nút trước/sau, phím mũi tên, vuốt) -->
+    <div id="lightbox" class="fixed inset-0 bg-black/90 z-[60] hidden flex items-center justify-center p-3 sm:p-12 backdrop-blur-md" onclick="if(event.target===this) closeLightbox()">
+        <button class="lb-btn" style="top:.75rem;right:.75rem" onclick="closeLightbox()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        <button id="lb-prev" class="lb-btn" style="left:.75rem;top:50%;transform:translateY(-50%)" onclick="stepLightbox(-1)" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+        <button id="lb-next" class="lb-btn" style="right:.75rem;top:50%;transform:translateY(-50%)" onclick="stepLightbox(1)" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+        <img id="lightbox-img" src="" alt="">
+        <div id="lb-counter" class="absolute bottom-3 left-1/2 -translate-x-1/2 text-xs font-semibold px-3 py-1 rounded-full" style="background:rgba(238,233,223,.14);color:#EEE9DF"></div>
     </div>
+
+    <!-- TOAST -->
+    <div id="toast" role="status" aria-live="polite"></div>
 
     <!-- MODAL ĐĂNG NHẬP (giao diện trá hình) -->
     <div id="admin-login-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
@@ -377,11 +518,11 @@
     </div>
 
     <!-- MODAL BÀI BÁO / DỰ ÁN -->
-    <div id="item-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
-        <div class="card-bg rounded-2xl max-w-3xl w-full p-6 md:p-8 max-h-[90vh] overflow-y-auto">
+    <div id="item-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-4 z-50">
+        <div class="card-bg rounded-2xl max-w-3xl w-full p-5 sm:p-6 md:p-8 max-h-[92vh] overflow-y-auto">
             <div class="flex justify-between items-center mb-6">
-                <h2 id="modal-title" class="text-2xl font-bold link-c">Thêm Bài Viết Mới</h2>
-                <button onclick="closeModal('item-modal')" class="muted hover:opacity-70 text-lg"><i class="fa-solid fa-xmark"></i></button>
+                <h2 id="modal-title" class="text-xl sm:text-2xl font-bold link-c">Thêm Bài Viết Mới</h2>
+                <button onclick="closeModal('item-modal')" class="muted hover:opacity-70 text-lg" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
             </div>
 
             <form id="item-form" onsubmit="handleFormSubmit(event)" class="space-y-5">
@@ -450,8 +591,8 @@
     </div>
 
     <!-- MODAL BANNER -->
-    <div id="hero-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
-        <div class="card-bg rounded-2xl max-w-xl w-full p-6 max-h-[90vh] overflow-y-auto">
+    <div id="hero-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-4 z-50">
+        <div class="card-bg rounded-2xl max-w-xl w-full p-5 sm:p-6 max-h-[92vh] overflow-y-auto">
             <h2 class="text-xl font-bold mb-4 link-c" data-i18n="hModalTitle">Chỉnh Sửa Banner Trang Chủ</h2>
             <form onsubmit="handleHeroSubmit(event)" class="space-y-4">
                 <div>
@@ -470,10 +611,7 @@
                     <label class="lbl" data-i18n="hDescEn">Mô tả tóm tắt (tiếng Anh, tùy chọn)</label>
                     <textarea id="hero-desc-en" rows="3" class="field"></textarea>
                 </div>
-                <div>
-                    <label class="lbl" data-i18n="hImgs">Danh sách URL Ảnh Slideshow (mỗi URL 1 dòng)</label>
-                    <textarea id="hero-image-urls" rows="3" class="field !text-xs" placeholder="STEM_THTHDHSP_LOGO.png"></textarea>
-                </div>
+                <p class="text-xs muted" data-i18n="hImgNote">Ảnh banner đang dùng tệp CLB.jpg (thay tệp này để đổi ảnh).</p>
                 <div class="flex justify-end gap-2 pt-2">
                     <button type="button" onclick="closeModal('hero-modal')" class="btn-ghost px-4 py-2 text-xs" data-i18n="cancel">Hủy</button>
                     <button type="submit" class="btn-primary px-5 py-2 text-xs" data-i18n="hSave">Lưu Banner</button>
@@ -484,15 +622,20 @@
 
     <!-- SCRIPT LOGIC & FIREBASE -->
     <script>
+        const LOGO = 'STEM_THTHDHSP_LOGO.png';
+        const HERO_IMAGE = 'CLB.jpg';
+        const CONTACT_EMAIL = 'ththstem@hcmue.edu.vn';
+        const CONTACT_ENDPOINT = 'https://formsubmit.co/ajax/' + CONTACT_EMAIL;
+        const FB_URL = 'https://www.facebook.com/STEMthth?locale=vi_VN';
+
         /* ================= SONG NGỮ (i18n) ================= */
         const I18N = {
             vi: {
                 pageTitle: 'STEM Club | Experimental High School HCMUE',
-                navHome: 'Trang Chủ', navStem: 'Hoạt Động & Sự Kiện', navSp: 'Sản Phẩm Kỹ Thuật',
+                navHome: 'Trang Chủ', navStem: 'Hoạt Động & Sự Kiện', navSp: 'Sản Phẩm Kỹ Thuật', navContact: 'Liên Hệ',
                 authIn: 'Nhắn gửi thông điệp', authOut: 'Chúc bạn may mắn',
                 loading: 'Đang tải dữ liệu từ Firebase...',
                 updated: 'Cập nhật:',
-                welcome: 'Chào mừng đến với STEM Club',
                 heroDefaultTitle: 'STEM Club',
                 heroDefaultDesc: 'Chào mừng bạn đến với không gian chia sẻ kiến thức, dự án kỹ thuật và các hoạt động sáng tạo của STEM Club.',
                 btnExplore: 'Khám Phá Hoạt Động', btnProducts: 'Sản Phẩm Kỹ Thuật', editBanner: 'Sửa Banner',
@@ -509,12 +652,39 @@
                 noPosts: 'Chưa có dữ liệu bài viết nào trong danh mục này.',
                 notFound: 'Bài viết không tồn tại hoặc đã bị xóa!', backHome: 'Về Trang Chủ',
                 backList: 'Quay lại danh sách', postedOn: 'Đăng ngày:',
+                pdInfo: 'Thông tin bài viết', pdCategory: 'Chuyên mục', pdDate: 'Ngày đăng', pdPhotosLbl: 'Hình ảnh',
+                pdPhotos: (n) => `${n} ảnh`, pdGallery: 'Thư viện ảnh',
+                pdShare: 'Chia sẻ bài viết', pdCopied: 'Đã sao chép liên kết', pdMore: 'Bài viết khác',
+                pdNewer: 'Bài mới hơn', pdOlder: 'Bài cũ hơn',
                 tagRecent: 'Hoạt Động Gần Đây', tagTech: 'Sản Phẩm Kỹ Thuật', tagEvent: 'Sự kiện & Workshop', tagClub: 'STEM Club',
                 footDesc: 'STEM Club trường Experimental High School HCMUE – nơi khơi nguồn đam mê sáng tạo khoa học và công nghệ dành cho học sinh.',
                 footExplore: 'Khám Phá', footHome: 'Trang chủ', footRecent: 'Hoạt động Gần Đây', footTech: 'Sản phẩm Kỹ thuật',
                 footContact: 'Liên Hệ', footAddr: '280 An Dương Vương, Phường Chợ Quán, TP. HCM',
                 footSocial: 'Mạng Xã Hội',
                 footCopy: '© 2026 STEM Club – Experimental High School HCMUE. All rights reserved.',
+                // Contact
+                cEyebrow: 'Liên hệ', cTitle: 'Nhắn tin cho STEM Club.',
+                cSub: 'Có thắc mắc, muốn hợp tác cùng CLB hay phát hiện lỗi trên website? Hãy chọn nội dung để tin nhắn đến đúng người.',
+                cEmail: 'Email', cFacebook: 'Facebook',
+                cAbout: 'Bạn cần liên hệ về việc gì?',
+                topicQ: 'Câu hỏi', topicQSub: 'Thắc mắc về CLB, hoạt động',
+                topicC: 'Hợp tác CLB', topicCSub: 'Trường học, CLB, nhà tài trợ',
+                topicB: 'Báo lỗi', topicBSub: 'Website có gì chưa đúng',
+                cName: 'Tên của bạn', cEmailLbl: 'Email để nhận phản hồi', cMsg: 'Tin nhắn', cMsgPh: 'Bạn muốn hỏi hoặc chia sẻ điều gì?',
+                cSend: 'Gửi tin nhắn', cSending: 'Đang gửi...',
+                cNote: 'Tin nhắn được gửi thẳng đến hộp thư của CLB; phản hồi sẽ gửi về email của bạn.',
+                cOk: 'Đã gửi! Cảm ơn bạn, CLB sẽ phản hồi qua email sớm nhất có thể.',
+                cFail: 'Chưa gửi được tin nhắn. Bạn vui lòng thử lại, hoặc gửi trực tiếp qua email.',
+                cFailLink: 'Mở ứng dụng email',
+                cWait: (s) => `Bạn vừa gửi tin nhắn, vui lòng đợi ${s} giây rồi thử lại.`,
+                cBadName: 'Vui lòng nhập tên của bạn.',
+                cBadEmail: 'Email chưa hợp lệ.',
+                cShort: 'Tin nhắn quá ngắn (tối thiểu 10 ký tự).',
+                cTipsTitle: 'Trước khi viết',
+                cTip1: 'Hỏi về hoạt động hoặc muốn tham gia CLB: chọn "Câu hỏi".',
+                cTip2: 'Muốn hợp tác: chọn "Hợp tác CLB" và cho biết đơn vị của bạn.',
+                cTip3: 'Báo lỗi website: cho biết trang nào và bạn đã bấm gì.',
+                // Login
                 loginTitle: 'Nhắn gửi thông điệp', loginSub: 'Hãy gõ bất kì điều gì bạn muốn',
                 loginLabel: 'Chúc bạn có một ngày vui vẻ', loginPh: 'hé lô bạn có vui hong',
                 cancel: 'Hủy', confirm: 'Xác Nhận',
@@ -528,7 +698,7 @@
                 upProcessing: (n) => `Đang tối ưu & nén ${n} ảnh...`, upDone: 'Đã xử lý ảnh thành công!',
                 hModalTitle: 'Chỉnh Sửa Banner Trang Chủ', hMain: 'Tiêu đề chính', hDesc: 'Mô tả tóm tắt',
                 hTitleEn: 'Tiêu đề chính (tiếng Anh, tùy chọn)', hDescEn: 'Mô tả tóm tắt (tiếng Anh, tùy chọn)',
-                hImgs: 'Danh sách URL Ảnh Slideshow (mỗi URL 1 dòng)', hSave: 'Lưu Banner',
+                hImgNote: 'Ảnh banner đang dùng tệp CLB.jpg (thay tệp này để đổi ảnh).', hSave: 'Lưu Banner',
                 alPostOk: '✅ Đăng bài thành công!',
                 alSaveFail: (m) => 'Lưu thất bại!\nMã lỗi: ' + m,
                 cfDel: 'Bạn có chắc chắn muốn xóa bài viết này không?',
@@ -536,11 +706,10 @@
             },
             en: {
                 pageTitle: 'STEM Club | Experimental High School HCMUE',
-                navHome: 'Home', navStem: 'Activities & Events', navSp: 'Technical Products',
+                navHome: 'Home', navStem: 'Activities & Events', navSp: 'Technical Products', navContact: 'Contact',
                 authIn: 'Send a message', authOut: 'Good luck',
                 loading: 'Loading data from Firebase...',
                 updated: 'Updated:',
-                welcome: 'Welcome to STEM Club',
                 heroDefaultTitle: 'STEM Club',
                 heroDefaultDesc: 'Welcome to a space for sharing knowledge, engineering projects and creative activities from STEM Club.',
                 btnExplore: 'Explore Activities', btnProducts: 'Technical Products', editBanner: 'Edit Banner',
@@ -557,12 +726,39 @@
                 noPosts: 'No posts in this category yet.',
                 notFound: 'This post does not exist or has been deleted!', backHome: 'Back to Home',
                 backList: 'Back to list', postedOn: 'Posted on:',
+                pdInfo: 'Post details', pdCategory: 'Category', pdDate: 'Published', pdPhotosLbl: 'Photos',
+                pdPhotos: (n) => `${n} photo${n === 1 ? '' : 's'}`, pdGallery: 'Photo gallery',
+                pdShare: 'Share this post', pdCopied: 'Link copied', pdMore: 'More posts',
+                pdNewer: 'Newer post', pdOlder: 'Older post',
                 tagRecent: 'Recent Activities', tagTech: 'Technical Products', tagEvent: 'Events & Workshops', tagClub: 'STEM Club',
                 footDesc: 'STEM Club of Experimental High School HCMUE – igniting students’ passion for science, technology and creativity.',
                 footExplore: 'Explore', footHome: 'Home', footRecent: 'Recent Activities', footTech: 'Technical Products',
                 footContact: 'Contact', footAddr: '280 An Duong Vuong, Cho Quan Ward, Ho Chi Minh City',
                 footSocial: 'Social Media',
                 footCopy: '© 2026 STEM Club – Experimental High School HCMUE. All rights reserved.',
+                // Contact
+                cEyebrow: 'Contact', cTitle: 'Write to the STEM Club team.',
+                cSub: 'Questions, collaborating with the club, or something broken on the site. Pick what it’s about so it reaches the right person.',
+                cEmail: 'Email', cFacebook: 'Facebook',
+                cAbout: 'What’s it about?',
+                topicQ: 'Questions', topicQSub: 'About the club and activities',
+                topicC: 'Collaboration', topicCSub: 'Schools, clubs, sponsors',
+                topicB: 'Report a bug', topicBSub: 'Something broken here',
+                cName: 'Your name', cEmailLbl: 'Email for the reply', cMsg: 'Message', cMsgPh: 'What would you like to know?',
+                cSend: 'Send message', cSending: 'Sending...',
+                cNote: 'Goes straight to the club’s inbox; the reply comes to your email.',
+                cOk: 'Sent! Thank you, the club will reply to your email as soon as possible.',
+                cFail: 'We couldn’t send your message. Please try again, or email us directly.',
+                cFailLink: 'Open email app',
+                cWait: (s) => `You just sent a message. Please wait ${s}s and try again.`,
+                cBadName: 'Please enter your name.',
+                cBadEmail: 'Please enter a valid email.',
+                cShort: 'Your message is too short (minimum 10 characters).',
+                cTipsTitle: 'Before you write',
+                cTip1: 'Asking about activities or joining the club? Pick “Questions”.',
+                cTip2: 'Want to work together? Pick “Collaboration” and tell us who you are.',
+                cTip3: 'Found a bug? Say which page and what you clicked.',
+                // Login
                 loginTitle: 'Send a message', loginSub: 'Type anything you want',
                 loginLabel: 'Have a nice day', loginPh: 'hello, are you happy?',
                 cancel: 'Cancel', confirm: 'Confirm',
@@ -576,7 +772,7 @@
                 upProcessing: (n) => `Optimizing & compressing ${n} image(s)...`, upDone: 'Images processed successfully!',
                 hModalTitle: 'Edit Home Banner', hMain: 'Main title', hDesc: 'Short description',
                 hTitleEn: 'Main title (English, optional)', hDescEn: 'Short description (English, optional)',
-                hImgs: 'Slideshow image URLs (one per line)', hSave: 'Save Banner',
+                hImgNote: 'The banner image uses the file CLB.jpg (replace that file to change it).', hSave: 'Save Banner',
                 alPostOk: '✅ Post published successfully!',
                 alSaveFail: (m) => 'Save failed!\nError: ' + m,
                 cfDel: 'Are you sure you want to delete this post?',
@@ -604,19 +800,59 @@
             return item[field] || '';
         }
 
-        // Dữ liệu hero mặc định cũ (để hiển thị đúng ngôn ngữ nếu chưa ai chỉnh sửa)
+        /* ---------- Tiện ích an toàn ---------- */
+        function esc(s) {
+            return String(s == null ? '' : s)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+        function asArray(v) {
+            if (Array.isArray(v)) return v;
+            if (v && typeof v === 'object') return Object.values(v);
+            return [];
+        }
+        function qid(item) { return encodeURIComponent(String(item && item.id !== undefined ? item.id : '')); }
+        function getList(category) { return (category === 'stem' || category === 'sp') ? asArray(appData[category]) : []; }
+
+        function linkify(escaped) {
+            return escaped.replace(/(https?:\/\/[^\s<]+)/g, (m) => {
+                let url = m, trail = '';
+                const mm = url.match(/[.,;:!?)\]]+$/);
+                if (mm) { trail = mm[0]; url = url.slice(0, -trail.length); }
+                return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="post-link">${url}</a>${trail}`;
+            });
+        }
+        function formatPostText(raw) {
+            const lines = esc(raw).split('\n');
+            let out = '';
+            lines.forEach((line) => {
+                if (/^\s*[-–—_=~*]{5,}\s*$/.test(line)) out += '<hr class="post-hr">';
+                else out += linkify(line) + '\n';
+            });
+            return out.trim();
+        }
+
+        // Hero mặc định cũ: nhận diện để hiển thị đúng ngôn ngữ
         const OLD_HERO = {
             title: 'CLB STEM THTH ĐHSP',
             desc: 'Chào mừng bạn đến với không gian chia sẻ kiến thức, dự án kỹ thuật và các hoạt động sáng tạo của CLB STEM THTH ĐHSP.'
         };
+        const LEGACY_HERO = {
+            title: [/^CLB STEM THTH ĐHSP$/i, /^STEM Club$/i],
+            desc: [/^Chào mừng bạn đến với không gian chia sẻ kiến thức/i]
+        };
+        function isDefaultHero(field, v) {
+            return !v || (LEGACY_HERO[field] || []).some(r => r.test(String(v).trim()));
+        }
         function heroText(hero, field, forceVi = false) {
-            if (!forceVi && lang === 'en' && hero[field + 'En']) return hero[field + 'En'];
+            const key = field === 'title' ? 'heroDefaultTitle' : 'heroDefaultDesc';
             const v = hero[field];
-            if (!v || v === OLD_HERO[field]) {
-                const saved = lang;
-                const key = field === 'title' ? 'heroDefaultTitle' : 'heroDefaultDesc';
-                return forceVi ? I18N.vi[key] : t(key);
+            if (!forceVi && lang === 'en') {
+                if (hero[field + 'En']) return hero[field + 'En'];
+                if (isDefaultHero(field, v)) return I18N.en[key];
+                return v;
             }
+            if (!v || v === OLD_HERO[field]) return I18N.vi[key];
             return v;
         }
 
@@ -647,6 +883,16 @@
             theme = theme === 'dark' ? 'light' : 'dark';
             try { localStorage.setItem('stem_theme', theme); } catch (e) {}
             applyTheme();
+        }
+
+        // --- TOAST ---
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
         }
 
         // --- 1. MOUSE CLICK RIPPLE ---
@@ -721,22 +967,22 @@
             }
             requestAnimationFrame(animateParticles);
         }
-        animateParticles();
+        if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+            animateParticles();
+        }
 
         // --- 3. BIẾN TOÀN CỤC & DỮ LIỆU MẶC ĐỊNH ---
         const ADMIN_PIN_HASH = "c6f79918cdb313adf1017aece79c61f17fb7ce934ed56a3deb0e7d1d4f1f502a";
         let isAdmin = false;
         let currentUploadedImages = [];
-        let currentSlideIndex = 0;
-        let slideInterval = null;
         let lastSync = new Date();
+        let lightboxImages = [];
+        let lightboxIndex = 0;
+        let currentPostTitle = '';
+        let contactDraft = { topic: 'question', name: '', email: '', message: '' };
 
         const defaultData = {
-            hero: {
-                title: "STEM Club",
-                desc: "",
-                images: ["STEM_THTHDHSP_LOGO.png"]
-            },
+            hero: { title: "STEM Club", desc: "", images: [HERO_IMAGE] },
             sp: [],
             stem: [],
             totalViews: 100
@@ -761,16 +1007,21 @@
 
         // --- 5. RENDER ---
         let hasRendered = false;
-        function forceRender() {
+        function currentRoute() { return window.location.hash.replace('#', '') || 'home'; }
+
+        function onDataChange() {
+            const first = !hasRendered;
             hasRendered = true;
             lastSync = new Date();
             updateAdminAuthBtnText();
+            // Trang liên hệ không phụ thuộc dữ liệu: không vẽ lại để khỏi mất nội dung đang gõ
+            if (!first && currentRoute() === 'contact') return;
             handleRouting();
         }
 
         function formatSync() {
-            const loc = lang === 'en' ? 'en-GB' : 'vi-VN';
-            return lastSync.toLocaleTimeString(loc) + ' - ' + lastSync.toLocaleDateString(loc);
+            const locale = lang === 'en' ? 'en-GB' : 'vi-VN';
+            return lastSync.toLocaleTimeString(locale) + ' - ' + lastSync.toLocaleDateString(locale);
         }
 
         function incrementTotalViewsOnVisit() {
@@ -787,18 +1038,20 @@
             db.ref('stem_club').on('value', (snapshot) => {
                 const data = snapshot.val();
                 if (data) appData = { ...defaultData, ...data };
-                forceRender();
+                appData.stem = asArray(appData.stem);
+                appData.sp = asArray(appData.sp);
+                onDataChange();
             }, (error) => {
                 console.error("Firebase read error:", error);
-                forceRender();
+                onDataChange();
             });
         } catch (err) {
             console.error("Firebase init error:", err);
-            forceRender();
+            onDataChange();
         }
 
         // Chống treo: sau 2 giây tự hiển thị web dù có lỗi mạng/Firebase
-        setTimeout(() => { if (!hasRendered) forceRender(); }, 2000);
+        setTimeout(() => { if (!hasRendered) onDataChange(); }, 2000);
 
         function renderCurrentView() { handleRouting(); }
 
@@ -808,28 +1061,30 @@
         }
 
         // --- ROUTING ---
-        window.addEventListener('hashchange', handleRouting);
+        window.addEventListener('hashchange', () => { handleRouting(); window.scrollTo(0, 0); });
 
         function navigateTo(path) { window.location.hash = path; }
 
         function handleRouting() {
             if (!hasRendered) return;
-            const hash = window.location.hash.replace('#', '') || 'home';
+            const hash = currentRoute();
             const container = document.getElementById('app-content');
+            const parts = hash.split('/');
+            const navKey = parts[0] === 'post' ? parts[1] : parts[0];
 
-            if (slideInterval) clearInterval(slideInterval);
-
-            const mainCat = hash.split('/')[0];
-            ['home', 'stem', 'sp'].forEach(tab => {
+            ['home', 'stem', 'sp', 'contact'].forEach(tab => {
                 const el = document.getElementById(`nav-${tab}`);
-                if (el) el.className = (tab === mainCat) ? 'nav-link active' : 'nav-link';
+                if (el) el.className = (tab === navKey) ? 'nav-link active' : 'nav-link';
             });
+            const act = document.getElementById('nav-' + navKey);
+            if (act && act.scrollIntoView) act.scrollIntoView({ block: 'nearest', inline: 'center' });
 
-            if (hash.startsWith('post/')) {
-                const [_, cat, id] = hash.split('/');
-                renderDetailBlogView(container, cat, id);
+            if (parts[0] === 'post') {
+                renderDetailBlogView(container, parts[1], decodeURIComponent(parts[2] || ''));
             } else if (hash === 'sp' || hash === 'stem') {
                 renderListView(container, hash);
+            } else if (hash === 'contact') {
+                renderContactView(container);
             } else {
                 renderHomeView(container);
             }
@@ -838,20 +1093,18 @@
         // --- TRANG CHỦ ---
         function renderHomeView(container) {
             const hero = appData.hero || defaultData.hero;
-            const heroImages = hero.images && hero.images.length > 0 ? hero.images : ["STEM_THTHDHSP_LOGO.png"];
-
-            const stemList = appData.stem || [];
-            const spList = appData.sp || [];
+            const stemList = getList('stem');
+            const spList = getList('sp');
             const totalViews = appData.totalViews || 100;
 
             container.innerHTML = `
-                <div class="space-y-14 fade-in">
+                <div class="space-y-12 md:space-y-14 fade-in">
                     <!-- HERO -->
-                    <section class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center relative">
-                        <div class="space-y-6">
+                    <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center relative">
+                        <div class="space-y-5 sm:space-y-6">
                             <p class="hero-soft text-base md:text-lg">Experimental High School HCMUE</p>
-                            <h1 class="hero-title text-5xl md:text-6xl">${heroText(hero, 'title')}</h1>
-                            <p class="hero-soft text-lg md:text-xl leading-relaxed max-w-2xl">${heroText(hero, 'desc')}</p>
+                            <h1 class="hero-title text-4xl sm:text-5xl md:text-6xl">${esc(heroText(hero, 'title'))}</h1>
+                            <p class="hero-soft text-base sm:text-lg md:text-xl leading-relaxed max-w-2xl">${esc(heroText(hero, 'desc'))}</p>
                             <div class="flex flex-wrap gap-3 pt-2">
                                 <button onclick="navigateTo('stem')" class="btn-light">
                                     ${t('btnExplore')} <i class="fa-solid fa-arrow-right text-sm"></i>
@@ -868,16 +1121,12 @@
                         </div>
 
                         <div class="card-bg rounded-2xl p-2">
-                            <div class="relative h-64 md:h-80 w-full rounded-xl overflow-hidden" style="background:var(--field)">
-                                ${heroImages.map((img, i) => `
-                                    <img src="${img}" class="hero-slide-img absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out ${i === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0'}" onerror="this.src='STEM_THTHDHSP_LOGO.png'">
-                                `).join('')}
-                            </div>
+                            <img src="${HERO_IMAGE}" alt="STEM Club" class="hero-img" onerror="this.onerror=null;this.src='${LOGO}'">
                         </div>
                     </section>
 
                     <!-- THỐNG KÊ -->
-                    <section class="stat-row pt-8 grid grid-cols-1 sm:grid-cols-3 gap-8">
+                    <section class="stat-row pt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
                         <div>
                             <span class="stat-num block">${stemList.length}</span>
                             <span class="stat-lbl block">${t('statStem')}</span>
@@ -887,7 +1136,7 @@
                             <span class="stat-lbl block">${t('statSp')}</span>
                         </div>
                         <div>
-                            <span class="stat-num block">${totalViews}</span>
+                            <span class="stat-num block">${esc(totalViews)}</span>
                             <span class="stat-lbl block">${t('statViews')}</span>
                         </div>
                     </section>
@@ -896,18 +1145,18 @@
                     <section class="space-y-4">
                         <div class="flex justify-between items-end gap-3 flex-wrap">
                             <div>
-                                <h3 class="text-2xl font-bold section-title flex items-center gap-2">
+                                <h3 class="text-xl sm:text-2xl font-bold section-title flex items-center gap-2">
                                     <i class="fa-solid fa-camera accent"></i> ${t('carStemTitle')}
                                 </h3>
                                 <p class="text-sm hero-soft mt-1">${t('carStemSub')}</p>
                             </div>
                             <div class="flex items-center gap-2">
-                                <button onclick="scrollCarousel('carousel-stem', -320)" class="arrow-btn"><i class="fa-solid fa-chevron-left"></i></button>
-                                <button onclick="scrollCarousel('carousel-stem', 320)" class="arrow-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                                <button onclick="scrollCarousel('carousel-stem', -320)" class="arrow-btn" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+                                <button onclick="scrollCarousel('carousel-stem', 320)" class="arrow-btn" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
                                 <button onclick="navigateTo('stem')" class="text-xs font-semibold ml-2 hover:underline accent">${t('viewAll')}</button>
                             </div>
                         </div>
-                        <div id="carousel-stem" class="flex gap-5 overflow-x-auto no-scrollbar scroll-smooth py-2">
+                        <div id="carousel-stem" class="flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar scroll-smooth py-2">
                             ${stemList.length > 0 ? stemList.map((item, idx) => renderBlogCardSlide(item, 'stem', idx)).join('') : `
                                 <div class="w-full text-center py-10 rounded-2xl border text-xs hero-soft" style="border-color:var(--on-bg-line)">${t('emptyStem')}</div>
                             `}
@@ -918,18 +1167,18 @@
                     <section class="space-y-4">
                         <div class="flex justify-between items-end gap-3 flex-wrap">
                             <div>
-                                <h3 class="text-2xl font-bold section-title flex items-center gap-2">
+                                <h3 class="text-xl sm:text-2xl font-bold section-title flex items-center gap-2">
                                     <i class="fa-solid fa-microchip accent"></i> ${t('carSpTitle')}
                                 </h3>
                                 <p class="text-sm hero-soft mt-1">${t('carSpSub')}</p>
                             </div>
                             <div class="flex items-center gap-2">
-                                <button onclick="scrollCarousel('carousel-sp', -320)" class="arrow-btn"><i class="fa-solid fa-chevron-left"></i></button>
-                                <button onclick="scrollCarousel('carousel-sp', 320)" class="arrow-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                                <button onclick="scrollCarousel('carousel-sp', -320)" class="arrow-btn" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+                                <button onclick="scrollCarousel('carousel-sp', 320)" class="arrow-btn" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
                                 <button onclick="navigateTo('sp')" class="text-xs font-semibold ml-2 hover:underline accent">${t('viewAll')}</button>
                             </div>
                         </div>
-                        <div id="carousel-sp" class="flex gap-5 overflow-x-auto no-scrollbar scroll-smooth py-2">
+                        <div id="carousel-sp" class="flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar scroll-smooth py-2">
                             ${spList.length > 0 ? spList.map((item, idx) => renderBlogCardSlide(item, 'sp', idx)).join('') : `
                                 <div class="w-full text-center py-10 rounded-2xl border text-xs hero-soft" style="border-color:var(--on-bg-line)">${t('emptySp')}</div>
                             `}
@@ -937,42 +1186,31 @@
                     </section>
                 </div>
             `;
+        }
 
-            if (heroImages.length > 1) {
-                if (slideInterval) clearInterval(slideInterval);
-                currentSlideIndex = 0;
-                slideInterval = setInterval(() => {
-                    const slides = document.querySelectorAll('.hero-slide-img');
-                    if (slides.length > 0) {
-                        slides[currentSlideIndex].classList.remove('opacity-100', 'z-10');
-                        slides[currentSlideIndex].classList.add('opacity-0', 'z-0');
-                        currentSlideIndex = (currentSlideIndex + 1) % slides.length;
-                        slides[currentSlideIndex].classList.remove('opacity-0', 'z-0');
-                        slides[currentSlideIndex].classList.add('opacity-100', 'z-10');
-                    }
-                }, 4000);
-            }
+        function thumbOf(item) {
+            const imgs = asArray(item.images).filter(Boolean);
+            return imgs.length > 0 ? imgs[0] : LOGO;
         }
 
         function renderBlogCardSlide(item, category, index) {
             const itemId = (item && item.id !== undefined && item.id !== null) ? item.id : (item.key !== undefined ? item.key : index);
-            const firstImg = (item.images && item.images.length > 0) ? item.images[0] : 'STEM_THTHDHSP_LOGO.png';
             const isSP = category === 'sp';
             const tagText = tagLabel(item.tag || (isSP ? 'Sản Phẩm Kỹ Thuật' : 'Hoạt Động Gần Đây'));
 
             return `
-                <div class="min-w-[280px] max-w-[280px] sm:min-w-[320px] sm:max-w-[320px] card-bg card-hover rounded-2xl overflow-hidden flex flex-col shrink-0 cursor-pointer group" onclick="navigateTo('post/${category}/${itemId}')">
+                <div class="min-w-[260px] max-w-[260px] sm:min-w-[320px] sm:max-w-[320px] card-bg card-hover rounded-2xl overflow-hidden flex flex-col shrink-0 cursor-pointer group" onclick="navigateTo('post/${category}/${encodeURIComponent(String(itemId))}')">
                     <div class="relative h-44 overflow-hidden" style="background:var(--field)">
-                        <img src="${firstImg}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='STEM_THTHDHSP_LOGO.png'">
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider shadow-md ${isSP ? 'tag-sp' : 'tag-stem'}">${tagText}</span>
+                        <img src="${esc(thumbOf(item))}" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.onerror=null;this.src='${LOGO}'">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider shadow-md ${isSP ? 'tag-sp' : 'tag-stem'}">${esc(tagText)}</span>
                     </div>
                     <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                         <div>
                             <span class="text-[11px] muted font-medium block mb-1">
-                                <i class="fa-regular fa-calendar-check"></i> ${item.date || t('notUpdated')}
+                                <i class="fa-regular fa-calendar-check"></i> ${esc(item.date || t('notUpdated'))}
                             </span>
-                            <h4 class="font-bold text-sm line-clamp-2">${loc(item, 'title') || t('postDefault')}</h4>
-                            <p class="text-xs muted line-clamp-2 mt-1.5 leading-relaxed">${loc(item, 'summary')}</p>
+                            <h4 class="font-bold text-sm line-clamp-2">${esc(loc(item, 'title') || t('postDefault'))}</h4>
+                            <p class="text-xs muted line-clamp-2 mt-1.5 leading-relaxed">${esc(loc(item, 'summary'))}</p>
                         </div>
                         <div class="pt-2 flex justify-between items-center text-xs font-semibold link-c" style="border-top:1px solid var(--line)">
                             <span>${t('viewDetail')}</span>
@@ -993,13 +1231,13 @@
             const isSP = category === 'sp';
             const title = isSP ? t('listTitleSp') : t('listTitleStem');
             const icon = isSP ? 'fa-microchip' : 'fa-camera';
-            const items = appData[category] || [];
+            const items = getList(category);
 
             container.innerHTML = `
                 <div class="space-y-8 fade-in">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6" style="border-bottom:1px solid var(--on-bg-line)">
                         <div>
-                            <h2 class="text-3xl font-bold section-title flex items-center gap-3">
+                            <h2 class="text-2xl sm:text-3xl font-bold section-title flex items-center gap-3">
                                 <i class="fa-solid ${icon} accent"></i> ${title}
                             </h2>
                             <p class="text-sm hero-soft mt-1">${t('listSub', title)}</p>
@@ -1011,36 +1249,36 @@
                         ` : ''}
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
                         ${items.length > 0 ? items.map(item => `
                             <div class="card-bg card-hover rounded-2xl overflow-hidden flex flex-col group relative">
                                 ${isAdmin ? `
                                     <div class="absolute top-3 right-3 z-20 flex gap-2">
-                                        <button onclick="editPost('${category}', '${item.id}')" class="w-8 h-8 rounded-lg text-xs flex items-center justify-center shadow-md" style="background:#FFB162;color:#1B2632">
+                                        <button onclick="editPost('${category}', '${qid(item)}')" class="w-8 h-8 rounded-lg text-xs flex items-center justify-center shadow-md" style="background:#FFB162;color:#1B2632" aria-label="Edit">
                                             <i class="fa-solid fa-pen"></i>
                                         </button>
-                                        <button onclick="deletePost('${category}', '${item.id}')" class="w-8 h-8 rounded-lg text-xs flex items-center justify-center shadow-md" style="background:#A35139;color:#EEE9DF">
+                                        <button onclick="deletePost('${category}', '${qid(item)}')" class="w-8 h-8 rounded-lg text-xs flex items-center justify-center shadow-md" style="background:#A35139;color:#EEE9DF" aria-label="Delete">
                                             <i class="fa-solid fa-trash"></i>
                                         </button>
                                     </div>
                                 ` : ''}
 
-                                <div class="relative h-48 overflow-hidden cursor-pointer" style="background:var(--field)" onclick="navigateTo('post/${category}/${item.id}')">
-                                    <img src="${(item.images && item.images.length > 0) ? item.images[0] : 'STEM_THTHDHSP_LOGO.png'}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='STEM_THTHDHSP_LOGO.png'">
+                                <div class="relative h-48 overflow-hidden cursor-pointer" style="background:var(--field)" onclick="navigateTo('post/${category}/${qid(item)}')">
+                                    <img src="${esc(thumbOf(item))}" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.onerror=null;this.src='${LOGO}'">
                                     <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider ${isSP ? 'tag-sp' : 'tag-stem'}">
-                                        ${tagLabel(item.tag || (isSP ? 'Sản Phẩm Kỹ Thuật' : 'Hoạt Động Gần Đây'))}
+                                        ${esc(tagLabel(item.tag || (isSP ? 'Sản Phẩm Kỹ Thuật' : 'Hoạt Động Gần Đây')))}
                                     </span>
                                 </div>
 
                                 <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-                                    <div class="cursor-pointer" onclick="navigateTo('post/${category}/${item.id}')">
+                                    <div class="cursor-pointer" onclick="navigateTo('post/${category}/${qid(item)}')">
                                         <span class="text-xs muted font-medium block mb-1">
-                                            <i class="fa-regular fa-calendar-check"></i> ${item.date || t('notUpdated')}
+                                            <i class="fa-regular fa-calendar-check"></i> ${esc(item.date || t('notUpdated'))}
                                         </span>
-                                        <h3 class="font-bold text-base line-clamp-2">${loc(item, 'title') || t('postDefault')}</h3>
-                                        <p class="text-xs muted line-clamp-3 mt-2 leading-relaxed">${loc(item, 'summary')}</p>
+                                        <h3 class="font-bold text-base line-clamp-2">${esc(loc(item, 'title') || t('postDefault'))}</h3>
+                                        <p class="text-xs muted line-clamp-3 mt-2 leading-relaxed">${esc(loc(item, 'summary'))}</p>
                                     </div>
-                                    <div class="pt-3 flex justify-between items-center text-xs font-semibold link-c cursor-pointer" style="border-top:1px solid var(--line)" onclick="navigateTo('post/${category}/${item.id}')">
+                                    <div class="pt-3 flex justify-between items-center text-xs font-semibold link-c cursor-pointer" style="border-top:1px solid var(--line)" onclick="navigateTo('post/${category}/${qid(item)}')">
                                         <span>${t('readMore')}</span>
                                         <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition"></i>
                                     </div>
@@ -1056,10 +1294,11 @@
             `;
         }
 
-        // --- CHI TIẾT ---
+        // --- CHI TIẾT BÀI VIẾT (giao diện mới) ---
         function renderDetailBlogView(container, category, id) {
-            const list = appData[category] || [];
-            const item = list.find(i => String(i.id) === String(id));
+            const list = getList(category);
+            const idx = list.findIndex(i => String(i.id) === String(id));
+            const item = list[idx];
 
             if (!item) {
                 container.innerHTML = `
@@ -1071,51 +1310,378 @@
                 return;
             }
 
-            const images = item.images && item.images.length > 0 ? item.images : ['STEM_THTHDHSP_LOGO.png'];
+            const isSP = category === 'sp';
+            const raw = asArray(item.images).filter(Boolean);
+            const images = (raw.length === 1 && raw[0] === LOGO) ? [] : raw;
+            lightboxImages = images;
+
+            const title = loc(item, 'title') || t('postDefault');
+            currentPostTitle = title;
             const summary = loc(item, 'summary');
-            const content = loc(item, 'content') || summary;
+            const content = loc(item, 'content');
+            const showContent = content && content.trim() && content.trim() !== (summary || '').trim();
+            const tag = tagLabel(item.tag || (isSP ? 'Sản Phẩm Kỹ Thuật' : 'Hoạt Động Gần Đây'));
+            const tagCls = isSP ? 'tag-sp' : 'tag-stem';
+            const gallery = images.slice(1);
+            const oddWide = gallery.length % 2 === 1;
+            const others = list.filter((_, i) => i !== idx).slice(0, 4);
+            const newer = idx > 0 ? list[idx - 1] : null;
+            const older = idx < list.length - 1 ? list[idx + 1] : null;
+
+            const navCard = (it, label, dir) => `
+                <button onclick="navigateTo('post/${category}/${qid(it)}')" class="card-bg card-hover rounded-2xl p-4 flex items-center gap-4 text-left w-full ${dir === 'next' ? 'sm:flex-row-reverse sm:text-right' : ''}">
+                    <span class="arrow-chip"><i class="fa-solid fa-arrow-${dir === 'next' ? 'right' : 'left'}"></i></span>
+                    <span class="min-w-0 flex-1">
+                        <span class="block text-[11px] muted uppercase tracking-wider font-semibold">${label}</span>
+                        <span class="block font-bold text-sm line-clamp-2">${esc(loc(it, 'title') || t('postDefault'))}</span>
+                    </span>
+                </button>`;
 
             container.innerHTML = `
-                <div class="max-w-4xl mx-auto space-y-6 fade-in">
+                <article class="max-w-6xl mx-auto space-y-6 sm:space-y-8 fade-in">
                     <button onclick="navigateTo('${category}')" class="btn-outline !py-2 !px-4 !text-xs">
                         <i class="fa-solid fa-arrow-left"></i> ${t('backList')}
                     </button>
 
-                    <div class="card-bg rounded-2xl p-6 md:p-10 space-y-6">
-                        <div class="space-y-3">
-                            <span class="px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider ${category === 'sp' ? 'tag-sp' : 'tag-stem'}">
-                                ${tagLabel(item.tag || 'CLB STEM')}
-                            </span>
-                            <h1 class="text-2xl md:text-4xl font-extrabold leading-tight">${loc(item, 'title') || t('postDefault')}</h1>
-                            <p class="text-xs muted flex items-center gap-2">
-                                <i class="fa-regular fa-calendar-check"></i> ${t('postedOn')} ${item.date || t('notUpdated')}
-                            </p>
+                    <header class="space-y-3 sm:space-y-4">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider ${tagCls}">${esc(tag)}</span>
+                            <span class="meta-chip"><i class="fa-regular fa-calendar-check"></i> ${esc(item.date || t('notUpdated'))}</span>
+                            ${images.length ? `<span class="meta-chip"><i class="fa-regular fa-images"></i> ${t('pdPhotos', images.length)}</span>` : ''}
+                        </div>
+                        <h1 class="post-title section-title text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">${esc(title)}</h1>
+                    </header>
+
+                    ${images.length ? `
+                        <button type="button" class="post-cover" onclick="openLightbox(0)" aria-label="${esc(title)}">
+                            <img src="${esc(images[0])}" alt="" onerror="this.onerror=null;this.src='${LOGO}'">
+                            ${images.length > 1 ? `<span class="photo-count"><i class="fa-regular fa-images"></i> ${t('pdPhotos', images.length)}</span>` : ''}
+                        </button>
+                    ` : ''}
+
+                    <div class="post-layout">
+                        <div class="min-w-0 space-y-6">
+                            <div class="card-bg rounded-2xl p-5 sm:p-8 space-y-6">
+                                ${summary ? `<p class="post-lead">${esc(summary)}</p>` : ''}
+                                ${showContent ? `<div class="post-body" style="${summary ? 'border-top:1px solid var(--line);padding-top:1.5rem' : ''}">${formatPostText(content)}</div>` : ''}
+                            </div>
+
+                            ${gallery.length ? `
+                                <section class="space-y-3">
+                                    <h2 class="text-lg sm:text-xl font-bold section-title flex items-center gap-2">
+                                        <i class="fa-regular fa-images accent"></i> ${t('pdGallery')}
+                                        <span class="text-xs font-semibold hero-soft">(${images.length})</span>
+                                    </h2>
+                                    <div class="gal-grid">
+                                        ${gallery.map((img, i) => `
+                                            <button type="button" class="gal-item ${(oddWide && i === 0) ? 'wide' : ''}" onclick="openLightbox(${i + 1})" aria-label="${t('pdGallery')} ${i + 2}">
+                                                <img src="${esc(img)}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${LOGO}'">
+                                            </button>
+                                        `).join('')}
+                                    </div>
+                                </section>
+                            ` : ''}
                         </div>
 
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                            ${images.map(img => `
-                                <div class="h-64 rounded-xl overflow-hidden cursor-zoom-in" style="background:var(--field);border:1px solid var(--line)" onclick="openLightbox('${img}')">
-                                    <img src="${img}" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.src='STEM_THTHDHSP_LOGO.png'">
+                        <aside class="space-y-4 min-w-0">
+                            <div class="post-aside-inner space-y-4">
+                                <div class="card-bg rounded-2xl p-5">
+                                    <h3 class="text-xs font-bold uppercase tracking-wider muted mb-1">${t('pdInfo')}</h3>
+                                    <dl>
+                                        <div class="info-row"><dt><i class="fa-solid fa-tag"></i> ${t('pdCategory')}</dt><dd><span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider ${tagCls}">${esc(tag)}</span></dd></div>
+                                        <div class="info-row"><dt><i class="fa-regular fa-calendar-check"></i> ${t('pdDate')}</dt><dd>${esc(item.date || t('notUpdated'))}</dd></div>
+                                        ${images.length ? `<div class="info-row"><dt><i class="fa-regular fa-images"></i> ${t('pdPhotosLbl')}</dt><dd>${images.length}</dd></div>` : ''}
+                                    </dl>
+                                    <button onclick="sharePost()" class="btn-primary w-full py-2.5 text-xs mt-3 flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-share-nodes"></i> ${t('pdShare')}
+                                    </button>
                                 </div>
-                            `).join('')}
-                        </div>
 
-                        <div class="p-4 rounded-xl text-sm font-medium leading-relaxed italic" style="background:var(--field);border:1px solid var(--line)">
-                            "${summary}"
-                        </div>
-
-                        <div class="pt-4 text-base leading-relaxed whitespace-pre-line" style="border-top:1px solid var(--line)">${content}</div>
+                                ${others.length ? `
+                                    <div class="card-bg rounded-2xl p-3">
+                                        <h3 class="text-xs font-bold uppercase tracking-wider muted px-2 pt-2 pb-1">${t('pdMore')}</h3>
+                                        <div>
+                                            ${others.map(o => `
+                                                <button onclick="navigateTo('post/${category}/${qid(o)}')" class="more-item">
+                                                    <img src="${esc(thumbOf(o))}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${LOGO}'">
+                                                    <span class="min-w-0 flex-1">
+                                                        <span class="block text-sm font-bold line-clamp-2">${esc(loc(o, 'title') || t('postDefault'))}</span>
+                                                        <span class="block text-[11px] muted mt-0.5">${esc(o.date || t('notUpdated'))}</span>
+                                                    </span>
+                                                </button>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </aside>
                     </div>
-                </div>
+
+                    ${(newer || older) ? `
+                        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            ${newer ? navCard(newer, t('pdNewer'), 'prev') : '<span></span>'}
+                            ${older ? navCard(older, t('pdOlder'), 'next') : '<span></span>'}
+                        </nav>
+                    ` : ''}
+                </article>
             `;
         }
 
-        function openLightbox(url) {
-            document.getElementById('lightbox-img').src = url;
+        // --- CHIA SẺ ---
+        async function copyText(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+                return true;
+            } catch (e) {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+                    document.body.appendChild(ta); ta.select();
+                    const ok = document.execCommand('copy');
+                    ta.remove();
+                    return ok;
+                } catch (e2) { return false; }
+            }
+        }
+        async function sharePost() {
+            const url = window.location.href;
+            if (navigator.share) {
+                try { await navigator.share({ title: currentPostTitle, url }); return; }
+                catch (e) { if (e && e.name === 'AbortError') return; }
+            }
+            if (await copyText(url)) showToast(t('pdCopied'));
+        }
+
+        // --- LIGHTBOX ---
+        function paintLightbox() {
+            const n = lightboxImages.length;
+            document.getElementById('lightbox-img').src = lightboxImages[lightboxIndex] || '';
+            document.getElementById('lb-counter').textContent = `${lightboxIndex + 1} / ${n}`;
+            const multi = n > 1;
+            document.getElementById('lb-prev').style.display = multi ? 'flex' : 'none';
+            document.getElementById('lb-next').style.display = multi ? 'flex' : 'none';
+            document.getElementById('lb-counter').style.display = multi ? 'block' : 'none';
+        }
+        function openLightbox(i) {
+            if (!lightboxImages.length) return;
+            lightboxIndex = Math.max(0, Math.min(i, lightboxImages.length - 1));
+            paintLightbox();
             document.getElementById('lightbox').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function stepLightbox(d) {
+            const n = lightboxImages.length;
+            if (n < 2) return;
+            lightboxIndex = (lightboxIndex + d + n) % n;
+            paintLightbox();
         }
         function closeLightbox() {
             document.getElementById('lightbox').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('lightbox').classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            else if (e.key === 'ArrowRight') stepLightbox(1);
+            else if (e.key === 'ArrowLeft') stepLightbox(-1);
+        });
+        (function () {
+            const lb = document.getElementById('lightbox');
+            let sx = 0, sy = 0;
+            lb.addEventListener('touchstart', (e) => { sx = e.changedTouches[0].clientX; sy = e.changedTouches[0].clientY; }, { passive: true });
+            lb.addEventListener('touchend', (e) => {
+                const dx = e.changedTouches[0].clientX - sx;
+                const dy = e.changedTouches[0].clientY - sy;
+                if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) stepLightbox(dx < 0 ? 1 : -1);
+            }, { passive: true });
+        })();
+
+        // --- TRANG LIÊN HỆ ---
+        function renderContactView(container) {
+            const d = contactDraft;
+            const topics = [
+                { k: 'question', title: t('topicQ'), sub: t('topicQSub'), icon: 'fa-circle-question' },
+                { k: 'collaboration', title: t('topicC'), sub: t('topicCSub'), icon: 'fa-handshake' },
+                { k: 'bug', title: t('topicB'), sub: t('topicBSub'), icon: 'fa-bug' }
+            ];
+
+            container.innerHTML = `
+                <section class="space-y-8 sm:space-y-10 fade-in max-w-6xl mx-auto">
+                    <div class="contact-head pb-8" style="border-bottom:1px solid var(--on-bg-line)">
+                        <div class="space-y-3 sm:space-y-4">
+                            <p class="hero-soft text-base md:text-lg">${t('cEyebrow')}</p>
+                            <h1 class="hero-title text-4xl sm:text-5xl md:text-6xl">${t('cTitle')}</h1>
+                            <p class="hero-soft text-base sm:text-lg leading-relaxed max-w-2xl">${t('cSub')}</p>
+                        </div>
+                        <div class="flex flex-wrap gap-x-10 gap-y-4">
+                            <div>
+                                <p class="text-xs font-semibold hero-soft mb-1">${t('cEmail')}</p>
+                                <a href="mailto:${CONTACT_EMAIL}" class="font-bold hover:underline break-all" style="color:var(--on-bg)">${CONTACT_EMAIL}</a>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold hero-soft mb-1">${t('cFacebook')}</p>
+                                <a href="${FB_URL}" target="_blank" rel="noopener noreferrer" class="font-bold hover:underline" style="color:var(--on-bg)">facebook.com/STEMthth ↗</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-layout">
+                        <form id="contact-form" class="card-bg rounded-2xl p-5 sm:p-8 space-y-5" onsubmit="handleContactSubmit(event)" novalidate>
+                            <div>
+                                <p class="lbl !text-sm !text-[var(--ink)] mb-2">${t('cAbout')}</p>
+                                <div class="topic-grid" role="radiogroup" aria-label="${t('cAbout')}">
+                                    ${topics.map(tp => `
+                                        <label class="topic-btn ${d.topic === tp.k ? 'active' : ''}" data-topic="${tp.k}">
+                                            <input type="radio" name="topic" value="${tp.k}" class="sr-only" ${d.topic === tp.k ? 'checked' : ''} onchange="setTopic('${tp.k}')">
+                                            <span class="block font-bold text-sm"><i class="fa-solid ${tp.icon} mr-1.5 text-xs"></i>${tp.title}</span>
+                                            <span class="sub">${tp.sub}</span>
+                                        </label>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="lbl" for="c-name">${t('cName')}</label>
+                                    <input id="c-name" type="text" autocomplete="name" maxlength="100" class="field" value="${esc(d.name)}" oninput="contactDraft.name=this.value">
+                                </div>
+                                <div>
+                                    <label class="lbl" for="c-email">${t('cEmailLbl')}</label>
+                                    <input id="c-email" type="email" autocomplete="email" inputmode="email" maxlength="150" class="field" value="${esc(d.email)}" oninput="contactDraft.email=this.value">
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-end">
+                                    <label class="lbl" for="c-message">${t('cMsg')}</label>
+                                    <span id="contact-count" class="text-[11px] muted font-mono mb-1">${d.message.length}/2000</span>
+                                </div>
+                                <textarea id="c-message" rows="7" maxlength="2000" class="field leading-relaxed" placeholder="${esc(t('cMsgPh'))}" oninput="contactDraft.message=this.value;updateContactCount(this)">${esc(d.message)}</textarea>
+                            </div>
+
+                            <!-- Ô bẫy bot (người thật không thấy) -->
+                            <input id="c-website" type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                            <div id="contact-status" role="status" aria-live="polite" class="hidden text-sm rounded-xl p-3 leading-relaxed"></div>
+
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+                                <button id="contact-submit" type="submit" class="btn-primary px-6 py-3 text-sm flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-paper-plane"></i> <span id="contact-submit-text">${t('cSend')}</span>
+                                </button>
+                                <p class="text-xs muted">${t('cNote')}</p>
+                            </div>
+                        </form>
+
+                        <aside class="space-y-4 min-w-0">
+                            <div class="card-bg rounded-2xl p-5 sm:p-6 space-y-4">
+                                <h3 class="font-bold text-base">${t('cTipsTitle')}</h3>
+                                <ul class="space-y-3 text-sm leading-relaxed">
+                                    <li class="flex gap-3"><i class="fa-solid fa-circle-question link-c mt-1"></i><span>${t('cTip1')}</span></li>
+                                    <li class="flex gap-3"><i class="fa-solid fa-handshake link-c mt-1"></i><span>${t('cTip2')}</span></li>
+                                    <li class="flex gap-3"><i class="fa-solid fa-bug link-c mt-1"></i><span>${t('cTip3')}</span></li>
+                                </ul>
+                            </div>
+                            <div class="card-bg rounded-2xl p-5 sm:p-6 space-y-3 text-sm">
+                                <p class="flex gap-3"><i class="fa-solid fa-building link-c mt-1"></i><span>${t('footAddr')}</span></p>
+                                <p class="flex gap-3"><i class="fa-solid fa-envelope link-c mt-1"></i><a href="mailto:${CONTACT_EMAIL}" class="font-semibold hover:underline break-all">${CONTACT_EMAIL}</a></p>
+                                <p class="flex gap-3"><i class="fa-brands fa-facebook link-c mt-1"></i><a href="${FB_URL}" target="_blank" rel="noopener noreferrer" class="font-semibold hover:underline break-all">facebook.com/STEMthth</a></p>
+                            </div>
+                        </aside>
+                    </div>
+                </section>
+            `;
+        }
+
+        function setTopic(k) {
+            contactDraft.topic = k;
+            document.querySelectorAll('.topic-btn').forEach(b => b.classList.toggle('active', b.dataset.topic === k));
+        }
+        function updateContactCount(el) {
+            const c = document.getElementById('contact-count');
+            if (c) c.textContent = `${el.value.length}/2000`;
+        }
+        function setContactStatus(type, html) {
+            const el = document.getElementById('contact-status');
+            if (!el) return;
+            if (!type) { el.className = 'hidden'; el.innerHTML = ''; return; }
+            el.className = 'text-sm rounded-xl p-3 leading-relaxed ' + (type === 'ok' ? 'status-ok' : 'status-err');
+            el.innerHTML = html;
+        }
+
+        const TOPIC_MAIL = {
+            question: 'Question / Câu hỏi',
+            collaboration: 'Collaboration / Hợp tác CLB',
+            bug: 'Report a bug / Báo lỗi'
+        };
+
+        async function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('c-name').value.trim();
+            const email = document.getElementById('c-email').value.trim();
+            const message = document.getElementById('c-message').value.trim();
+            const honey = document.getElementById('c-website').value;
+            const topic = contactDraft.topic;
+            const btn = document.getElementById('contact-submit');
+            const btnText = document.getElementById('contact-submit-text');
+
+            // Bot điền ô ẩn: giả vờ thành công, không gửi gì
+            if (honey) { setContactStatus('ok', `<i class="fa-solid fa-circle-check mr-1"></i> ${t('cOk')}`); return; }
+
+            if (!name) { setContactStatus('err', t('cBadName')); return; }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setContactStatus('err', t('cBadEmail')); return; }
+            if (message.length < 10) { setContactStatus('err', t('cShort')); return; }
+
+            // Chống gửi liên tục (30 giây)
+            let last = 0;
+            try { last = Number(localStorage.getItem('stem_contact_last') || 0); } catch (err) {}
+            const remain = Math.ceil((30000 - (Date.now() - last)) / 1000);
+            if (remain > 0) { setContactStatus('err', t('cWait', remain)); return; }
+
+            setContactStatus(null);
+            btn.disabled = true;
+            btnText.textContent = t('cSending');
+
+            const topicLabel = TOPIC_MAIL[topic] || topic;
+            const payload = {
+                name,
+                email,
+                topic: topicLabel,
+                message,
+                page: window.location.href,
+                language: lang,
+                _subject: `[STEM Club Website] ${topicLabel} – ${name}`,
+                _template: 'table',
+                _captcha: 'false',
+                _honey: ''
+            };
+
+            try {
+                const res = await fetch(CONTACT_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                let data = {};
+                try { data = await res.json(); } catch (err) {}
+                const okFlag = data.success !== false && data.success !== 'false';
+                if (!res.ok || !okFlag) throw new Error(data.message || ('HTTP ' + res.status));
+
+                try { localStorage.setItem('stem_contact_last', String(Date.now())); } catch (err) {}
+                contactDraft.name = ''; contactDraft.email = ''; contactDraft.message = '';
+                document.getElementById('c-name').value = '';
+                document.getElementById('c-email').value = '';
+                document.getElementById('c-message').value = '';
+                updateContactCount(document.getElementById('c-message'));
+                setContactStatus('ok', `<i class="fa-solid fa-circle-check mr-1"></i> ${t('cOk')}`);
+            } catch (err) {
+                console.error('Contact send error:', err);
+                const body = `${message}\n\n— ${name} <${email}>`.slice(0, 1500);
+                const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('[STEM Club Website] ' + topicLabel)}&body=${encodeURIComponent(body)}`;
+                setContactStatus('err', `<i class="fa-solid fa-triangle-exclamation mr-1"></i> ${t('cFail')} <a href="${esc(mailto)}" class="underline font-semibold">${t('cFailLink')}</a>`);
+            } finally {
+                btn.disabled = false;
+                btnText.textContent = t('cSend');
+            }
         }
 
         // --- FORM BÀI VIẾT ---
@@ -1143,14 +1709,14 @@
                 tag,
                 summary,
                 content,
-                images: finalImages.length > 0 ? finalImages : ['STEM_THTHDHSP_LOGO.png'],
+                images: finalImages.length > 0 ? finalImages : [LOGO],
                 date: new Date().toLocaleDateString('vi-VN')
             };
             if (titleEn) postObj.titleEn = titleEn;
             if (summaryEn) postObj.summaryEn = summaryEn;
             if (contentEn) postObj.contentEn = contentEn;
 
-            if (!appData[category]) appData[category] = [];
+            appData[category] = getList(category);
 
             if (id) {
                 const idx = appData[category].findIndex(i => String(i.id) === String(id));
@@ -1172,7 +1738,8 @@
         }
 
         function editPost(category, id) {
-            const item = (appData[category] || []).find(i => String(i.id) === String(id));
+            id = decodeURIComponent(id);
+            const item = getList(category).find(i => String(i.id) === String(id));
             if (!item) return;
 
             openItemModal(id, category);
@@ -1185,13 +1752,14 @@
             document.getElementById('form-title-en').value = item.titleEn || '';
             document.getElementById('form-summary-en').value = item.summaryEn || '';
             document.getElementById('form-content-en').value = item.contentEn || '';
-            document.getElementById('form-image-urls').value = (item.images || []).join('\n');
+            document.getElementById('form-image-urls').value = asArray(item.images).join('\n');
             renderPreviewImages();
         }
 
         function deletePost(category, id) {
+            id = decodeURIComponent(id);
             if (confirm(t('cfDel'))) {
-                appData[category] = (appData[category] || []).filter(i => String(i.id) !== String(id));
+                appData[category] = getList(category).filter(i => String(i.id) !== String(id));
                 saveData();
                 handleRouting();
             }
@@ -1236,7 +1804,10 @@
 
         function updateAdminAuthBtnText() {
             const btnText = document.getElementById('admin-auth-text');
-            if (btnText) btnText.innerText = isAdmin ? t('authOut') : t('authIn');
+            const txt = isAdmin ? t('authOut') : t('authIn');
+            if (btnText) btnText.innerText = txt;
+            const btn = document.getElementById('btn-auth');
+            if (btn) btn.setAttribute('aria-label', txt);
         }
 
         function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
@@ -1301,7 +1872,7 @@
             const container = document.getElementById('gallery-preview-container');
             container.innerHTML = allImgs.map((img, idx) => `
                 <div class="relative group aspect-video rounded-xl overflow-hidden" style="border:1px solid var(--line);background:var(--card)">
-                    <img src="${img}" class="w-full h-full object-cover" onerror="this.src='STEM_THTHDHSP_LOGO.png'">
+                    <img src="${esc(img)}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='${LOGO}'">
                     <button type="button" onclick="removeImage(${idx})" class="absolute top-1 right-1 rounded-full w-5 h-5 flex items-center justify-center text-[10px] opacity-90 hover:opacity-100" style="background:#A35139;color:#EEE9DF">✕</button>
                 </div>
             `).join('');
@@ -1335,9 +1906,8 @@
             const hero = appData.hero || defaultData.hero;
             document.getElementById('hero-title').value = heroText(hero, 'title', true);
             document.getElementById('hero-desc').value = heroText(hero, 'desc', true);
-            document.getElementById('hero-title-en').value = hero.titleEn || '';
-            document.getElementById('hero-desc-en').value = hero.descEn || '';
-            document.getElementById('hero-image-urls').value = (hero.images || []).join('\n');
+            document.getElementById('hero-title-en').value = hero.titleEn || (isDefaultHero('title', hero.title) ? I18N.en.heroDefaultTitle : '');
+            document.getElementById('hero-desc-en').value = hero.descEn || (isDefaultHero('desc', hero.desc) ? I18N.en.heroDefaultDesc : '');
             openModal('hero-modal');
         }
 
@@ -1347,13 +1917,8 @@
             const desc = document.getElementById('hero-desc').value.trim();
             const titleEn = document.getElementById('hero-title-en').value.trim();
             const descEn = document.getElementById('hero-desc-en').value.trim();
-            const rawUrls = document.getElementById('hero-image-urls').value.split('\n').map(u => u.trim()).filter(u => u !== '');
 
-            appData.hero = {
-                title,
-                desc,
-                images: rawUrls.length > 0 ? rawUrls : ["STEM_THTHDHSP_LOGO.png"]
-            };
+            appData.hero = { title, desc, images: [HERO_IMAGE] };
             if (titleEn) appData.hero.titleEn = titleEn;
             if (descEn) appData.hero.descEn = descEn;
 
