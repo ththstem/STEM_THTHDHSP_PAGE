@@ -21,23 +21,28 @@
 
     <style>
         /*
-          BẢNG MÀU:
-          Palladian #EEE9DF | Oatmeal #C9C1B1 | Blue Fantastic #2C3B4D
-          Burning Flame #FFB162 | Truffle Trouble #A35139 | Abyssal Anchorfish Blue #1B2632
+          BẢNG MÀU THƯƠNG HIỆU:
+          Nền: Navy #1B2632 + Kem #EEE9DF
+          Điểm nhấn theo logo STEM: S xanh dương #3BA9E8 | T xanh lá #8DC63F | E vàng #FFC20E | M đỏ #EF4B5F
         */
         :root {
             --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
             --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
             --logo: 'Fraunces', 'Source Serif 4', Georgia, serif;
             --hdr: #1B2632;
+
             --hdr-ink: #EEE9DF;
             --hdr-soft: #C9C1B1;
             --flame: #FFB162;
             --truffle: #A35139;
+            --c-s: #3BA9E8;
+            --c-t: #8DC63F;
+            --c-e: #FFC20E;
+            --c-m: #EF4B5F;
         }
         [data-theme="light"] {
             --bg: #EEE9DF; --surface: #F7F4EC; --field: #FBF9F4; --ink: #1B2632; --muted: #5A6577;
-            --rule: #C9C1B1; --accent: #A35139; --tag: #A35139; --btn-bg: #1B2632; --btn-ink: #EEE9DF;
+            --rule: #C9C1B1; --accent: #C62F45; --tag: #C62F45; --btn-bg: #1B2632; --btn-ink: #EEE9DF;
         }
         [data-theme="dark"] {
             --bg: #2C3B4D; --surface: #1B2632; --field: #2C3B4D; --ink: #EEE9DF; --muted: #C9C1B1;
@@ -58,6 +63,7 @@
         button { font: inherit; color: inherit; cursor: pointer; }
         img { max-width: 100%; }
         .hidden { display: none !important; }
+
         .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
         .clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
         .clamp3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -65,11 +71,18 @@
         @media (min-width: 768px) { .wrap { padding: 0 2rem; } }
         :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-        /* ===== WORDMARK ===== */
-        .wm { font-family: var(--logo); font-style: italic; font-weight: 800; letter-spacing: -.01em; line-height: 1; color: var(--hdr-ink); white-space: nowrap; }
-        .wm b { font-weight: 900; color: var(--flame); }
+        /* ===== DẢI 4 MÀU THƯƠNG HIỆU ===== */
+        .brand-stripe { height: 4px; width: 100%; background: linear-gradient(90deg, var(--c-s) 0 25%, var(--c-t) 25% 50%, var(--c-e) 50% 75%, var(--c-m) 75% 100%); }
 
-        /* ===== HEADER (2 hàng trên máy tính: thương hiệu + công cụ / thanh điều hướng giãn hết chiều ngang) ===== */
+        /* ===== WORDMARK (S-T-E-M theo màu logo) ===== */
+        .wm { font-family: var(--logo); font-style: italic; font-weight: 800; letter-spacing: -.01em; line-height: 1; color: var(--hdr-ink); white-space: nowrap; }
+        .wm b { font-weight: 900; }
+        .wm .l-s { color: var(--c-s); }
+        .wm .l-t { color: var(--c-t); }
+        .wm .l-e { color: var(--c-e); }
+        .wm .l-m { color: var(--c-m); }
+
+        /* ===== HEADER ===== */
         .site-header { background: var(--hdr); color: var(--hdr-ink); position: sticky; top: 0; z-index: 40; border-bottom: 1px solid rgba(238,233,223,.14); }
         .header-grid { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "brand menu" "nav nav" "tools tools"; align-items: center; column-gap: 1rem; }
         .brand { grid-area: brand; display: flex; align-items: center; gap: .8rem; text-decoration: none; color: var(--hdr-ink); min-width: 0; padding: .8rem 0; }
@@ -83,6 +96,7 @@
         .header-tools { grid-area: tools; display: none; }
         .site-header.open .main-nav { display: flex; flex-direction: column; border-top: 1px solid rgba(238,233,223,.14); padding: .25rem 0; }
         .site-header.open .header-tools { display: flex; flex-wrap: wrap; gap: .5rem; padding: .75rem 0 1.1rem; }
+
         .nav-item { display: block; text-decoration: none; color: var(--hdr-soft); font-size: .95rem; font-weight: 500; padding: .8rem 0; border-bottom: 1px solid rgba(238,233,223,.08); }
         .nav-item:hover { color: var(--hdr-ink); }
         .nav-item.active { color: var(--flame); }
@@ -115,6 +129,7 @@
         .btn-solid:hover { background: var(--btn-bg); color: var(--btn-ink); opacity: .88; }
         .btn-sm { padding: .55rem 1rem; font-size: .8rem; }
         .btn:disabled { opacity: .55; cursor: not-allowed; }
+
         .link-more { font-size: .85rem; font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
         .link-more:hover { color: var(--accent); }
         .text-btn { background: none; border: 0; padding: 0; font-size: .75rem; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
@@ -137,6 +152,7 @@
             .stat:first-child { border-left: 0; padding-left: 0; }
         }
         .block { padding-top: 3.5rem; }
+        .block.first { padding-top: 0; }
         .block-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; border-top: 2px solid var(--ink); padding-top: 1.25rem; margin-bottom: 1.75rem; }
         .block-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
         .page-head { padding: 2.75rem 0 2.25rem; display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; }
@@ -146,6 +162,7 @@
         @media (min-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
         @media (min-width: 960px) { .cards { grid-template-columns: repeat(3, 1fr); } }
         .card { display: flex; flex-direction: column; cursor: pointer; text-align: left; }
+
         .card-img { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--surface); }
         .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
         .card:hover .card-img img { transform: scale(1.03); }
@@ -160,7 +177,7 @@
         .chip-btn { background: var(--hdr); color: var(--hdr-ink); border: 0; font-size: .72rem; font-weight: 600; padding: .4rem .65rem; border-radius: 2px; }
         .chip-btn:hover { background: var(--truffle); }
 
-        /* ===== BÀI VIẾT (kiểu bài đăng mạng xã hội) ===== */
+        /* ===== BÀI VIẾT ===== */
         .back { display: inline-block; margin: 1.75rem 0 0; background: none; border: 0; padding: 0; font-size: .85rem; font-weight: 600; color: var(--muted); }
         .back:hover { color: var(--accent); }
         .post-grid { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); padding-top: 1.25rem; }
@@ -178,6 +195,7 @@
         .post-body { font-size: 1rem; line-height: 1.8; white-space: pre-line; overflow-wrap: anywhere; word-break: break-word; }
         .post-link { color: var(--accent); text-decoration: underline; font-weight: 600; }
         .post-hr { border: 0; border-top: 1px solid var(--rule); margin: 1.25rem 0; }
+
         .strip-box { margin-top: 1.5rem; border-top: 1px solid var(--rule); padding-top: 1rem; }
         .strip-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: .7rem; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
         .strip-nav { display: flex; gap: .35rem; }
@@ -208,12 +226,9 @@
         .pn-btn:hover .pn-t { color: var(--accent); }
 
         /* ===== THÀNH VIÊN ===== */
-        .term-tabs { display: flex; flex-wrap: wrap; gap: 0 1.75rem; border-bottom: 1px solid var(--rule); margin-bottom: 2.25rem; }
-        .term-tab { background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; padding: .8rem 0; font-size: .95rem; font-weight: 600; color: var(--muted); }
-        .term-tab:hover { color: var(--ink); }
-        .term-tab.on { color: var(--ink); border-bottom-color: var(--accent); }
         .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 2rem 1.25rem; }
         @media (min-width: 640px) { .people { grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); gap: 2.25rem 1.5rem; } }
+
         .portrait { aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface); border-bottom: 3px solid var(--accent); }
         .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .portrait .av-ph { width: 100%; height: 100%; font-size: clamp(2.5rem, 6vw, 3.75rem); }
@@ -246,6 +261,7 @@
         .stack > * + * { margin-top: 1.25rem; }
         .topic-grid { display: grid; gap: .6rem; grid-template-columns: minmax(0, 1fr); }
         @media (min-width: 640px) { .topic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
         .topic { display: block; border: 1px solid var(--rule); background: var(--field); padding: .85rem .95rem; cursor: pointer; transition: border-color .2s; }
         .topic:hover { border-color: var(--ink); }
         .topic:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -278,6 +294,7 @@
         @media (min-width: 640px) { .thumbs { grid-template-columns: repeat(4, 1fr); } }
         .thumb { border: 1px solid var(--rule); background: var(--surface); }
         .thumb .ph { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+
         .thumb .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .thumb .badge { position: absolute; left: 0; top: 0; background: var(--flame); color: #1B2632; font-size: .62rem; font-weight: 700; padding: .15rem .45rem; }
         .thumb .ctl { display: flex; justify-content: space-between; align-items: center; gap: .15rem; padding: .25rem .3rem; flex-wrap: wrap; }
@@ -297,7 +314,8 @@
         #toast.show { opacity: 1; transform: translate(-50%, 0); }
 
         /* ===== FOOTER ===== */
-        .site-footer { background: var(--hdr); color: var(--hdr-soft); margin-top: 5rem; padding: 3.5rem 0 2rem; font-size: .875rem; }
+        .site-footer { background: var(--hdr); color: var(--hdr-soft); margin-top: 5rem; font-size: .875rem; }
+        .site-footer .footer-inner { padding: 3.5rem 0 2rem; }
         .foot-grid { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
         @media (min-width: 768px) { .foot-grid { grid-template-columns: 1.5fr 1fr 1.3fr; gap: 4rem; } }
         .foot-brand { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
@@ -309,6 +327,7 @@
         .foot-list a:hover { color: var(--hdr-ink); text-decoration: underline; }
         .foot-bottom { border-top: 1px solid rgba(238,233,223,.14); margin-top: 2.5rem; padding-top: 1.5rem; font-size: .78rem; }
 
+
         .fade-in { animation: fadeIn .35s ease-out both; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
         @media (prefers-reduced-motion: reduce) { .fade-in { animation: none; } html { scroll-behavior: auto; } * { transition: none !important; } }
@@ -318,11 +337,12 @@
 
     <!-- HEADER -->
     <header class="site-header" id="site-header">
+        <div class="brand-stripe" aria-hidden="true"></div>
         <div class="wrap header-grid">
             <a class="brand" href="#home">
                 <span class="brand-mark"><img src="STEM_THTHDHSP_LOGO.png" alt="STEM Club" onerror="this.onerror=null;this.src='https://via.placeholder.com/150?text=STEM'"></span>
                 <span class="brand-text">
-                    <span class="wm"><b>STEM</b> Club</span>
+                    <span class="wm"><b><span class="l-s">S</span><span class="l-t">T</span><span class="l-e">E</span><span class="l-m">M</span></b> Club</span>
                     <small>Experimental High School HCMUE</small>
                 </span>
             </a>
@@ -340,6 +360,7 @@
                 <a class="nav-item" data-nav="stem" href="#stem" data-i18n="navStem">Hoạt Động & Sự Kiện</a>
                 <a class="nav-item" data-nav="sp" href="#sp" data-i18n="navSp">Sản Phẩm Kỹ Thuật</a>
                 <a class="nav-item" data-nav="members" href="#members" data-i18n="navMembers">Thành Viên</a>
+
                 <a class="nav-item" data-nav="contact" href="#contact" data-i18n="navContact">Liên Hệ</a>
             </nav>
         </div>
@@ -354,12 +375,13 @@
 
     <!-- FOOTER -->
     <footer class="site-footer">
-        <div class="wrap">
+        <div class="brand-stripe" aria-hidden="true"></div>
+        <div class="wrap footer-inner">
             <div class="foot-grid">
                 <div>
                     <div class="foot-brand">
                         <span class="brand-mark"><img src="STEM_THTHDHSP_LOGO.png" alt="STEM Club" onerror="this.onerror=null;this.src='https://via.placeholder.com/150?text=STEM'"></span>
-                        <span class="wm"><b>STEM</b> Club</span>
+                        <span class="wm"><b><span class="l-s">S</span><span class="l-t">T</span><span class="l-e">E</span><span class="l-m">M</span></b> Club</span>
                     </div>
                     <p style="max-width:26rem;line-height:1.7" data-i18n="footDesc">CLB STEM Trường Trung học Thực hành Đại Học Sư Phạm – nơi khơi nguồn đam mê sáng tạo khoa học và công nghệ dành cho học sinh.</p>
                 </div>
@@ -371,6 +393,7 @@
                         <li><a href="#sp" data-i18n="footTech">Sản phẩm Kỹ thuật</a></li>
                         <li><a href="#members" data-i18n="navMembers">Thành Viên</a></li>
                         <li><a href="#contact" data-i18n="navContact">Liên Hệ</a></li>
+
                     </ul>
                 </div>
                 <div>
@@ -403,6 +426,7 @@
         <div class="modal-box" style="max-width:24rem">
             <h3 class="modal-title" style="margin-bottom:.35rem" data-i18n="loginTitle">Nhắn gửi thông điệp</h3>
             <p class="hint" style="margin:0 0 1.25rem" data-i18n="loginSub">Hãy gõ bất kì điều gì bạn muốn</p>
+
             <form onsubmit="handleAdminLogin(event)">
                 <label class="lbl" for="admin-pin-input" data-i18n="loginLabel">Chúc bạn có một ngày vui vẻ</label>
                 <input type="password" id="admin-pin-input" required data-i18n-ph="loginPh" placeholder="hé lô bạn có vui hong" class="field">
@@ -435,6 +459,7 @@
                             <option value="Sự kiện & Workshop" data-i18n="tagEvent">Sự kiện & Workshop</option>
                             <option value="CLB STEM" data-i18n="tagClub">STEM Club</option>
                         </select>
+
                     </div>
                 </div>
 
@@ -467,6 +492,7 @@
                         <label class="lbl" data-i18n="fSummaryEn">Tóm tắt tiếng Anh (tùy chọn)</label>
                         <textarea id="form-summary-en" rows="2" class="field"></textarea>
                     </div>
+
                     <div>
                         <label class="lbl" data-i18n="fContentEn">Nội dung tiếng Anh (tùy chọn)</label>
                         <textarea id="form-content-en" rows="4" class="field"></textarea>
@@ -499,53 +525,26 @@
         </div>
     </div>
 
-    <!-- MODAL NHIỆM KỲ -->
-    <div id="term-modal" class="modal hidden">
-        <div class="modal-box" style="max-width:26rem">
-            <h2 class="modal-title" data-i18n="tmTitle">Thêm nhiệm kỳ</h2>
-            <form onsubmit="handleTermSubmit(event)">
-                <div class="grid2" style="grid-template-columns:1fr 1fr">
-                    <div><label class="lbl" for="tm-from" data-i18n="tmFrom">Từ năm</label><input type="number" id="tm-from" class="field" min="2000" max="2100" required placeholder="2025"></div>
-                    <div><label class="lbl" for="tm-to" data-i18n="tmTo">Đến năm</label><input type="number" id="tm-to" class="field" min="2000" max="2100" required placeholder="2026"></div>
-                </div>
-                <div style="margin-top:1.25rem">
-                    <label class="lbl" for="tm-gen" data-i18n="tmGen">Gen (tùy chọn)</label>
-                    <input type="text" id="tm-gen" class="field" maxlength="20" placeholder="3">
-                </div>
-                <p class="hint" data-i18n="tmHint">Ví dụ: 2025 - 2026, Gen 3</p>
-                <div class="modal-actions">
-                    <button type="button" onclick="closeModal('term-modal')" class="btn btn-sm" data-i18n="cancel">Hủy</button>
-                    <button type="submit" class="btn btn-solid btn-sm" data-i18n="pmSave">Lưu</button>
-                </div>
-            </form>
-        </div>
-    </div>
 
-    <!-- MODAL THÀNH VIÊN -->
+    <!-- MODAL THÀNH VIÊN (không còn nhiệm kỳ) -->
     <div id="person-modal" class="modal hidden">
         <div class="modal-box">
             <h2 id="pm-title" class="modal-title"></h2>
             <form onsubmit="handlePersonSubmit(event)" class="stack">
                 <input type="hidden" id="pm-id">
-                <div class="grid2">
-                    <div>
-                        <label class="lbl" for="pm-cat" data-i18n="pmCat">Danh mục</label>
-                        <select id="pm-cat" class="field" onchange="updateRolePh()">
-                            <option value="leadership" data-i18n="catLeadership">Ban chủ nhiệm</option>
-                            <option value="member" data-i18n="catMember">Thành viên</option>
-                            <option value="advisor" data-i18n="catAdvisor">Cố vấn</option>
-                            <option value="alumni" data-i18n="catAlumni">Alumni</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="lbl" for="pm-term" data-i18n="pmTerm">Gen (nhiệm kỳ)</label>
-                        <select id="pm-term" class="field"></select>
-                    </div>
+                <div>
+                    <label class="lbl" for="pm-cat" data-i18n="pmCat">Danh mục</label>
+                    <select id="pm-cat" class="field" onchange="updateRolePh()">
+                        <option value="leadership" data-i18n="catLeadership">Ban chủ nhiệm</option>
+                        <option value="member" data-i18n="catMember">Thành viên</option>
+                        <option value="advisor" data-i18n="catAdvisor">Cố vấn</option>
+                        <option value="alumni" data-i18n="catAlumni">Alumni</option>
+                    </select>
                 </div>
-                <p class="hint" style="margin-top:.4rem" data-i18n="pmTermHint">Người không gắn nhiệm kỳ (ví dụ cố vấn lâu năm) sẽ hiện ở mọi nhiệm kỳ.</p>
                 <div>
                     <label class="lbl" for="pm-role" data-i18n="pmRole">Chức vụ</label>
                     <input type="text" id="pm-role" class="field" required maxlength="80">
+                    <p class="hint" data-i18n="pmRoleHint">Có thể ghi kèm Gen hoặc năm ngay trong chức vụ, ví dụ: President · Gen 3.</p>
                 </div>
                 <div>
                     <label class="lbl" for="pm-name" data-i18n="pmName">Họ và tên</label>
@@ -559,6 +558,7 @@
                             <label class="btn btn-sm" for="pm-file" style="cursor:pointer" data-i18n="pmChoose">Chọn ảnh</label>
                             <input type="file" id="pm-file" accept="image/*" class="sr-only" onchange="handleAvatarFile(event)">
                             <button type="button" class="text-btn" style="margin-left:.75rem" onclick="clearAvatar()" data-i18n="pmRemove">Bỏ ảnh</button>
+
                         </div>
                     </div>
                     <p class="hint" data-i18n="pmAvatarNote">Nếu không tải ảnh, hệ thống tự hiển thị chữ cái đầu của hai chữ cuối trong họ tên.</p>
@@ -591,6 +591,7 @@
         const FB_URL = 'https://www.facebook.com/STEMthth?locale=vi_VN';
 
         /* ================= SONG NGỮ (i18n) ================= */
+
         const I18N = {
             vi: {
                 pageTitle: 'STEM Club | Experimental High School HCMUE',
@@ -623,35 +624,29 @@
                 footDesc: 'CLB STEM Trường Trung học Thực hành Đại Học Sư Phạm – nơi khơi nguồn đam mê sáng tạo khoa học và công nghệ dành cho học sinh.',
                 footExplore: 'Khám Phá', footHome: 'Trang chủ', footRecent: 'Hoạt động Gần Đây', footTech: 'Sản phẩm Kỹ thuật',
                 footContact: 'Liên Hệ', footAddr: '280 An Dương Vương, Phường Chợ Quán, TP. HCM',
+
                 footCopy: '© 2026 STEM Club – Experimental High School HCMUE. All rights reserved.',
                 // Members
                 mEyebrow: 'Đội ngũ', mTitle: 'Thành viên',
                 mSub: 'Ban chủ nhiệm, thành viên, ban cố vấn và các thế hệ alumni đã cùng xây dựng STEM Club.',
-                secLead: (l) => l ? `Ban chủ nhiệm · ${l}` : 'Ban chủ nhiệm',
-                secMember: (l) => l ? `Thành viên · ${l}` : 'Thành viên',
-                secAdvisor: (l) => l ? `Ban cố vấn · ${l}` : 'Ban cố vấn',
-                secAlumni: 'Alumni',
-                subLead: 'Những người điều hành và định hướng hoạt động của CLB trong nhiệm kỳ.',
-                subMember: 'Các thành viên đang đồng hành cùng CLB trong nhiệm kỳ.',
+                secLead: 'Ban chủ nhiệm', secMember: 'Thành viên', secAdvisor: 'Ban cố vấn', secAlumni: 'Alumni',
+                subLead: 'Những người điều hành và định hướng hoạt động của CLB.',
+                subMember: 'Các thành viên đang đồng hành cùng CLB.',
                 subAdvisor: 'Những người đồng hành, hỗ trợ và định hướng cho CLB.',
-                subAlumni: 'Thành viên của các nhiệm kỳ trước. Vai trò cũ vẫn được giữ trên hồ sơ.',
-                emptyTerms: 'Chưa có nhiệm kỳ nào được thêm.', emptyLead: 'Chưa có thành viên ban chủ nhiệm.', emptyMember: 'Chưa có thành viên.',
+                subAlumni: 'Những thành viên của các thế hệ đi trước.',
+                emptyLead: 'Chưa có thành viên ban chủ nhiệm.', emptyMember: 'Chưa có thành viên.',
                 emptyAdvisor: 'Chưa có thông tin ban cố vấn.', emptyAlumni: 'Chưa có thông tin alumni.',
-                mAddTerm: 'Thêm nhiệm kỳ', mDelTerm: 'Xóa nhiệm kỳ', mAddPerson: 'Thêm thành viên', mAddHere: 'Thêm vào mục này',
+                mAddPerson: 'Thêm thành viên', mAddHere: 'Thêm vào mục này',
                 catLeadership: 'Ban chủ nhiệm', catMember: 'Thành viên', catAdvisor: 'Cố vấn', catAlumni: 'Alumni',
-                tmTitle: 'Thêm nhiệm kỳ', tmFrom: 'Từ năm', tmTo: 'Đến năm', tmGen: 'Gen (tùy chọn)', tmHint: 'Ví dụ: 2025 - 2026, Gen 3',
-                tmBad: 'Năm không hợp lệ.', tmDup: 'Nhiệm kỳ này đã tồn tại.',
                 pmTitleAdd: 'Thêm thành viên', pmTitleEdit: 'Chỉnh sửa thông tin',
-                pmCat: 'Danh mục', pmTerm: 'Gen (nhiệm kỳ)', pmTermNone: 'Không gắn nhiệm kỳ',
-                pmTermHint: 'Người không gắn nhiệm kỳ (ví dụ cố vấn lâu năm) sẽ hiện ở mọi nhiệm kỳ.',
-                pmRole: 'Chức vụ', pmName: 'Họ và tên', pmAvatar: 'Ảnh đại diện', pmChoose: 'Chọn ảnh', pmRemove: 'Bỏ ảnh',
+                pmCat: 'Danh mục',
+                pmRole: 'Chức vụ', pmRoleHint: 'Có thể ghi kèm Gen hoặc năm ngay trong chức vụ, ví dụ: President · Gen 3.',
+                pmName: 'Họ và tên', pmAvatar: 'Ảnh đại diện', pmChoose: 'Chọn ảnh', pmRemove: 'Bỏ ảnh',
                 pmAvatarNote: 'Nếu không tải ảnh, hệ thống tự hiển thị chữ cái đầu của hai chữ cuối trong họ tên.',
                 pmQuote: 'Câu nói ngắn (tối đa 150 ký tự)', pmEmail: 'Email liên hệ', pmEmailBad: 'Email chưa hợp lệ.',
                 pmSave: 'Lưu',
-                phLead: 'Ví dụ: President, Vice President', phMember: 'Ví dụ: Thành viên ban Kỹ thuật', phAdvisor: 'Ví dụ: Cố vấn chuyên môn', phAlumni: 'Ví dụ: Chủ nhiệm nhiệm kỳ 2023 - 2024',
-                pToAlumni: 'Chuyển sang Alumni', pUnalumni: 'Hoàn tác Alumni',
+                phLead: 'Ví dụ: President · Gen 3', phMember: 'Ví dụ: Thành viên ban Kỹ thuật', phAdvisor: 'Ví dụ: Cố vấn chuyên môn', phAlumni: 'Ví dụ: Chủ nhiệm Gen 2 (2023 - 2024)',
                 cfDelPerson: 'Bạn có chắc chắn muốn xóa người này không?',
-                cfDelTerm: (n) => `Xóa nhiệm kỳ này cùng ${n} người thuộc nhiệm kỳ? (Người đã chuyển sang Alumni được giữ lại.)`,
                 alSaved: 'Đã lưu.',
                 // Contact
                 cEyebrow: 'Liên hệ', cTitle: 'Liên hệ cho CLB STEM.',
@@ -662,6 +657,7 @@
                 topicC: 'Hợp tác CLB', topicCSub: 'Trường học, CLB, cộng đồng muốn hợp tác',
                 topicB: 'Báo lỗi', topicBSub: 'Website có bug',
                 cName: 'Tên của bạn', cEmailLbl: 'Email để nhận phản hồi', cMsg: 'Tin nhắn', cMsgPh: 'Bạn muốn hỏi hoặc chia sẻ điều gì?',
+
                 cSend: 'Gửi tin nhắn', cSending: 'Đang gửi...',
                 cNote: 'Tin nhắn được gửi thẳng đến hộp thư của CLB; phản hồi sẽ gửi về email của bạn.',
                 cOk: 'Đã gửi! Cảm ơn bạn, CLB sẽ phản hồi qua email sớm nhất có thể.',
@@ -694,6 +690,7 @@
                 hImgNote: 'Ảnh banner đang dùng tệp CLB.jpg (thay tệp này để đổi ảnh).', hSave: 'Lưu Banner',
                 alPostOk: 'Đăng bài thành công.',
                 alSaveFail: (m) => 'Lưu thất bại!\nMã lỗi: ' + m,
+
                 cfDel: 'Bạn có chắc chắn muốn xóa bài viết này không?',
                 alLogout: 'Chúc bạn may mắn!', alPinBad: 'Chúc bạn có một ngày vui vẻ'
             },
@@ -726,37 +723,31 @@
                 pdNewer: 'Newer post', pdOlder: 'Older post',
                 tagRecent: 'Recent Activities', tagTech: 'Technical Products', tagEvent: 'Events & Workshops', tagClub: 'STEM Club',
                 footDesc: 'STEM Club of Experimental High School HCMUE – igniting students’ passion for science, technology and creativity.',
+
                 footExplore: 'Explore', footHome: 'Home', footRecent: 'Recent Activities', footTech: 'Technical Products',
                 footContact: 'Contact', footAddr: '280 An Duong Vuong, Cho Quan Ward, Ho Chi Minh City',
                 footCopy: '© 2026 STEM Club – Experimental High School HCMUE. All rights reserved.',
                 // Members
                 mEyebrow: 'Our people', mTitle: 'Members',
                 mSub: 'The leadership team, members, advisors and every generation of alumni who built STEM Club.',
-                secLead: (l) => l ? `Leadership team · ${l}` : 'Leadership team',
-                secMember: (l) => l ? `Members · ${l}` : 'Members',
-                secAdvisor: (l) => l ? `Advisors · ${l}` : 'Advisors',
-                secAlumni: 'Alumni',
-                subLead: 'The people who run and steer the club during this term.',
-                subMember: 'The members who are part of the club during this term.',
+                secLead: 'Leadership team', secMember: 'Members', secAdvisor: 'Advisors', secAlumni: 'Alumni',
+                subLead: 'The people who run and steer the club.',
+                subMember: 'The members who are part of the club.',
                 subAdvisor: 'The people who guide and support the club.',
-                subAlumni: 'Members of earlier terms. Their former roles stay on their profiles.',
-                emptyTerms: 'No term has been added yet.', emptyLead: 'No leadership members yet.', emptyMember: 'No members yet.',
+                subAlumni: 'Members of earlier generations.',
+                emptyLead: 'No leadership members yet.', emptyMember: 'No members yet.',
                 emptyAdvisor: 'No advisors listed yet.', emptyAlumni: 'No alumni listed yet.',
-                mAddTerm: 'Add term', mDelTerm: 'Delete term', mAddPerson: 'Add member', mAddHere: 'Add to this section',
+                mAddPerson: 'Add member', mAddHere: 'Add to this section',
                 catLeadership: 'Leadership', catMember: 'Member', catAdvisor: 'Advisor', catAlumni: 'Alumni',
-                tmTitle: 'Add term', tmFrom: 'From year', tmTo: 'To year', tmGen: 'Gen (optional)', tmHint: 'Example: 2025 - 2026, Gen 3',
-                tmBad: 'Invalid years.', tmDup: 'This term already exists.',
                 pmTitleAdd: 'Add member', pmTitleEdit: 'Edit details',
-                pmCat: 'Category', pmTerm: 'Gen (term)', pmTermNone: 'No term',
-                pmTermHint: 'People without a term (e.g. long-time advisors) appear in every term.',
-                pmRole: 'Position', pmName: 'Full name', pmAvatar: 'Avatar', pmChoose: 'Choose photo', pmRemove: 'Remove photo',
+                pmCat: 'Category',
+                pmRole: 'Position', pmRoleHint: 'You can include the Gen or year in the position, e.g. President · Gen 3.',
+                pmName: 'Full name', pmAvatar: 'Avatar', pmChoose: 'Choose photo', pmRemove: 'Remove photo',
                 pmAvatarNote: 'Without a photo, the initials of the last two words of the name are shown.',
                 pmQuote: 'Short quote (max 150 characters)', pmEmail: 'Contact email', pmEmailBad: 'Please enter a valid email.',
                 pmSave: 'Save',
-                phLead: 'e.g. President, Vice President', phMember: 'e.g. Engineering team member', phAdvisor: 'e.g. Academic advisor', phAlumni: 'e.g. President, term 2023 - 2024',
-                pToAlumni: 'Move to Alumni', pUnalumni: 'Undo Alumni',
+                phLead: 'e.g. President · Gen 3', phMember: 'e.g. Engineering team member', phAdvisor: 'e.g. Academic advisor', phAlumni: 'e.g. President, Gen 2 (2023 - 2024)',
                 cfDelPerson: 'Are you sure you want to delete this person?',
-                cfDelTerm: (n) => `Delete this term and its ${n} member(s)? (People already moved to Alumni are kept.)`,
                 alSaved: 'Saved.',
                 // Contact
                 cEyebrow: 'Contact', cTitle: 'Write to the STEM Club team.',
@@ -765,6 +756,7 @@
                 cAbout: 'What’s it about?',
                 topicQ: 'Questions', topicQSub: 'About the club and activities',
                 topicC: 'Collaboration', topicCSub: 'Schools, clubs, communities',
+
                 topicB: 'Report a bug', topicBSub: 'Something broken here',
                 cName: 'Your name', cEmailLbl: 'Email for the reply', cMsg: 'Message', cMsgPh: 'What would you like to know?',
                 cSend: 'Send message', cSending: 'Sending...',
@@ -797,6 +789,7 @@
                 hModalTitle: 'Edit Home Banner', hMain: 'Main title', hDesc: 'Short description',
                 hTitleEn: 'Main title (English, optional)', hDescEn: 'Short description (English, optional)',
                 hImgNote: 'The banner image uses the file CLB.jpg (replace that file to change it).', hSave: 'Save Banner',
+
                 alPostOk: 'Post published.',
                 alSaveFail: (m) => 'Save failed!\nError: ' + m,
                 cfDel: 'Are you sure you want to delete this post?',
@@ -805,8 +798,10 @@
         };
         let lang = 'vi';
         try { lang = localStorage.getItem('stem_lang') || 'vi'; } catch (e) {}
+        if (!I18N[lang]) lang = 'vi';
         let theme = 'light';
         try { theme = localStorage.getItem('stem_theme_v2') || 'light'; } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') theme = 'light';
 
         function t(key, ...args) {
             const v = (I18N[lang] && I18N[lang][key] !== undefined) ? I18N[lang][key] : I18N.vi[key];
@@ -827,6 +822,7 @@
         }
         function asArray(v) {
             if (Array.isArray(v)) return v;
+
             if (v && typeof v === 'object') return Object.values(v);
             return [];
         }
@@ -859,6 +855,7 @@
         };
         const LEGACY_HERO = {
             title: [/^CLB STEM THTH ĐHSP$/i, /^STEM Club$/i],
+
             desc: [/^Chào mừng bạn đến với không gian chia sẻ kiến thức/i]
         };
         function isDefaultHero(field, v) {
@@ -889,7 +886,9 @@
             updateAdminAuthBtnText();
             updateThemeLabel();
             updateMenuLabel();
+            updateRolePh();
             if (hasRendered) handleRouting();
+
         }
         function toggleLang() {
             lang = lang === 'vi' ? 'en' : 'vi';
@@ -922,6 +921,7 @@
         }
 
         let toastTimer = null;
+
         function showToast(msg) {
             const el = document.getElementById('toast');
             el.textContent = msg;
@@ -939,7 +939,6 @@
         let lightboxIndex = 0;
         let currentPostTitle = '';
         let contactDraft = { topic: 'question', name: '', email: '', message: '' };
-        let selectedTerm = null;
         let personAvatar = '';
 
         const defaultData = {
@@ -955,6 +954,7 @@
           apiKey: "AIzaSyB-KE-0EBia76-v4rpCZbWHmF8c3OW41DU",
           authDomain: "stem-ththdhsp-page.firebaseapp.com",
           databaseURL: "https://stem-ththdhsp-page-default-rtdb.asia-southeast1.firebasedatabase.app",
+
           projectId: "stem-ththdhsp-page",
           storageBucket: "stem-ththdhsp-page.firebasestorage.app",
           messagingSenderId: "160006484209",
@@ -981,10 +981,13 @@
             return lastSync.toLocaleTimeString(locale) + ' - ' + lastSync.toLocaleDateString(locale);
         }
         function incrementTotalViewsOnVisit() {
-            if (!sessionStorage.getItem('has_visited_stem_club')) {
-                sessionStorage.setItem('has_visited_stem_club', 'true');
-                db.ref('stem_club/totalViews').transaction((views) => (views || 100) + 1);
-            }
+            try {
+                if (!sessionStorage.getItem('has_visited_stem_club')) {
+                    sessionStorage.setItem('has_visited_stem_club', 'true');
+                    db.ref('stem_club/totalViews').transaction((views) => (views || 100) + 1);
+                }
+            } catch (e) { /* trình duyệt chặn sessionStorage: bỏ qua */ }
+
         }
         incrementTotalViewsOnVisit();
 
@@ -1017,6 +1020,7 @@
             updateMenuLabel();
             handleRouting();
             window.scrollTo(0, 0);
+
         });
         function navigateTo(path) { window.location.hash = path; }
 
@@ -1028,7 +1032,11 @@
             const navKey = parts[0] === 'post' ? parts[1] : parts[0];
             document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.nav === navKey));
 
-            if (parts[0] === 'post') renderDetailBlogView(container, parts[1], decodeURIComponent(parts[2] || ''));
+            if (parts[0] === 'post') {
+                let pid = parts[2] || '';
+                try { pid = decodeURIComponent(pid); } catch (e) {}
+                renderDetailBlogView(container, parts[1], pid);
+            }
             else if (hash === 'sp' || hash === 'stem') renderListView(container, hash);
             else if (hash === 'members') renderMembersView(container);
             else if (hash === 'contact') renderContactView(container);
@@ -1045,6 +1053,7 @@
             const idq = qid(item);
             const tag = tagLabel(item.tag || (isSP ? 'Sản Phẩm Kỹ Thuật' : 'Hoạt Động Gần Đây'));
             const go = `navigateTo('post/${category}/${idq}')`;
+
             return `
                 <article class="card" role="link" tabindex="0" onclick="${go}" onkeydown="if(event.key==='Enter')${go}">
                     <div class="card-img">
@@ -1078,6 +1087,7 @@
                     ${list.length ? `<div class="cards">${list.slice(0, 3).map(i => cardHtml(i, cat, false)).join('')}</div>` : `<p class="empty">${t(emptyKey)}</p>`}
                 </section>`;
 
+
             container.innerHTML = `
                 <div class="fade-in">
                     <section class="hero">
@@ -1109,6 +1119,7 @@
         }
 
         /* ---------- Danh sách ---------- */
+
         function renderListView(container, category) {
             const isSP = category === 'sp';
             const title = isSP ? t('listTitleSp') : t('listTitleStem');
@@ -1130,7 +1141,7 @@
                 </div>`;
         }
 
-        /* ---------- Chi tiết bài viết (kiểu bài đăng mạng xã hội) ---------- */
+        /* ---------- Chi tiết bài viết ---------- */
         function renderDetailBlogView(container, category, id) {
             const list = getList(category);
             const idx = list.findIndex(i => String(i.id) === String(id));
@@ -1141,6 +1152,7 @@
                     <div class="fade-in" style="text-align:center;padding:5rem 0">
                         <p class="h2" style="margin-bottom:1.5rem">${t('notFound')}</p>
                         <a href="#home" class="btn btn-solid btn-sm">${t('backHome')}</a>
+
                     </div>`;
                 return;
             }
@@ -1173,6 +1185,7 @@
                     <div class="post-grid">
                         <article class="fb">
                             <header class="fb-head">
+
                                 <span class="fb-av"><img src="${LOGO}" alt="STEM Club"></span>
                                 <div>
                                     <p class="fb-name">STEM Club</p>
@@ -1205,6 +1218,7 @@
                                 <span>${images.length ? t('pdPhotos', images.length) : ''}</span>
                                 <button type="button" class="text-btn" style="font-size:.8rem" onclick="sharePost()">${t('pdShare')}</button>
                             </footer>
+
                         </article>
 
                         <aside style="min-width:0">
@@ -1236,6 +1250,7 @@
                     ${(newer || older) ? `<nav class="pn">${newer ? pn(newer, '← ' + t('pdNewer')) : '<span></span>'}${older ? pn(older, t('pdOlder') + ' →') : '<span></span>'}</nav>` : ''}
                 </div>`;
         }
+
 
         function scrollStrip(dir) {
             const el = document.getElementById('strip');
@@ -1269,6 +1284,7 @@
         function paintLightbox() {
             const n = lightboxImages.length;
             document.getElementById('lightbox-img').src = lightboxImages[lightboxIndex] || '';
+
             document.getElementById('lb-counter').textContent = `${lightboxIndex + 1} / ${n}`;
             const multi = n > 1;
             document.getElementById('lb-prev').style.display = multi ? 'flex' : 'none';
@@ -1301,6 +1317,7 @@
                 return;
             }
             if (e.key === 'Escape') document.querySelectorAll('.modal:not(.hidden)').forEach(m => m.classList.add('hidden'));
+
         });
         (function () {
             const lb = document.getElementById('lightbox');
@@ -1314,38 +1331,40 @@
         })();
 
         /* =====================================================
-           TRANG THÀNH VIÊN
-           Dữ liệu: stem_club/members = { terms:[{id,from,to,gen,label}], people:[{id,cat,term,alumni,role,name,avatar,quote,email}] }
+           TRANG THÀNH VIÊN (không còn nhiệm kỳ)
+           Dữ liệu: stem_club/members = { people:[{id,cat,role,name,avatar,quote,email}] }
            cat: leadership | member | advisor | alumni
-           alumni=true: đã chuyển sang Alumni nhưng vẫn giữ vai trò cũ khi xem nhiệm kỳ của họ
+           Mỗi mục là một danh sách độc lập, không liên quan đến mục khác.
         ===================================================== */
         const CATS = ['leadership', 'member', 'advisor', 'alumni'];
 
         function getMembers() {
             const m = appData.members || {};
-            const terms = asArray(m.terms).filter(Boolean).map(tm => ({
-                id: tm.id, from: tm.from, to: tm.to, gen: tm.gen || '',
-                label: tm.label || `${tm.from} - ${tm.to}`
-            }));
             let people = [];
             if (m.people !== undefined) {
                 people = asArray(m.people).filter(Boolean);
             } else {
-                // Chuyển đổi dữ liệu phiên bản cũ (board / advisors / alumni)
-                asArray(m.terms).filter(Boolean).forEach(tm => asArray(tm.board).filter(Boolean).forEach(p => people.push({ ...p, cat: 'leadership', term: tm.id })));
-                asArray(m.advisors).filter(Boolean).forEach(p => people.push({ ...p, cat: 'advisor', term: '' }));
-                asArray(m.alumni).filter(Boolean).forEach(p => people.push({ ...p, cat: 'alumni', term: '' }));
+                // Đọc dữ liệu phiên bản cũ (board / advisors / alumni) để không mất người
+                asArray(m.terms).filter(Boolean).forEach(tm => asArray(tm.board).filter(Boolean).forEach(p => people.push({ ...p, cat: 'leadership' })));
+                asArray(m.advisors).filter(Boolean).forEach(p => people.push({ ...p, cat: 'advisor' }));
+                asArray(m.alumni).filter(Boolean).forEach(p => people.push({ ...p, cat: 'alumni' }));
             }
-            people = people.map(p => ({ ...p, cat: CATS.includes(p.cat) ? p.cat : 'member', term: p.term || '', alumni: !!p.alumni }));
-            terms.sort((a, b) => (Number(b.from) || 0) - (Number(a.from) || 0));
-            return { terms, people };
+            people = people.map(p => {
+
+                const cat = p.alumni ? 'alumni' : (CATS.includes(p.cat) ? p.cat : 'member');
+                const o = { id: p.id || newId(), cat, role: p.role || '', name: p.name || '' };
+                if (p.avatar) o.avatar = p.avatar;
+                if (p.quote) o.quote = p.quote;
+                if (p.email) o.email = p.email;
+                return o;
+            });
+            return { people };
         }
         function saveMembers(M) {
-            const clean = JSON.parse(JSON.stringify({ terms: M.terms, people: M.people }));
+            const clean = JSON.parse(JSON.stringify({ people: M.people }));
             appData.members = clean;
             return db.ref('stem_club/members').set(clean);
         }
-        function termText(tm) { return tm.gen ? `Gen ${tm.gen} · ${tm.label}` : tm.label; }
 
         // Chữ cái đầu của hai chữ cuối trong họ tên
         function initialsOf(name) {
@@ -1354,15 +1373,17 @@
             const pick = w.length === 1 ? [w[0]] : w.slice(-2);
             return pick.map(x => Array.from(x)[0]).join('').toLocaleUpperCase();
         }
+        // Màu avatar mặc định lấy theo 4 màu logo + navy
         const AV_COLORS = [
-            { bg: '#2C3B4D', fg: '#EEE9DF' }, { bg: '#A35139', fg: '#EEE9DF' },
-            { bg: '#FFB162', fg: '#1B2632' }, { bg: '#1B2632', fg: '#EEE9DF' }, { bg: '#C9C1B1', fg: '#1B2632' }
+            { bg: '#3BA9E8', fg: '#0F2236' }, { bg: '#8DC63F', fg: '#16240A' },
+            { bg: '#FFC20E', fg: '#2A2000' }, { bg: '#EF4B5F', fg: '#FFFFFF' }, { bg: '#1B2632', fg: '#EEE9DF' }
         ];
         function colorOf(name) {
             let h = 0; const s = String(name || '');
             for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
             return AV_COLORS[h % AV_COLORS.length];
         }
+
         function avatarInner(p) {
             if (p.avatar) return `<img src="${esc(p.avatar)}" alt="${esc(p.name)}" loading="lazy">`;
             const c = colorOf(p.name);
@@ -1377,12 +1398,9 @@
         function personActions(p) {
             if (!isAdmin) return '';
             const id = esc(p.id);
-            const tog = p.cat === 'alumni' ? '' :
-                `<button type="button" class="text-btn" onclick="toggleAlumni('${id}')">${p.alumni ? t('pUnalumni') : t('pToAlumni')}</button>`;
             return `<div class="p-actions">
                 <button type="button" class="text-btn" onclick="openPersonModal('${id}')">${t('pEdit')}</button>
                 <button type="button" class="text-btn" onclick="deletePerson('${id}')">${t('pDel')}</button>
-                ${tog}
             </div>`;
         }
         function portraitCard(p) {
@@ -1394,11 +1412,12 @@
                 ${personActions(p)}
             </div>`;
         }
-        function rowCard(p, size, extraRole) {
+        function rowCard(p, size) {
             return `<div class="row">
                 <div class="av ${size}">${avatarInner(p)}</div>
                 <div class="row-body">
-                    <p class="row-role">${esc(p.role)}${extraRole ? ' · ' + esc(extraRole) : ''}</p>
+
+                    <p class="row-role">${esc(p.role)}</p>
                     <p class="row-name">${esc(p.name)}</p>
                     ${personMeta(p)}
                     ${personActions(p)}
@@ -1406,32 +1425,21 @@
             </div>`;
         }
 
-        function setTerm(id) { selectedTerm = id; handleRouting(); }
-
         function renderMembersView(container) {
             const M = getMembers();
-            if (!selectedTerm || !M.terms.some(x => x.id === selectedTerm)) selectedTerm = M.terms.length ? M.terms[0].id : null;
-            const term = M.terms.find(x => x.id === selectedTerm) || null;
-            const termLbl = term ? termText(term) : '';
+            const lead = M.people.filter(p => p.cat === 'leadership');
+            const members = M.people.filter(p => p.cat === 'member');
+            const advisors = M.people.filter(p => p.cat === 'advisor');
+            const alumni = M.people.filter(p => p.cat === 'alumni');
 
-            const inTerm = (p) => p.cat !== 'alumni' && (p.term === '' || p.term === selectedTerm);
-            const lead = M.people.filter(p => inTerm(p) && p.cat === 'leadership');
-            const members = M.people.filter(p => inTerm(p) && p.cat === 'member');
-            const advisors = M.people.filter(p => inTerm(p) && p.cat === 'advisor');
-            const alumni = M.people.filter(p => p.cat === 'alumni' || p.alumni);
-            const termOf = (p) => { const tm = M.terms.find(x => x.id === p.term); return tm ? termText(tm) : ''; };
-
-            const addBtn = (cat) => isAdmin ? `<button type="button" class="btn btn-sm" onclick="openPersonModal('','${cat}')">${t('mAddHere')}</button>` : '';
-            const head = (title, sub, cat, first) => `
-                <div class="${first ? '' : 'block-head'}" style="${first ? 'display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.75rem' : ''}">
-                    <div><h2 class="h2">${title}</h2><p class="sub">${sub}</p></div>
-                    <div class="block-actions">${addBtn(cat)}${(first && isAdmin && term) ? `<button type="button" class="btn btn-sm" onclick="deleteTerm('${esc(term.id)}')">${t('mDelTerm')}</button>` : ''}</div>
-                </div>`;
-
-            const tabs = M.terms.length ? `
-                <div class="term-tabs" role="tablist">
-                    ${M.terms.map(tm => `<button type="button" role="tab" class="term-tab ${tm.id === selectedTerm ? 'on' : ''}" onclick="setTerm('${esc(tm.id)}')">${esc(termText(tm))}</button>`).join('')}
-                </div>` : '';
+            const section = (title, sub, cat, emptyKey, bodyHtml, first) => `
+                <section class="block${first ? ' first' : ''}">
+                    <div class="block-head">
+                        <div><h2 class="h2">${title}</h2><p class="sub">${sub}</p></div>
+                        <div class="block-actions">${isAdmin ? `<button type="button" class="btn btn-sm" onclick="openPersonModal('','${cat}')">${t('mAddHere')}</button>` : ''}</div>
+                    </div>
+                    ${bodyHtml || `<p class="empty">${t(emptyKey)}</p>`}
+                </section>`;
 
             container.innerHTML = `
                 <div class="fade-in">
@@ -1441,71 +1449,21 @@
                             <h1 class="h1">${t('mTitle')}</h1>
                             <p class="sub">${t('mSub')}</p>
                         </div>
+
                         ${isAdmin ? `<div class="block-actions">
                             <button type="button" class="btn btn-solid btn-sm" onclick="openPersonModal('','leadership')">${t('mAddPerson')}</button>
-                            <button type="button" class="btn btn-sm" onclick="openTermModal()">${t('mAddTerm')}</button>
                         </div>` : ''}
                     </div>
 
-                    <section style="border-top:2px solid var(--ink);padding-top:1.25rem">
-                        ${tabs}
-                        ${M.terms.length === 0 ? `<p class="empty" style="border:0;padding-top:0">${t('emptyTerms')}</p>` : ''}
-                        ${head(t('secLead', termLbl), t('subLead'), 'leadership', true)}
-                        ${lead.length ? `<div class="people">${lead.map(portraitCard).join('')}</div>` : `<p class="empty">${t('emptyLead')}</p>`}
-                    </section>
-
-                    <section class="block">
-                        ${head(t('secMember', termLbl), t('subMember'), 'member', false)}
-                        ${members.length ? `<div class="rows three">${members.map(p => rowCard(p, '')).join('')}</div>` : `<p class="empty">${t('emptyMember')}</p>`}
-                    </section>
-
-                    <section class="block">
-                        ${head(t('secAdvisor', termLbl), t('subAdvisor'), 'advisor', false)}
-                        ${advisors.length ? `<div class="rows">${advisors.map(p => rowCard(p, 'md')).join('')}</div>` : `<p class="empty">${t('emptyAdvisor')}</p>`}
-                    </section>
-
-                    <section class="block">
-                        ${head(t('secAlumni'), t('subAlumni'), 'alumni', false)}
-                        ${alumni.length ? `<div class="rows three">${alumni.map(p => rowCard(p, '', termOf(p))).join('')}</div>` : `<p class="empty">${t('emptyAlumni')}</p>`}
-                    </section>
+                    ${section(t('secLead'), t('subLead'), 'leadership', 'emptyLead',
+                        lead.length ? `<div class="people">${lead.map(portraitCard).join('')}</div>` : '', true)}
+                    ${section(t('secMember'), t('subMember'), 'member', 'emptyMember',
+                        members.length ? `<div class="rows three">${members.map(p => rowCard(p, '')).join('')}</div>` : '')}
+                    ${section(t('secAdvisor'), t('subAdvisor'), 'advisor', 'emptyAdvisor',
+                        advisors.length ? `<div class="rows">${advisors.map(p => rowCard(p, 'md')).join('')}</div>` : '')}
+                    ${section(t('secAlumni'), t('subAlumni'), 'alumni', 'emptyAlumni',
+                        alumni.length ? `<div class="rows three">${alumni.map(p => rowCard(p, '')).join('')}</div>` : '')}
                 </div>`;
-        }
-
-        /* --- Nhiệm kỳ --- */
-        function openTermModal() {
-            document.getElementById('tm-from').value = '';
-            document.getElementById('tm-to').value = '';
-            document.getElementById('tm-gen').value = '';
-            openModal('term-modal');
-        }
-        async function handleTermSubmit(e) {
-            e.preventDefault();
-            const from = parseInt(document.getElementById('tm-from').value, 10);
-            const to = parseInt(document.getElementById('tm-to').value, 10);
-            const gen = document.getElementById('tm-gen').value.trim();
-            if (!from || !to || from < 2000 || to > 2100 || to < from) { alert(t('tmBad')); return; }
-            const M = getMembers();
-            const label = `${from} - ${to}`;
-            if (M.terms.some(x => x.label === label)) { alert(t('tmDup')); return; }
-            const tm = { id: newId(), from, to, gen, label };
-            M.terms.push(tm);
-            try {
-                await saveMembers(M);
-                selectedTerm = tm.id;
-                closeModal('term-modal');
-                handleRouting();
-                showToast(t('alSaved'));
-            } catch (err) { alert(t('alSaveFail', err.message)); }
-        }
-        async function deleteTerm(id) {
-            const M = getMembers();
-            if (!M.terms.some(x => x.id === id)) return;
-            const doomed = M.people.filter(p => p.term === id && p.cat !== 'alumni' && !p.alumni);
-            if (!confirm(t('cfDelTerm', doomed.length))) return;
-            M.terms = M.terms.filter(x => x.id !== id);
-            M.people = M.people.filter(p => !(p.term === id && p.cat !== 'alumni' && !p.alumni)).map(p => p.term === id ? { ...p, term: '' } : p);
-            try { await saveMembers(M); selectedTerm = null; handleRouting(); }
-            catch (err) { alert(t('alSaveFail', err.message)); }
         }
 
         /* --- Thành viên --- */
@@ -1517,22 +1475,20 @@
             document.getElementById('pm-qcount').textContent = `${document.getElementById('pm-quote').value.length}/150`;
         }
         function updateRolePh() {
-            const cat = document.getElementById('pm-cat').value;
-            const key = { leadership: 'phLead', member: 'phMember', advisor: 'phAdvisor', alumni: 'phAlumni' }[cat];
-            document.getElementById('pm-role').placeholder = t(key);
+            const catEl = document.getElementById('pm-cat');
+            const roleEl = document.getElementById('pm-role');
+            if (!catEl || !roleEl) return;
+            const key = { leadership: 'phLead', member: 'phMember', advisor: 'phAdvisor', alumni: 'phAlumni' }[catEl.value];
+            roleEl.placeholder = t(key);
         }
         function openPersonModal(id, presetCat) {
+
             const M = getMembers();
             const p = id ? M.people.find(x => x.id === id) : null;
             if (id && !p) return;
 
-            const sel = document.getElementById('pm-term');
-            sel.innerHTML = `<option value="">${esc(t('pmTermNone'))}</option>` +
-                M.terms.map(tm => `<option value="${esc(tm.id)}">${esc(termText(tm))}</option>`).join('');
-
             document.getElementById('pm-id').value = id || '';
             document.getElementById('pm-cat').value = p ? p.cat : (presetCat && CATS.includes(presetCat) ? presetCat : 'leadership');
-            sel.value = p ? p.term : (selectedTerm || '');
             document.getElementById('pm-role').value = p ? p.role : '';
             document.getElementById('pm-name').value = p ? p.name : '';
             document.getElementById('pm-quote').value = p && p.quote ? p.quote : '';
@@ -1559,6 +1515,7 @@
                         cv.width = size; cv.height = size;
                         cv.getContext('2d').drawImage(img, sx, sy, side, side, 0, 0, size, size);
                         resolve(cv.toDataURL('image/jpeg', quality));
+
                     };
                     img.src = e.target.result;
                 };
@@ -1580,7 +1537,6 @@
             e.preventDefault();
             const id = document.getElementById('pm-id').value;
             const cat = document.getElementById('pm-cat').value;
-            const term = document.getElementById('pm-term').value;
             const role = document.getElementById('pm-role').value.trim();
             const name = document.getElementById('pm-name').value.trim();
             const quote = document.getElementById('pm-quote').value.trim().slice(0, 150);
@@ -1589,10 +1545,10 @@
             if (email && !validEmail(email)) { alert(t('pmEmailBad')); return; }
 
             const M = getMembers();
-            const old = id ? M.people.find(x => x.id === id) : null;
-            const obj = { id: id || newId(), cat: CATS.includes(cat) ? cat : 'member', term, alumni: cat === 'alumni' ? false : !!(old && old.alumni), role, name };
+            const obj = { id: id || newId(), cat: CATS.includes(cat) ? cat : 'member', role, name };
             if (personAvatar) obj.avatar = personAvatar;
             if (quote) obj.quote = quote;
+
             if (email) obj.email = email;
 
             const i = M.people.findIndex(x => x.id === obj.id);
@@ -1600,19 +1556,10 @@
 
             try {
                 await saveMembers(M);
-                if (obj.term) selectedTerm = obj.term;
                 closeModal('person-modal');
                 handleRouting();
                 showToast(t('alSaved'));
             } catch (err) { alert(t('alSaveFail', err.message)); }
-        }
-        async function toggleAlumni(id) {
-            const M = getMembers();
-            const p = M.people.find(x => x.id === id);
-            if (!p || p.cat === 'alumni') return;
-            p.alumni = !p.alumni;
-            try { await saveMembers(M); handleRouting(); showToast(t('alSaved')); }
-            catch (err) { alert(t('alSaveFail', err.message)); }
         }
         async function deletePerson(id) {
             if (!confirm(t('cfDelPerson'))) return;
@@ -1634,6 +1581,7 @@
             container.innerHTML = `
                 <div class="fade-in">
                     <div class="page-head">
+
                         <div>
                             <p class="eyebrow">${t('cEyebrow')}</p>
                             <h1 class="h1">${t('cTitle')}</h1>
@@ -1666,6 +1614,7 @@
                             </div>
 
                             <div>
+
                                 <div style="display:flex;justify-content:space-between;align-items:flex-end">
                                     <label class="lbl" for="c-message">${t('cMsg')}</label>
                                     <span id="contact-count" class="hint" style="margin:0 0 .4rem">${d.message.length}/2000</span>
@@ -1698,6 +1647,7 @@
                                 <p class="tip" style="border-bottom:0">${t('cTip3')}</p>
                             </div>
                         </aside>
+
                     </div>
                 </div>`;
         }
@@ -1730,6 +1680,7 @@
             const message = document.getElementById('c-message').value.trim();
             const honey = document.getElementById('c-website').value;
             const topic = contactDraft.topic;
+
             const btn = document.getElementById('contact-submit');
             const btnText = document.getElementById('contact-submit-text');
 
@@ -1762,6 +1713,7 @@
                     body: JSON.stringify(payload)
                 });
                 let data = {};
+
                 try { data = await res.json(); } catch (err) {}
                 const okFlag = data.success !== false && data.success !== 'false';
                 if (!res.ok || !okFlag) throw new Error(data.message || ('HTTP ' + res.status));
@@ -1795,6 +1747,7 @@
             renderPreviewImages();
         }
 
+
         async function handleFormSubmit(e) {
             e.preventDefault();
 
@@ -1826,6 +1779,7 @@
             if (id) {
                 const idx = appData[category].findIndex(i => String(i.id) === String(id));
                 if (idx !== -1) appData[category][idx] = postObj;
+
             } else {
                 appData[category].unshift(postObj);
             }
@@ -1843,7 +1797,7 @@
         }
 
         function editPost(category, id) {
-            id = decodeURIComponent(id);
+            try { id = decodeURIComponent(id); } catch (e) {}
             const item = getList(category).find(i => String(i.id) === String(id));
             if (!item) return;
 
@@ -1858,12 +1812,13 @@
             document.getElementById('form-summary-en').value = item.summaryEn || '';
             document.getElementById('form-content-en').value = item.contentEn || '';
             const imgs = asArray(item.images).filter(Boolean);
+
             formImages = (imgs.length === 1 && imgs[0] === LOGO) ? [] : imgs.slice();
             renderPreviewImages();
         }
 
         function deletePost(category, id) {
-            id = decodeURIComponent(id);
+            try { id = decodeURIComponent(id); } catch (e) {}
             if (confirm(t('cfDel'))) {
                 appData[category] = getList(category).filter(i => String(i.id) !== String(id));
                 saveData();
@@ -1891,12 +1846,14 @@
             }
         }
 
+
         async function handleAdminLogin(e) {
             e.preventDefault();
             const rawInput = document.getElementById('admin-pin-input').value;
-            const inputHash = await hashPIN(rawInput.trim());
+            let inputHash = '';
+            try { inputHash = await hashPIN(rawInput.trim()); } catch (err) { console.error(err); }
 
-            if (inputHash === ADMIN_PIN_HASH) {
+            if (inputHash && inputHash === ADMIN_PIN_HASH) {
                 isAdmin = true;
                 closeModal('admin-login-modal');
                 updateAdminAuthBtnText();
@@ -1921,6 +1878,7 @@
             if (!files.length) return;
 
             const statusEl = document.getElementById('blog-upload-status');
+
             statusEl.textContent = t('upProcessing', files.length);
 
             for (let i = 0; i < files.length; i++) {
@@ -1953,6 +1911,7 @@
                         cv.width = width;
                         cv.height = height;
                         cv.getContext('2d').drawImage(img, 0, 0, width, height);
+
                         resolve(cv.toDataURL('image/jpeg', quality));
                     };
                     img.onerror = (err) => reject(err);
@@ -1985,6 +1944,7 @@
             renderPreviewImages();
         }
         function makeFirst(i) {
+
             if (i <= 0 || i >= formImages.length) return;
             const [img] = formImages.splice(i, 1);
             formImages.unshift(img);
@@ -2017,6 +1977,7 @@
         }
 
         function handleHeroSubmit(e) {
+
             e.preventDefault();
             const title = document.getElementById('hero-title').value.trim();
             const desc = document.getElementById('hero-desc').value.trim();
