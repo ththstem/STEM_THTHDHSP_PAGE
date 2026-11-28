@@ -1,10 +1,10 @@
-<!-- điên mất thôi  -->
+<!-- điên mất thoi - feri - 28.11.2026 -->
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CLB STEM THTH ĐHSP</title>
+    <title>STEM Club | Experimental High School HCMUE</title>
 
     <!-- FAVICON -->
     <link rel="icon" type="image/png" href="STEM_THTHDHSP_LOGO.png">
@@ -14,307 +14,469 @@
     <!-- Tailwind CSS & FontAwesome -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <!-- FONTS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Shrikhand&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,wght@1,800&display=swap" rel="stylesheet">
+
     <!-- FIREBASE SDK -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
     <style>
-        :root {
-            --font-shrikhand: 'Shrikhand', cursive;
+        /*
+          BẢNG MÀU:
+          Palladian #EEE9DF | Oatmeal #C9C1B1 | Blue Fantastic #2C3B4D
+          Burning Flame #FFB162 | Truffle Trouble #A35139 | Abyssal Anchorfish Blue #1B2632
+        */
+        :root, [data-theme="dark"] {
+            --bg: #2C3B4D;
+            --nav: #1B2632;
+            --nav-text: #C9C1B1;
+            --nav-strong: #EEE9DF;
+            --nav-line: rgba(238,233,223,.16);
+            --nav-accent: #FFB162;
+            --on-bg: #EEE9DF;
+            --on-bg-soft: #C9C1B1;
+            --on-bg-line: rgba(238,233,223,.22);
+            --accent: #FFB162;
+            --accent-rgb: 255,177,98;
+            --card: #EEE9DF;
+            --ink: #1B2632;
+            --ink-soft: #5A6577;
+            --line: #C9C1B1;
+            --field: #F7F4ED;
+            --btn: #A35139;
+            --btn-text: #EEE9DF;
+            --link: #A35139;
+            --hero-btn-bg: #FFB162;
+            --hero-btn-text: #1B2632;
+            --chip-active-bg: #FFB162;
+            --chip-active-text: #1B2632;
+            --shadow: 0 10px 30px rgba(0,0,0,.35);
         }
-
-        body { 
-            font-family: 'Plus Jakarta Sans', sans-serif; 
-            background-color: #060b13;
-            color: #f1f5f9;
+        [data-theme="light"] {
+            --bg: #EEE9DF;
+            --nav: #1B2632;
+            --nav-text: #C9C1B1;
+            --nav-strong: #EEE9DF;
+            --nav-line: rgba(238,233,223,.16);
+            --nav-accent: #FFB162;
+            --on-bg: #1B2632;
+            --on-bg-soft: #4A5668;
+            --on-bg-line: rgba(27,38,50,.22);
+            --accent: #A35139;
+            --accent-rgb: 163,81,57;
+            --card: #F9F6F0;
+            --ink: #1B2632;
+            --ink-soft: #66707F;
+            --line: #C9C1B1;
+            --field: #EEE9DF;
+            --btn: #A35139;
+            --btn-text: #EEE9DF;
+            --link: #A35139;
+            --hero-btn-bg: #1B2632;
+            --hero-btn-text: #EEE9DF;
+            --chip-active-bg: #1B2632;
+            --chip-active-text: #EEE9DF;
+            --shadow: 0 10px 30px rgba(44,59,77,.18);
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--on-bg);
             overflow-x: hidden;
             position: relative;
+            transition: background-color .25s, color .25s;
         }
+        .brand-font { font-family: 'Fraunces', serif; font-style: italic; font-weight: 800; }
+        .accent { color: var(--accent); }
+        .link-c { color: var(--link); }
 
         #particle-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 0;
-            pointer-events: none;
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: 0; pointer-events: none;
         }
 
-        .noders-title-main {
-            font-family: var(--font-shrikhand);
-            color: #ffffff;
-            letter-spacing: 0.02em;
-            text-shadow: 0 0 25px rgba(59, 130, 246, 0.6);
+        /* NAVBAR */
+        .topnav {
+            background: var(--nav);
+            border-bottom: 1px solid var(--nav-line);
+            position: sticky; top: 0; z-index: 40;
+        }
+        .nav-link {
+            color: var(--nav-text);
+            padding: .5rem .85rem;
+            border-radius: .6rem;
+            font-size: .95rem; font-weight: 500;
+            transition: color .2s, background .2s;
+            display: inline-flex; align-items: center; gap: .5rem;
+        }
+        .nav-link:hover { color: var(--nav-strong); }
+        .nav-link.active { color: var(--nav-accent); background: var(--nav-line); }
+        .nav-btn {
+            color: var(--nav-strong);
+            border: 1px solid var(--nav-line);
+            padding: .55rem 1rem;
+            border-radius: .6rem;
+            font-size: .9rem; font-weight: 600;
+            display: inline-flex; align-items: center; gap: .45rem;
+            transition: background .2s;
+        }
+        .nav-btn:hover { background: var(--nav-line); }
+        .nav-icon-btn {
+            width: 2.4rem; height: 2.4rem;
+            display: inline-flex; align-items: center; justify-content: center;
+            color: var(--nav-strong);
+            border: 1px solid var(--nav-line);
+            border-radius: .6rem;
+            font-size: .8rem; font-weight: 700;
+            transition: background .2s;
+        }
+        .nav-icon-btn:hover { background: var(--nav-line); }
+
+        /* HERO / TYPO */
+        .hero-title { font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: var(--on-bg); }
+        .hero-soft { color: var(--on-bg-soft); }
+        .section-title { color: var(--on-bg); }
+        .btn-light {
+            background: var(--hero-btn-bg); color: var(--hero-btn-text); font-weight: 600;
+            border-radius: .5rem; padding: .95rem 1.6rem; font-size: 1rem;
+            display: inline-flex; align-items: center; gap: .6rem;
+            transition: transform .2s, box-shadow .2s;
+        }
+        .btn-light:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+        .btn-outline {
+            border: 1px solid var(--on-bg-line); color: var(--on-bg); font-weight: 600;
+            border-radius: .5rem; padding: .95rem 1.6rem; font-size: 1rem;
+            display: inline-flex; align-items: center; gap: .6rem;
+            transition: background .2s;
+        }
+        .btn-outline:hover { background: var(--on-bg-line); }
+        .arrow-btn {
+            width: 2.25rem; height: 2.25rem; border-radius: .6rem;
+            border: 1px solid var(--on-bg-line); color: var(--on-bg);
+            display: inline-flex; align-items: center; justify-content: center; font-size: .75rem;
+            transition: background .2s;
+        }
+        .arrow-btn:hover { background: var(--on-bg-line); }
+        .stat-row { border-top: 1px solid var(--on-bg-line); }
+        .stat-num { font-size: 3rem; font-weight: 600; line-height: 1; color: var(--on-bg); }
+        .stat-lbl { color: var(--on-bg-soft); font-size: 1.05rem; margin-top: .6rem; }
+
+        /* CARDS & FORMS */
+        .card-bg {
+            background: var(--card);
+            color: var(--ink);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
+        }
+        .card-hover { transition: transform .25s, box-shadow .25s; }
+        .card-hover:hover { transform: translateY(-3px); }
+        .muted { color: var(--ink-soft); }
+        .lbl { display: block; font-size: .75rem; color: var(--ink-soft); font-weight: 600; margin-bottom: .35rem; }
+        .field {
+            width: 100%;
+            background: var(--field);
+            border: 1px solid var(--line);
+            color: var(--ink);
+            border-radius: .75rem;
+            padding: .6rem 1rem;
+            font-size: .875rem;
+            outline: none;
+            transition: border-color .2s;
+        }
+        .field:focus { border-color: #A35139; }
+        .field::placeholder { color: #8d95a3; }
+        .btn-primary {
+            background: var(--btn); color: var(--btn-text);
+            font-weight: 600; border-radius: .75rem;
+            transition: transform .2s, opacity .2s;
+        }
+        .btn-primary:hover { transform: scale(1.02); opacity: .92; }
+        .btn-ghost {
+            background: transparent; color: var(--ink);
+            border: 1px solid var(--line);
+            font-weight: 500; border-radius: .75rem;
+            transition: background .2s;
+        }
+        .btn-ghost:hover { background: rgba(27,38,50,.07); }
+        .btn-flame { background: #FFB162; color: #1B2632; font-weight: 600; transition: transform .2s, opacity .2s; }
+        .btn-flame:hover { transform: scale(1.02); opacity: .92; }
+        .tag-stem { background: #FFB162; color: #1B2632; }
+        .tag-sp { background: #A35139; color: #EEE9DF; }
+        .file-input::file-selector-button {
+            margin-right: .75rem; padding: .5rem 1rem; border: 0; border-radius: .75rem;
+            background: #A35139; color: #EEE9DF; font-weight: 600; font-size: .75rem; cursor: pointer;
         }
 
-        .active-tab { 
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); 
-            color: white !important; 
-            box-shadow: 0 0 20px rgba(37, 99, 235, 0.5); 
-        }
+        /* FOOTER */
+        .footer-bg { background: var(--nav); color: var(--nav-text); border-top: 1px solid var(--nav-line); }
+        .footer-bg a:hover { color: var(--nav-strong); }
 
-        .glass-card {
-            background: rgba(15, 23, 42, 0.7);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(51, 65, 85, 0.6);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .glass-card:hover {
-            border-color: rgba(59, 130, 246, 0.6);
-            box-shadow: 0 0 25px rgba(59, 130, 246, 0.2);
-        }
-
+        /* EFFECTS */
         .click-ripple {
-            position: absolute;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(59, 130, 246, 0.8) 0%, rgba(147, 51, 234, 0.4) 50%, rgba(0,0,0,0) 80%);
+            position: absolute; border-radius: 50%;
+            background: radial-gradient(circle, rgba(var(--accent-rgb), .75) 0%, rgba(var(--accent-rgb), .25) 50%, rgba(0,0,0,0) 80%);
             transform: scale(0);
             animation: ripple-animation 0.6s ease-out forwards;
-            pointer-events: none;
-            z-index: 9999;
+            pointer-events: none; z-index: 9999;
         }
-
-        @keyframes ripple-animation {
-            to {
-                transform: scale(3.5);
-                opacity: 0;
-            }
-        }
-
+        @keyframes ripple-animation { to { transform: scale(3.5); opacity: 0; } }
         .fade-in { animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
         }
-
-        /* Custom Scrollbar cho Carousel */
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-blue-500 selection:text-white">
+<body class="min-h-screen flex flex-col">
 
     <!-- CANVAS BACKGROUND -->
     <canvas id="particle-canvas"></canvas>
 
-    <!-- HEADER -->
-    <header class="bg-slate-950/90 border-b border-slate-800/80 sticky top-0 z-40 backdrop-blur-2xl shadow-[0_4px_30px_rgba(0,0,0,0.5)] text-white">
-        <div class="max-w-[95%] mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-6">
-            
-            <div class="flex items-center gap-4 cursor-pointer group" onclick="navigateTo('home')">
-                <div class="w-14 h-14 bg-blue-500/10 rounded-2xl p-2 flex items-center justify-center border border-blue-500/40 group-hover:scale-105 group-hover:border-blue-400 transition duration-300 overflow-hidden shrink-0 shadow-[0_0_20px_rgba(59,130,246,0.3)]">
-                    <img src="STEM_THTHDHSP_LOGO.png" alt="CLB STEM Logo" class="w-full h-full object-contain" onerror="this.src='https://via.placeholder.com/150?text=STEM'">
+    <!-- THANH ĐIỀU HƯỚNG -->
+    <header class="topnav">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 py-3 flex flex-col lg:flex-row justify-between items-center gap-3">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+                <div class="w-10 h-10 rounded-lg p-1 flex items-center justify-center overflow-hidden shrink-0" style="background:#EEE9DF">
+                    <img src="STEM_THTHDHSP_LOGO.png" alt="STEM Club Logo" class="w-full h-full object-contain" onerror="this.src='https://via.placeholder.com/150?text=STEM'">
                 </div>
-                <div>
-                    <h1 class="text-xl sm:text-3xl lg:text-[1.85rem] leading-none font-['Shrikhand',cursive] text-white tracking-wide whitespace-nowrap flex items-center gap-2">
-                        CLB STEM <span class="text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]">THTH ĐHSP</span>
-                    </h1>
-                    <div class="flex items-center gap-2 text-xs text-white mt-1.5 font-medium">
-                        <span id="status-mode" class="text-white flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                            Cập nhật: <span id="last-updated-time" class="text-white">Đang đồng bộ...</span>
-                        </span>
-                    </div>
+                <div class="leading-tight">
+                    <span class="brand-font text-2xl block" style="color:var(--nav-strong)">STEM Club</span>
+                    <span class="text-[10px] block" style="color:var(--nav-text)">Experimental High School HCMUE</span>
                 </div>
             </div>
 
-            <nav class="flex bg-slate-900/90 p-1.5 rounded-2xl border border-slate-800/80 shadow-inner backdrop-blur-md">
-                <button onclick="navigateTo('home')" id="nav-home" class="px-6 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 text-white">
-                    <i class="fa-solid fa-house text-xs text-white"></i> Trang Chủ
+            <nav class="flex items-center gap-1 flex-wrap justify-center">
+                <button onclick="navigateTo('home')" id="nav-home" class="nav-link active">
+                    <i class="fa-solid fa-house text-xs"></i> <span data-i18n="navHome">Trang Chủ</span>
                 </button>
-                <button onclick="navigateTo('stem')" id="nav-stem" class="px-6 py-2.5 rounded-xl text-sm font-bold text-white hover:text-white transition flex items-center gap-2">
-                    <i class="fa-solid fa-camera text-xs text-white"></i> Hoạt Động & Sự Kiện
+                <button onclick="navigateTo('stem')" id="nav-stem" class="nav-link">
+                    <i class="fa-solid fa-camera text-xs"></i> <span data-i18n="navStem">Hoạt Động & Sự Kiện</span>
                 </button>
-                <button onclick="navigateTo('sp')" id="nav-sp" class="px-6 py-2.5 rounded-xl text-sm font-bold text-white hover:text-white transition flex items-center gap-2">
-                    <i class="fa-solid fa-microchip text-xs text-white"></i> Sản Phẩm Kỹ Thuật
+                <button onclick="navigateTo('sp')" id="nav-sp" class="nav-link">
+                    <i class="fa-solid fa-microchip text-xs"></i> <span data-i18n="navSp">Sản Phẩm Kỹ Thuật</span>
                 </button>
             </nav>
 
-            <div class="flex items-center gap-3">
-                <button id="btn-auth" onclick="toggleAdminLogin()" class="px-5 py-2.5 bg-amber-500/10 border border-amber-500/40 text-white hover:bg-amber-500 hover:text-white text-xs font-bold rounded-xl flex items-center gap-2 transition duration-300 shadow-lg shadow-amber-500/10">
-                    <i class="fa-solid fa-lock text-white" id="admin-auth-icon"></i> <span id="admin-auth-text" class="text-white">Login</span>
+            <div class="flex items-center gap-2 flex-wrap justify-center">
+                <!-- NÚT SONG NGỮ -->
+                <button onclick="toggleLang()" class="nav-icon-btn" title="Language / Ngôn ngữ" style="width:auto;padding:0 .7rem;gap:.4rem;">
+                    <i class="fa-solid fa-globe"></i> <span id="lang-label">VI</span>
+                </button>
+                <!-- NÚT SÁNG / TỐI -->
+                <button onclick="toggleTheme()" class="nav-icon-btn" title="Theme">
+                    <i id="theme-icon" class="fa-solid fa-sun"></i>
+                </button>
+                <!-- NÚT ĐĂNG NHẬP / ĐĂNG XUẤT (trá hình) -->
+                <button id="btn-auth" onclick="toggleAdminLogin()" class="nav-btn">
+                    <i class="fa-solid fa-paper-plane" id="admin-auth-icon" style="color:#FFB162"></i> <span id="admin-auth-text">Nhắn gửi thông điệp</span>
                 </button>
             </div>
         </div>
     </header>
 
     <!-- MAIN CONTENT -->
-    <main class="max-w-[95%] mx-auto px-4 py-8 flex-1 w-full relative z-10">
+    <main class="max-w-7xl mx-auto px-4 md:px-8 py-10 flex-1 w-full relative z-10">
         <div id="app-content">
-            <div class="text-center py-20 text-slate-500">
-                <i class="fa-solid fa-circle-notch fa-spin text-3xl mb-3 text-blue-500"></i>
-                <p class="text-sm">Đang tải dữ liệu từ Firebase...</p>
+            <div class="text-center py-20 hero-soft">
+                <i class="fa-solid fa-circle-notch fa-spin text-3xl mb-3 accent"></i>
+                <p class="text-sm" data-i18n="loading">Đang tải dữ liệu từ Firebase...</p>
             </div>
         </div>
     </main>
 
     <!-- FOOTER -->
-    <footer class="border-t border-slate-800/80 bg-slate-950/95 backdrop-blur-2xl pt-14 pb-8 text-white text-sm relative z-10 mt-12">
-        <div class="max-w-[95%] mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
-            <div class="space-y-4 md:col-span-1">
-                <div class="flex items-center gap-3.5">
-                    <img src="STEM_THTHDHSP_LOGO.png" class="w-12 h-12 object-contain" onerror="this.src='https://via.placeholder.com/150?text=STEM'">
-                    <span class="text-xl font-['Shrikhand',cursive] text-white tracking-wide">CLB STEM <span class="text-white">THTH ĐHSP</span></span>
+    <footer class="footer-bg pt-14 pb-8 text-sm relative z-10 mt-12">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
+            <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg p-1 flex items-center justify-center overflow-hidden shrink-0" style="background:#EEE9DF">
+                        <img src="STEM_THTHDHSP_LOGO.png" class="w-full h-full object-contain" onerror="this.src='https://via.placeholder.com/150?text=STEM'">
+                    </div>
+                    <span class="brand-font text-2xl" style="color:var(--nav-strong)">STEM Club</span>
                 </div>
-                <p class="text-xs text-white leading-relaxed">
-                    CLB STEM trường Trung học Thực hành Đại học Sư phạm - nơi khơi nguồn đam mê sáng tạo khoa học và công nghệ dành cho học sinh.
-                </p>
+                <p class="text-xs leading-relaxed" data-i18n="footDesc">STEM Club trường Experimental High School HCMUE – nơi khơi nguồn đam mê sáng tạo khoa học và công nghệ dành cho học sinh.</p>
             </div>
-            
+
             <div>
-                <h4 class="text-white font-bold text-sm mb-4 uppercase tracking-wider flex items-center gap-2">
-                    <i class="fa-solid fa-compass text-white"></i> Khám Phá
+                <h4 class="font-bold text-sm mb-4 uppercase tracking-wider flex items-center gap-2" style="color:var(--nav-strong)">
+                    <i class="fa-solid fa-compass" style="color:#FFB162"></i> <span data-i18n="footExplore">Khám Phá</span>
                 </h4>
                 <ul class="space-y-2.5 text-xs">
-                    <li><a href="#home" class="text-white hover:underline transition flex items-center gap-2"><i class="fa-solid fa-angle-right text-[10px] text-white"></i> Trang chủ</a></li>
-                    <li><a href="#stem" class="text-white hover:underline transition flex items-center gap-2"><i class="fa-solid fa-angle-right text-[10px] text-white"></i> Hoạt động Gần Đây</a></li>
-                    <li><a href="#sp" class="text-white hover:underline transition flex items-center gap-2"><i class="fa-solid fa-angle-right text-[10px] text-white"></i> Sản phẩm Kỹ thuật</a></li>
+                    <li><a href="#home" class="transition flex items-center gap-2"><i class="fa-solid fa-angle-right text-[10px]"></i> <span data-i18n="footHome">Trang chủ</span></a></li>
+                    <li><a href="#stem" class="transition flex items-center gap-2"><i class="fa-solid fa-angle-right text-[10px]"></i> <span data-i18n="footRecent">Hoạt động Gần Đây</span></a></li>
+                    <li><a href="#sp" class="transition flex items-center gap-2"><i class="fa-solid fa-angle-right text-[10px]"></i> <span data-i18n="footTech">Sản phẩm Kỹ thuật</span></a></li>
                 </ul>
             </div>
 
             <div>
-                <h4 class="text-white font-bold text-sm mb-4 uppercase tracking-wider flex items-center gap-2">
-                    <i class="fa-solid fa-location-dot text-white"></i> Liên Hệ
+                <h4 class="font-bold text-sm mb-4 uppercase tracking-wider flex items-center gap-2" style="color:var(--nav-strong)">
+                    <i class="fa-solid fa-location-dot" style="color:#FFB162"></i> <span data-i18n="footContact">Liên Hệ</span>
                 </h4>
-                <ul class="space-y-2.5 text-xs text-white">
+                <ul class="space-y-2.5 text-xs">
                     <li class="flex items-start gap-2.5">
-                        <i class="fa-solid fa-building text-white mt-0.5"></i> 
-                        <span class="text-white">280 An Dương Vương, Phường Chợ Quán, TP. HCM</span>
+                        <i class="fa-solid fa-building mt-0.5"></i>
+                        <span data-i18n="footAddr">280 An Dương Vương, Phường Chợ Quán, TP. HCM</span>
                     </li>
                     <li class="flex items-center gap-2.5">
-                        <i class="fa-solid fa-envelope text-white"></i> 
-                        <a href="mailto:ththstem@hcmue.edu.vn" class="text-white hover:underline transition">ththstem@hcmue.edu.vn</a>
+                        <i class="fa-solid fa-envelope"></i>
+                        <a href="mailto:ththstem@hcmue.edu.vn" class="transition">ththstem@hcmue.edu.vn</a>
                     </li>
                 </ul>
             </div>
 
             <div>
-                <h4 class="text-white font-bold text-sm mb-4 uppercase tracking-wider flex items-center gap-2">
-                    <i class="fa-solid fa-share-nodes text-white"></i> Mạng Xã Hội
+                <h4 class="font-bold text-sm mb-4 uppercase tracking-wider flex items-center gap-2" style="color:var(--nav-strong)">
+                    <i class="fa-solid fa-share-nodes" style="color:#FFB162"></i> <span data-i18n="footSocial">Mạng Xã Hội</span>
                 </h4>
                 <div class="flex gap-3">
-                    <a href="https://www.facebook.com/STEMthth?locale=vi_VN" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-slate-900 border border-slate-800 rounded-xl flex items-center justify-center text-white hover:bg-blue-600 transition shadow-md hover:shadow-blue-500/50" title="Facebook CLB STEM">
-                        <i class="fa-brands fa-facebook-f text-base text-white"></i>
+                    <a href="https://www.facebook.com/STEMthth?locale=vi_VN" target="_blank" rel="noopener noreferrer" class="nav-icon-btn" title="Facebook STEM Club">
+                        <i class="fa-brands fa-facebook-f text-base"></i>
                     </a>
                 </div>
             </div>
         </div>
 
-        <div class="max-w-[95%] mx-auto px-4 pt-6 border-t border-slate-900 text-center text-xs text-white flex flex-col sm:flex-row justify-between items-center gap-4">
-            <p class="text-white">© 2026 Câu Lạc Bộ STEM THTH ĐHSP. All rights reserved.</p>
+        <div class="max-w-7xl mx-auto px-4 md:px-8 pt-6 text-center text-xs flex flex-col sm:flex-row justify-between items-center gap-4" style="border-top:1px solid var(--nav-line)">
+            <p data-i18n="footCopy">© 2026 STEM Club – Experimental High School HCMUE. All rights reserved.</p>
         </div>
     </footer>
 
-    <!-- MODALS -->
+    <!-- LIGHTBOX -->
     <div id="lightbox" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4 backdrop-blur-md cursor-zoom-out" onclick="closeLightbox()">
-        <img id="lightbox-img" src="" class="max-w-full max-h-[90vh] rounded-2xl shadow-2xl object-contain border border-slate-800">
+        <img id="lightbox-img" src="" class="max-w-full max-h-[90vh] rounded-2xl shadow-2xl object-contain">
     </div>
 
-    <!-- MODAL LOGIN ADMIN -->
-    <div id="admin-login-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-4 z-50">
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-sm w-full p-6 shadow-2xl">
-            <h2 class="text-xl font-bold mb-2 text-amber-400 flex items-center gap-2">
-                <i class="fa-solid fa-lock"></i> Login
-            </h2>
-            <p class="text-xs text-slate-400 mb-6">Tính năng này tạm thời chưa hoạt động</p>
-            
+    <!-- MODAL ĐĂNG NHẬP (giao diện trá hình) -->
+    <div id="admin-login-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
+        <div class="card-bg w-full max-w-sm rounded-2xl p-6 space-y-4 relative">
+            <div class="text-center">
+                <div class="w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-2 text-xl border" style="background:rgba(255,177,98,.2);color:#A35139;border-color:rgba(163,81,57,.35)">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </div>
+                <h3 class="text-lg font-bold" data-i18n="loginTitle">Nhắn gửi thông điệp</h3>
+                <p class="text-xs muted" data-i18n="loginSub">Hãy gõ bất kì điều gì bạn muốn</p>
+            </div>
             <form onsubmit="handleAdminLogin(event)" class="space-y-4">
-                <input type="password" id="admin-pin-input" required placeholder="••••" class="w-full bg-slate-950 border border-slate-800 rounded-2xl px-4 py-3 text-white focus:outline-none focus:border-amber-500 text-center tracking-[1rem] text-xl font-bold">
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('admin-login-modal')" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-semibold transition">Hủy</button>
-                    <button type="submit" class="px-5 py-2.5 bg-amber-600 hover:bg-amber-500 text-white font-semibold rounded-xl text-xs transition shadow-lg shadow-amber-600/20">Xác nhận</button>
+                <div>
+                    <label class="lbl" data-i18n="loginLabel">Chúc bạn có một ngày vui vẻ</label>
+                    <input type="password" id="admin-pin-input" required data-i18n-ph="loginPh" placeholder="hé lô bạn có vui hong" class="field font-mono tracking-wider">
+                </div>
+                <div class="flex gap-3">
+                    <button type="button" onclick="closeModal('admin-login-modal')" class="flex-1 btn-ghost py-2 text-xs" data-i18n="cancel">Hủy</button>
+                    <button type="submit" class="flex-1 btn-primary py-2 text-xs" data-i18n="confirm">Xác Nhận</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- MODAL BÀI BÁO / DỰ ÁN -->
-    <div id="item-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-4 z-50">
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-3xl w-full p-6 md:p-8 max-h-[90vh] overflow-y-auto shadow-2xl">
+    <div id="item-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
+        <div class="card-bg rounded-2xl max-w-3xl w-full p-6 md:p-8 max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center mb-6">
-                <h2 id="modal-title" class="text-2xl font-bold text-blue-400">Thêm Bài Viết Mới</h2>
-                <button onclick="closeModal('item-modal')" class="text-slate-500 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
+                <h2 id="modal-title" class="text-2xl font-bold link-c">Thêm Bài Viết Mới</h2>
+                <button onclick="closeModal('item-modal')" class="muted hover:opacity-70 text-lg"><i class="fa-solid fa-xmark"></i></button>
             </div>
 
-            <form id="item-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+            <form id="item-form" onsubmit="handleFormSubmit(event)" class="space-y-5">
                 <input type="hidden" id="form-id">
                 <input type="hidden" id="form-category" value="stem">
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div class="md:col-span-2">
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Tiêu đề bài viết</label>
-                        <input type="text" id="form-title" required placeholder="Nhập tiêu đề..." class="w-full bg-slate-950 border border-slate-800 rounded-2xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 font-semibold">
+                        <label class="lbl uppercase tracking-wider" data-i18n="fTitle">Tiêu đề bài viết</label>
+                        <input type="text" id="form-title" required data-i18n-ph="fTitlePh" placeholder="Nhập tiêu đề..." class="field font-semibold">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Tag / Chuyên Mục</label>
-                        <select id="form-tag" class="w-full bg-slate-950 border border-slate-800 rounded-2xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 font-semibold text-xs">
-                            <option value="Hoạt Động Gần Đây">Hoạt Động Gần Đây</option>
-                            <option value="Sản Phẩm Kỹ Thuật">Sản Phẩm Kỹ Thuật</option>
-                            <option value="Sự kiện & Workshop">Sự kiện & Workshop</option>
-                            <option value="CLB STEM">CLB STEM</option>
+                        <label class="lbl uppercase tracking-wider" data-i18n="fTag">Tag / Chuyên Mục</label>
+                        <select id="form-tag" class="field text-xs font-semibold">
+                            <option value="Hoạt Động Gần Đây" data-i18n="tagRecent">Hoạt Động Gần Đây</option>
+                            <option value="Sản Phẩm Kỹ Thuật" data-i18n="tagTech">Sản Phẩm Kỹ Thuật</option>
+                            <option value="Sự kiện & Workshop" data-i18n="tagEvent">Sự kiện & Workshop</option>
+                            <option value="CLB STEM" data-i18n="tagClub">STEM Club</option>
                         </select>
                     </div>
                 </div>
 
-                <div class="space-y-3 bg-slate-950/50 p-4 rounded-2xl border border-slate-800/80">
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">Tải Ảnh Bài Đăng</label>
-                    <input type="file" accept="image/*" multiple onchange="uploadMultipleFiles(event)" class="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-500 cursor-pointer">
+                <div class="space-y-3 p-4 rounded-2xl border" style="background:var(--field);border-color:var(--line)">
+                    <label class="lbl uppercase tracking-wider" data-i18n="fImages">Tải Ảnh Bài Đăng</label>
+                    <input type="file" accept="image/*" multiple onchange="uploadMultipleFiles(event)" class="file-input w-full text-xs muted cursor-pointer">
                     <p id="blog-upload-status" class="text-xs font-medium"></p>
-
                     <div>
-                        <label class="block text-[11px] text-slate-500 mb-1">Hoặc dán thủ công danh sách URL ảnh (mỗi link 1 dòng):</label>
-                        <textarea id="form-image-urls" rows="2" placeholder="https://example.com/image1.jpg" oninput="updatePreviewFromText()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"></textarea>
+                        <label class="lbl" data-i18n="fUrls">Hoặc dán thủ công danh sách URL ảnh (mỗi link 1 dòng):</label>
+                        <textarea id="form-image-urls" rows="2" placeholder="https://example.com/image1.jpg" oninput="updatePreviewFromText()" class="field !text-xs"></textarea>
                     </div>
-
                     <div id="gallery-preview-container" class="grid grid-cols-3 md:grid-cols-4 gap-2 pt-2"></div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Tóm tắt ngắn</label>
-                    <textarea id="form-summary" rows="3" required placeholder="Nhập mô tả tóm tắt..." class="w-full bg-slate-950 border border-slate-800 rounded-2xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500 leading-relaxed"></textarea>
+                    <label class="lbl uppercase tracking-wider" data-i18n="fSummary">Tóm tắt ngắn</label>
+                    <textarea id="form-summary" rows="3" required data-i18n-ph="fSummaryPh" placeholder="Nhập mô tả tóm tắt..." class="field leading-relaxed"></textarea>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Nội dung chi tiết Blog</label>
-                    <textarea id="form-content" rows="6" placeholder="Nhập nội dung chi tiết bài viết ở đây..." class="w-full bg-slate-950 border border-slate-800 rounded-2xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500 leading-relaxed"></textarea>
+                    <label class="lbl uppercase tracking-wider" data-i18n="fContent">Nội dung chi tiết Blog</label>
+                    <textarea id="form-content" rows="6" data-i18n-ph="fContentPh" placeholder="Nhập nội dung chi tiết bài viết ở đây..." class="field leading-relaxed"></textarea>
                 </div>
 
-                <div class="flex justify-end gap-3 pt-4 border-t border-slate-800">
-                    <button type="button" onclick="closeModal('item-modal')" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-semibold transition">Hủy bỏ</button>
-                    <button type="submit" id="btn-submit-post" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-xs transition shadow-lg shadow-blue-600/20">Lưu & Đăng Bài</button>
+                <!-- BẢN TIẾNG ANH (TÙY CHỌN) -->
+                <div class="space-y-3 p-4 rounded-2xl border" style="background:var(--field);border-color:var(--line)">
+                    <div>
+                        <label class="lbl uppercase tracking-wider" data-i18n="fTitleEn">Tiêu đề tiếng Anh (tùy chọn)</label>
+                        <input type="text" id="form-title-en" class="field">
+                    </div>
+                    <div>
+                        <label class="lbl uppercase tracking-wider" data-i18n="fSummaryEn">Tóm tắt tiếng Anh (tùy chọn)</label>
+                        <textarea id="form-summary-en" rows="2" class="field"></textarea>
+                    </div>
+                    <div>
+                        <label class="lbl uppercase tracking-wider" data-i18n="fContentEn">Nội dung tiếng Anh (tùy chọn)</label>
+                        <textarea id="form-content-en" rows="4" class="field"></textarea>
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-4" style="border-top:1px solid var(--line)">
+                    <button type="button" onclick="closeModal('item-modal')" class="btn-ghost px-5 py-2.5 text-xs" data-i18n="cancel2">Hủy bỏ</button>
+                    <button type="submit" id="btn-submit-post" class="btn-primary px-6 py-2.5 text-xs" data-i18n="btnSave">Lưu & Đăng Bài</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- MODAL BANNER -->
-    <div id="hero-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-4 z-50">
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-xl w-full p-6 shadow-2xl">
-            <h2 class="text-xl font-bold mb-4 text-amber-400">✏️ Chỉnh Sửa Banner Trang Chủ</h2>
+    <div id="hero-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
+        <div class="card-bg rounded-2xl max-w-xl w-full p-6 max-h-[90vh] overflow-y-auto">
+            <h2 class="text-xl font-bold mb-4 link-c" data-i18n="hModalTitle">Chỉnh Sửa Banner Trang Chủ</h2>
             <form onsubmit="handleHeroSubmit(event)" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-bold text-slate-400 mb-1">Tiêu đề chính</label>
-                    <input type="text" id="hero-title" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none">
+                    <label class="lbl" data-i18n="hMain">Tiêu đề chính</label>
+                    <input type="text" id="hero-title" required class="field">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-400 mb-1">Mô tả tóm tắt</label>
-                    <textarea id="hero-desc" rows="3" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none"></textarea>
+                    <label class="lbl" data-i18n="hDesc">Mô tả tóm tắt</label>
+                    <textarea id="hero-desc" rows="3" required class="field"></textarea>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-400 mb-1">Danh sách URL Ảnh Slideshow (mỗi URL 1 dòng)</label>
-                    <textarea id="hero-image-urls" rows="3" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none" placeholder="STEM_THTHDHSP_LOGO.png"></textarea>
+                    <label class="lbl" data-i18n="hTitleEn">Tiêu đề chính (tiếng Anh, tùy chọn)</label>
+                    <input type="text" id="hero-title-en" class="field">
+                </div>
+                <div>
+                    <label class="lbl" data-i18n="hDescEn">Mô tả tóm tắt (tiếng Anh, tùy chọn)</label>
+                    <textarea id="hero-desc-en" rows="3" class="field"></textarea>
+                </div>
+                <div>
+                    <label class="lbl" data-i18n="hImgs">Danh sách URL Ảnh Slideshow (mỗi URL 1 dòng)</label>
+                    <textarea id="hero-image-urls" rows="3" class="field !text-xs" placeholder="STEM_THTHDHSP_LOGO.png"></textarea>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('hero-modal')" class="px-4 py-2 bg-slate-800 text-slate-300 rounded-xl text-xs font-semibold">Hủy</button>
-                    <button type="submit" class="px-5 py-2 bg-amber-600 hover:bg-amber-500 text-white font-semibold rounded-xl text-xs shadow-lg">Lưu Banner</button>
+                    <button type="button" onclick="closeModal('hero-modal')" class="btn-ghost px-4 py-2 text-xs" data-i18n="cancel">Hủy</button>
+                    <button type="submit" class="btn-primary px-5 py-2 text-xs" data-i18n="hSave">Lưu Banner</button>
                 </div>
             </form>
         </div>
@@ -322,6 +484,171 @@
 
     <!-- SCRIPT LOGIC & FIREBASE -->
     <script>
+        /* ================= SONG NGỮ (i18n) ================= */
+        const I18N = {
+            vi: {
+                pageTitle: 'STEM Club | Experimental High School HCMUE',
+                navHome: 'Trang Chủ', navStem: 'Hoạt Động & Sự Kiện', navSp: 'Sản Phẩm Kỹ Thuật',
+                authIn: 'Nhắn gửi thông điệp', authOut: 'Chúc bạn may mắn',
+                loading: 'Đang tải dữ liệu từ Firebase...',
+                updated: 'Cập nhật:',
+                welcome: 'Chào mừng đến với STEM Club',
+                heroDefaultTitle: 'STEM Club',
+                heroDefaultDesc: 'Chào mừng bạn đến với không gian chia sẻ kiến thức, dự án kỹ thuật và các hoạt động sáng tạo của STEM Club.',
+                btnExplore: 'Khám Phá Hoạt Động', btnProducts: 'Sản Phẩm Kỹ Thuật', editBanner: 'Sửa Banner',
+                statStem: 'Bài đăng hoạt động', statSp: 'Sản phẩm kỹ thuật', statViews: 'Lượt truy cập hệ thống',
+                carStemTitle: 'Các Hoạt Động & Sự Kiện Gần Đây', carStemSub: 'Các chương trình, buổi workshop và sự kiện nổi bật',
+                carSpTitle: 'Các Sản Phẩm Kỹ Thuật Gần Đây', carSpSub: 'Các mô hình, sản phẩm do thành viên chế tạo',
+                viewAll: 'Xem tất cả',
+                emptyStem: 'Chưa có bài đăng hoạt động nào.', emptySp: 'Chưa có sản phẩm kỹ thuật nào.',
+                notUpdated: 'Chưa cập nhật', postDefault: 'Bài viết',
+                viewDetail: 'Xem chi tiết', readMore: 'Đọc tiếp nội dung',
+                listTitleStem: 'Hoạt Động Gần Đây', listTitleSp: 'Sản Phẩm Kỹ Thuật',
+                listSub: (title) => `Danh sách tổng hợp các bài đăng thuộc chuyên mục ${title.toLowerCase()}`,
+                addPost: 'Thêm Bài Mới',
+                noPosts: 'Chưa có dữ liệu bài viết nào trong danh mục này.',
+                notFound: 'Bài viết không tồn tại hoặc đã bị xóa!', backHome: 'Về Trang Chủ',
+                backList: 'Quay lại danh sách', postedOn: 'Đăng ngày:',
+                tagRecent: 'Hoạt Động Gần Đây', tagTech: 'Sản Phẩm Kỹ Thuật', tagEvent: 'Sự kiện & Workshop', tagClub: 'STEM Club',
+                footDesc: 'STEM Club trường Experimental High School HCMUE – nơi khơi nguồn đam mê sáng tạo khoa học và công nghệ dành cho học sinh.',
+                footExplore: 'Khám Phá', footHome: 'Trang chủ', footRecent: 'Hoạt động Gần Đây', footTech: 'Sản phẩm Kỹ thuật',
+                footContact: 'Liên Hệ', footAddr: '280 An Dương Vương, Phường Chợ Quán, TP. HCM',
+                footSocial: 'Mạng Xã Hội',
+                footCopy: '© 2026 STEM Club – Experimental High School HCMUE. All rights reserved.',
+                loginTitle: 'Nhắn gửi thông điệp', loginSub: 'Hãy gõ bất kì điều gì bạn muốn',
+                loginLabel: 'Chúc bạn có một ngày vui vẻ', loginPh: 'hé lô bạn có vui hong',
+                cancel: 'Hủy', confirm: 'Xác Nhận',
+                mAdd: 'Thêm Bài Viết Mới', mEdit: 'Chỉnh Sửa Bài Viết',
+                fTitle: 'Tiêu đề bài viết', fTitlePh: 'Nhập tiêu đề...', fTag: 'Tag / Chuyên Mục',
+                fImages: 'Tải Ảnh Bài Đăng', fUrls: 'Hoặc dán thủ công danh sách URL ảnh (mỗi link 1 dòng):',
+                fSummary: 'Tóm tắt ngắn', fSummaryPh: 'Nhập mô tả tóm tắt...',
+                fContent: 'Nội dung chi tiết Blog', fContentPh: 'Nhập nội dung chi tiết bài viết ở đây...',
+                fTitleEn: 'Tiêu đề tiếng Anh (tùy chọn)', fSummaryEn: 'Tóm tắt tiếng Anh (tùy chọn)', fContentEn: 'Nội dung tiếng Anh (tùy chọn)',
+                cancel2: 'Hủy bỏ', btnSave: 'Lưu & Đăng Bài',
+                upProcessing: (n) => `Đang tối ưu & nén ${n} ảnh...`, upDone: 'Đã xử lý ảnh thành công!',
+                hModalTitle: 'Chỉnh Sửa Banner Trang Chủ', hMain: 'Tiêu đề chính', hDesc: 'Mô tả tóm tắt',
+                hTitleEn: 'Tiêu đề chính (tiếng Anh, tùy chọn)', hDescEn: 'Mô tả tóm tắt (tiếng Anh, tùy chọn)',
+                hImgs: 'Danh sách URL Ảnh Slideshow (mỗi URL 1 dòng)', hSave: 'Lưu Banner',
+                alPostOk: '✅ Đăng bài thành công!',
+                alSaveFail: (m) => 'Lưu thất bại!\nMã lỗi: ' + m,
+                cfDel: 'Bạn có chắc chắn muốn xóa bài viết này không?',
+                alLogout: 'Chúc bạn may mắn!', alPinBad: 'Chúc bạn có một ngày vui vẻ'
+            },
+            en: {
+                pageTitle: 'STEM Club | Experimental High School HCMUE',
+                navHome: 'Home', navStem: 'Activities & Events', navSp: 'Technical Products',
+                authIn: 'Send a message', authOut: 'Good luck',
+                loading: 'Loading data from Firebase...',
+                updated: 'Updated:',
+                welcome: 'Welcome to STEM Club',
+                heroDefaultTitle: 'STEM Club',
+                heroDefaultDesc: 'Welcome to a space for sharing knowledge, engineering projects and creative activities from STEM Club.',
+                btnExplore: 'Explore Activities', btnProducts: 'Technical Products', editBanner: 'Edit Banner',
+                statStem: 'Activity posts', statSp: 'Technical products', statViews: 'Total site visits',
+                carStemTitle: 'Recent Activities & Events', carStemSub: 'Featured programs, workshops and events',
+                carSpTitle: 'Recent Technical Products', carSpSub: 'Models and products built by our members',
+                viewAll: 'View all',
+                emptyStem: 'No activity posts yet.', emptySp: 'No technical products yet.',
+                notUpdated: 'Not updated', postDefault: 'Post',
+                viewDetail: 'View details', readMore: 'Read more',
+                listTitleStem: 'Recent Activities', listTitleSp: 'Technical Products',
+                listSub: (title) => `All posts in the ${title.toLowerCase()} category`,
+                addPost: 'New Post',
+                noPosts: 'No posts in this category yet.',
+                notFound: 'This post does not exist or has been deleted!', backHome: 'Back to Home',
+                backList: 'Back to list', postedOn: 'Posted on:',
+                tagRecent: 'Recent Activities', tagTech: 'Technical Products', tagEvent: 'Events & Workshops', tagClub: 'STEM Club',
+                footDesc: 'STEM Club of Experimental High School HCMUE – igniting students’ passion for science, technology and creativity.',
+                footExplore: 'Explore', footHome: 'Home', footRecent: 'Recent Activities', footTech: 'Technical Products',
+                footContact: 'Contact', footAddr: '280 An Duong Vuong, Cho Quan Ward, Ho Chi Minh City',
+                footSocial: 'Social Media',
+                footCopy: '© 2026 STEM Club – Experimental High School HCMUE. All rights reserved.',
+                loginTitle: 'Send a message', loginSub: 'Type anything you want',
+                loginLabel: 'Have a nice day', loginPh: 'hello, are you happy?',
+                cancel: 'Cancel', confirm: 'Confirm',
+                mAdd: 'Add New Post', mEdit: 'Edit Post',
+                fTitle: 'Post title', fTitlePh: 'Enter title...', fTag: 'Tag / Category',
+                fImages: 'Upload Post Images', fUrls: 'Or paste image URLs manually (one per line):',
+                fSummary: 'Short summary', fSummaryPh: 'Enter a short summary...',
+                fContent: 'Detailed blog content', fContentPh: 'Enter the detailed post content here...',
+                fTitleEn: 'English title (optional)', fSummaryEn: 'English summary (optional)', fContentEn: 'English content (optional)',
+                cancel2: 'Cancel', btnSave: 'Save & Publish',
+                upProcessing: (n) => `Optimizing & compressing ${n} image(s)...`, upDone: 'Images processed successfully!',
+                hModalTitle: 'Edit Home Banner', hMain: 'Main title', hDesc: 'Short description',
+                hTitleEn: 'Main title (English, optional)', hDescEn: 'Short description (English, optional)',
+                hImgs: 'Slideshow image URLs (one per line)', hSave: 'Save Banner',
+                alPostOk: '✅ Post published successfully!',
+                alSaveFail: (m) => 'Save failed!\nError: ' + m,
+                cfDel: 'Are you sure you want to delete this post?',
+                alLogout: 'Good luck!', alPinBad: 'Have a nice day'
+            }
+        };
+        let lang = 'vi';
+        try { lang = localStorage.getItem('stem_lang') || 'vi'; } catch (e) {}
+        let theme = 'dark';
+        try { theme = localStorage.getItem('stem_theme') || 'dark'; } catch (e) {}
+
+        function t(key, ...args) {
+            const v = (I18N[lang] && I18N[lang][key] !== undefined) ? I18N[lang][key] : I18N.vi[key];
+            return typeof v === 'function' ? v(...args) : v;
+        }
+        const TAG_MAP = {
+            'Hoạt Động Gần Đây': 'tagRecent',
+            'Sản Phẩm Kỹ Thuật': 'tagTech',
+            'Sự kiện & Workshop': 'tagEvent',
+            'CLB STEM': 'tagClub'
+        };
+        function tagLabel(tag) { return TAG_MAP[tag] ? t(TAG_MAP[tag]) : tag; }
+        function loc(item, field) {
+            if (lang === 'en' && item[field + 'En']) return item[field + 'En'];
+            return item[field] || '';
+        }
+
+        // Dữ liệu hero mặc định cũ (để hiển thị đúng ngôn ngữ nếu chưa ai chỉnh sửa)
+        const OLD_HERO = {
+            title: 'CLB STEM THTH ĐHSP',
+            desc: 'Chào mừng bạn đến với không gian chia sẻ kiến thức, dự án kỹ thuật và các hoạt động sáng tạo của CLB STEM THTH ĐHSP.'
+        };
+        function heroText(hero, field, forceVi = false) {
+            if (!forceVi && lang === 'en' && hero[field + 'En']) return hero[field + 'En'];
+            const v = hero[field];
+            if (!v || v === OLD_HERO[field]) {
+                const saved = lang;
+                const key = field === 'title' ? 'heroDefaultTitle' : 'heroDefaultDesc';
+                return forceVi ? I18N.vi[key] : t(key);
+            }
+            return v;
+        }
+
+        function applyLang() {
+            document.documentElement.lang = lang;
+            document.title = t('pageTitle');
+            document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+            document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+            document.getElementById('lang-label').innerText = lang === 'vi' ? 'VI' : 'EN';
+            const formId = document.getElementById('form-id').value;
+            document.getElementById('modal-title').innerText = formId ? t('mEdit') : t('mAdd');
+            updateAdminAuthBtnText();
+            if (hasRendered) handleRouting();
+        }
+        function toggleLang() {
+            lang = lang === 'vi' ? 'en' : 'vi';
+            try { localStorage.setItem('stem_lang', lang); } catch (e) {}
+            applyLang();
+        }
+
+        let particleRGB = '255,177,98';
+        function applyTheme() {
+            document.documentElement.setAttribute('data-theme', theme);
+            document.getElementById('theme-icon').className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+            particleRGB = theme === 'dark' ? '255,177,98' : '163,81,57';
+        }
+        function toggleTheme() {
+            theme = theme === 'dark' ? 'light' : 'dark';
+            try { localStorage.setItem('stem_theme', theme); } catch (e) {}
+            applyTheme();
+        }
+
         // --- 1. MOUSE CLICK RIPPLE ---
         document.addEventListener('click', function(e) {
             const ripple = document.createElement('div');
@@ -353,28 +680,24 @@
                 this.vx = (Math.random() - 0.5) * 0.8;
                 this.vy = (Math.random() - 0.5) * 0.8;
                 this.radius = Math.random() * 2 + 1.5;
-                this.alpha = Math.random() * 0.5 + 0.3;
+                this.alpha = Math.random() * 0.35 + 0.15;
             }
-        
             update() {
                 this.x += this.vx;
                 this.y += this.vy;
                 if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
                 if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
             }
-        
             draw() {
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(59, 130, 246, ${this.alpha})`;
+                ctx.fillStyle = `rgba(${particleRGB}, ${this.alpha})`;
                 ctx.fill();
             }
         }
 
         const particleCount = Math.min(Math.floor(window.innerWidth / 20), 60);
-        for (let i = 0; i < particleCount; i++) {
-            particles.push(new Particle());
-        }
+        for (let i = 0; i < particleCount; i++) particles.push(new Particle());
 
         function animateParticles() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -389,8 +712,8 @@
                         ctx.beginPath();
                         ctx.moveTo(particles[i].x, particles[i].y);
                         ctx.lineTo(particles[j].x, particles[j].y);
-                        const opacity = (1 - dist / 140) * 0.35;
-                        ctx.strokeStyle = `rgba(59, 130, 246, ${opacity})`;
+                        const opacity = (1 - dist / 140) * 0.22;
+                        ctx.strokeStyle = `rgba(${particleRGB}, ${opacity})`;
                         ctx.lineWidth = 1;
                         ctx.stroke();
                     }
@@ -401,16 +724,17 @@
         animateParticles();
 
         // --- 3. BIẾN TOÀN CỤC & DỮ LIỆU MẶC ĐỊNH ---
-        const ADMIN_PIN_HASH = "c6f79918cdb313adf1017aece79c61f17fb7ce934ed56a3deb0e7d1d4f1f502a"; 
-        let isAdmin = false; 
+        const ADMIN_PIN_HASH = "c6f79918cdb313adf1017aece79c61f17fb7ce934ed56a3deb0e7d1d4f1f502a";
+        let isAdmin = false;
         let currentUploadedImages = [];
         let currentSlideIndex = 0;
         let slideInterval = null;
+        let lastSync = new Date();
 
         const defaultData = {
             hero: {
-                title: "CLB STEM THTH ĐHSP",
-                desc: "Chào mừng bạn đến với không gian chia sẻ kiến thức, dự án kỹ thuật và các hoạt động sáng tạo của CLB STEM THTH ĐHSP.",
+                title: "STEM Club",
+                desc: "",
                 images: ["STEM_THTHDHSP_LOGO.png"]
             },
             sp: [],
@@ -431,93 +755,74 @@
           appId: "1:160006484209:web:eb86afd9a542486eacb950",
           measurementId: "G-NTV5YCC2B6"
         };
-        
+
         firebase.initializeApp(firebaseConfig);
         const db = firebase.database();
 
-        // --- 5. HÀM DỰ PHÒNG RENDER MÀN HÌNH ---
+        // --- 5. RENDER ---
         let hasRendered = false;
         function forceRender() {
-            if (!hasRendered) {
-                hasRendered = true;
-                updateTimestamp();
-                updateAdminAuthBtnText();
-                renderCurrentView();
-            }
+            hasRendered = true;
+            lastSync = new Date();
+            updateAdminAuthBtnText();
+            handleRouting();
+        }
+
+        function formatSync() {
+            const loc = lang === 'en' ? 'en-GB' : 'vi-VN';
+            return lastSync.toLocaleTimeString(loc) + ' - ' + lastSync.toLocaleDateString(loc);
         }
 
         function incrementTotalViewsOnVisit() {
             if (!sessionStorage.getItem('has_visited_stem_club')) {
                 sessionStorage.setItem('has_visited_stem_club', 'true');
-                db.ref('stem_club/totalViews').transaction((views) => {
-                    return (views || 100) + 1;
-                });
+                db.ref('stem_club/totalViews').transaction((views) => (views || 100) + 1);
             }
         }
 
-        function updateTimestamp() {
-            const now = new Date();
-            const timeStr = now.toLocaleTimeString('vi-VN') + ' - ' + now.toLocaleDateString('vi-VN');
-            const el = document.getElementById('last-updated-time');
-            if (el) el.innerText = timeStr;
-        }
-
-        // --- 6. KHỞI TẠO LẮNG NGHE REALTIME DATABASE ---
+        // --- 6. LẮNG NGHE REALTIME DATABASE ---
         incrementTotalViewsOnVisit();
 
         try {
             db.ref('stem_club').on('value', (snapshot) => {
                 const data = snapshot.val();
-                if (data) {
-                    appData = { ...defaultData, ...data };
-                }
+                if (data) appData = { ...defaultData, ...data };
                 forceRender();
             }, (error) => {
-                console.error("Lỗi đọc Firebase:", error);
-                forceRender(); 
+                console.error("Firebase read error:", error);
+                forceRender();
             });
         } catch (err) {
-            console.error("Lỗi khởi tạo Firebase:", err);
+            console.error("Firebase init error:", err);
             forceRender();
         }
-        
-        // Timeout chống treo: Đúng 2 giây tự động hiển thị web dù có lỗi mạng/Firebase
-        setTimeout(() => {
-            forceRender();
-        }, 2000);
 
-        function renderCurrentView() {
-            handleRouting();
-        }
-        
+        // Chống treo: sau 2 giây tự hiển thị web dù có lỗi mạng/Firebase
+        setTimeout(() => { if (!hasRendered) forceRender(); }, 2000);
+
+        function renderCurrentView() { handleRouting(); }
+
         function saveData() {
             const cleanData = JSON.parse(JSON.stringify(appData));
             return db.ref('stem_club').update(cleanData);
         }
 
-        // --- ROUTING SYSTEM ---
+        // --- ROUTING ---
         window.addEventListener('hashchange', handleRouting);
 
-        function navigateTo(path) {
-            window.location.hash = path;
-        }
+        function navigateTo(path) { window.location.hash = path; }
 
         function handleRouting() {
+            if (!hasRendered) return;
             const hash = window.location.hash.replace('#', '') || 'home';
             const container = document.getElementById('app-content');
-            
+
             if (slideInterval) clearInterval(slideInterval);
 
             const mainCat = hash.split('/')[0];
             ['home', 'stem', 'sp'].forEach(tab => {
                 const el = document.getElementById(`nav-${tab}`);
-                if (el) {
-                    if (tab === mainCat) {
-                        el.className = "px-6 py-2.5 rounded-xl text-sm font-bold transition active-tab flex items-center gap-2 text-white";
-                    } else {
-                        el.className = "px-6 py-2.5 rounded-xl text-sm font-bold text-white hover:text-white transition flex items-center gap-2";
-                    }
-                }
+                if (el) el.className = (tab === mainCat) ? 'nav-link active' : 'nav-link';
             });
 
             if (hash.startsWith('post/')) {
@@ -530,149 +835,106 @@
             }
         }
 
-        // --- RENDER TRANG CHỦ ---
+        // --- TRANG CHỦ ---
         function renderHomeView(container) {
             const hero = appData.hero || defaultData.hero;
             const heroImages = hero.images && hero.images.length > 0 ? hero.images : ["STEM_THTHDHSP_LOGO.png"];
-            
+
             const stemList = appData.stem || [];
             const spList = appData.sp || [];
             const totalViews = appData.totalViews || 100;
 
             container.innerHTML = `
-                <div class="space-y-10 fade-in">
-                    <!-- 1. HERO BANNER -->
-                    <div class="glass-card rounded-3xl p-6 md:p-8 relative overflow-hidden border border-slate-800 shadow-2xl">
-                        ${isAdmin ? `
-                            <button onclick="openHeroModal()" class="absolute top-4 right-4 z-20 px-3 py-1.5 bg-amber-500/20 border border-amber-500/50 text-amber-300 hover:bg-amber-500 hover:text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-lg">
-                                <i class="fa-solid fa-pen-to-square"></i> Sửa Banner
-                            </button>
-                        ` : ''}
-
-                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                            <div class="lg:col-span-7 space-y-4">
-                                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-semibold">
-                                    <i class="fa-solid fa-sparkles"></i> Chào mừng đến với STEM THTH
-                                </div>
-                                <h2 class="noders-title-main text-2xl md:text-4xl leading-tight">
-                                    ${hero.title}
-                                </h2>
-                                <p class="text-slate-300 text-sm leading-relaxed max-w-2xl">
-                                    ${hero.desc}
-                                </p>
-                                <div class="flex flex-wrap gap-3 pt-2">
-                                    <button onclick="navigateTo('stem')" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold transition shadow-lg shadow-blue-600/30 flex items-center gap-2">
-                                        <i class="fa-solid fa-compass"></i> Khám Phá Hoạt Động
-                                    </button>
-                                    <button onclick="navigateTo('sp')" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 rounded-xl text-xs font-bold transition flex items-center gap-2">
-                                        <i class="fa-solid fa-microchip"></i> Sản Phẩm Kỹ Thuật
-                                    </button>
-                                </div>
+                <div class="space-y-14 fade-in">
+                    <!-- HERO -->
+                    <section class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center relative">
+                        <div class="space-y-6">
+                            <p class="hero-soft text-base md:text-lg">Experimental High School HCMUE</p>
+                            <h1 class="hero-title text-5xl md:text-6xl">${heroText(hero, 'title')}</h1>
+                            <p class="hero-soft text-lg md:text-xl leading-relaxed max-w-2xl">${heroText(hero, 'desc')}</p>
+                            <div class="flex flex-wrap gap-3 pt-2">
+                                <button onclick="navigateTo('stem')" class="btn-light">
+                                    ${t('btnExplore')} <i class="fa-solid fa-arrow-right text-sm"></i>
+                                </button>
+                                <button onclick="navigateTo('sp')" class="btn-outline">${t('btnProducts')}</button>
+                                ${isAdmin ? `
+                                    <button onclick="openHeroModal()" class="btn-outline"><i class="fa-solid fa-pen-to-square"></i> ${t('editBanner')}</button>
+                                ` : ''}
                             </div>
-
-                            <div class="lg:col-span-5 relative">
-                                <div class="relative h-48 md:h-64 w-full rounded-2xl overflow-hidden border border-slate-700/60 shadow-xl bg-slate-950/50">
-                                    ${heroImages.map((img, i) => `
-                                        <img src="${img}" class="hero-slide-img absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out ${i === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0'}" onerror="this.src='STEM_THTHDHSP_LOGO.png'">
-                                    `).join('')}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 2. THANH THỐNG KÊ -->
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div class="glass-card p-5 rounded-2xl border border-slate-800 flex items-center justify-between group hover:border-blue-500/50 transition">
-                            <div>
-                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Hoạt Động CLB</p>
-                                <h3 class="text-3xl font-extrabold text-white mt-1 group-hover:text-blue-400 transition">${stemList.length}</h3>
-                                <span class="text-[11px] text-slate-500">Bài đăng đã chia sẻ</span>
-                            </div>
-                            <div class="w-12 h-12 bg-blue-500/10 border border-blue-500/30 rounded-2xl flex items-center justify-center text-blue-400 text-xl group-hover:scale-110 transition">
-                                <i class="fa-solid fa-newspaper"></i>
-                            </div>
+                            <p class="text-xs hero-soft flex items-center gap-2 pt-1">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                ${t('updated')} <span class="font-semibold" style="color:var(--on-bg)">${formatSync()}</span>
+                            </p>
                         </div>
 
-                        <div class="glass-card p-5 rounded-2xl border border-slate-800 flex items-center justify-between group hover:border-emerald-500/50 transition">
-                            <div>
-                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Sản Phẩm Kỹ Thuật</p>
-                                <h3 class="text-3xl font-extrabold text-white mt-1 group-hover:text-emerald-400 transition">${spList.length}</h3>
-                                <span class="text-[11px] text-slate-500">Dự án sáng tạo</span>
-                            </div>
-                            <div class="w-12 h-12 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl flex items-center justify-center text-emerald-400 text-xl group-hover:scale-110 transition">
-                                <i class="fa-solid fa-microchip"></i>
+                        <div class="card-bg rounded-2xl p-2">
+                            <div class="relative h-64 md:h-80 w-full rounded-xl overflow-hidden" style="background:var(--field)">
+                                ${heroImages.map((img, i) => `
+                                    <img src="${img}" class="hero-slide-img absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out ${i === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0'}" onerror="this.src='STEM_THTHDHSP_LOGO.png'">
+                                `).join('')}
                             </div>
                         </div>
+                    </section>
 
-                        <div class="glass-card p-5 rounded-2xl border border-slate-800 flex items-center justify-between group hover:border-purple-500/50 transition">
-                            <div>
-                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Tổng Lượt Xem</p>
-                                <h3 class="text-3xl font-extrabold text-white mt-1 group-hover:text-purple-400 transition">${totalViews}</h3>
-                                <span class="text-[11px] text-slate-500">Lượt truy cập hệ thống</span>
-                            </div>
-                            <div class="w-12 h-12 bg-purple-500/10 border border-purple-500/30 rounded-2xl flex items-center justify-center text-purple-400 text-xl group-hover:scale-110 transition">
-                                <i class="fa-solid fa-eye"></i>
-                            </div>
+                    <!-- THỐNG KÊ -->
+                    <section class="stat-row pt-8 grid grid-cols-1 sm:grid-cols-3 gap-8">
+                        <div>
+                            <span class="stat-num block">${stemList.length}</span>
+                            <span class="stat-lbl block">${t('statStem')}</span>
                         </div>
-                    </div>
+                        <div>
+                            <span class="stat-num block">${spList.length}</span>
+                            <span class="stat-lbl block">${t('statSp')}</span>
+                        </div>
+                        <div>
+                            <span class="stat-num block">${totalViews}</span>
+                            <span class="stat-lbl block">${t('statViews')}</span>
+                        </div>
+                    </section>
 
-                    <!-- 3. CAROUSEL: HOẠT ĐỘNG GẦN ĐÂY -->
-                    <div class="space-y-4">
-                        <div class="flex justify-between items-end">
+                    <!-- CAROUSEL: HOẠT ĐỘNG -->
+                    <section class="space-y-4">
+                        <div class="flex justify-between items-end gap-3 flex-wrap">
                             <div>
-                                <h3 class="text-xl font-bold text-white flex items-center gap-2">
-                                    <i class="fa-solid fa-camera text-blue-400"></i> Các Hoạt Động & Sự Kiện Gần Đây
+                                <h3 class="text-2xl font-bold section-title flex items-center gap-2">
+                                    <i class="fa-solid fa-camera accent"></i> ${t('carStemTitle')}
                                 </h3>
-                                <p class="text-xs text-slate-400">Các chương trình, buổi workshop và sự kiện nổi bật</p>
+                                <p class="text-sm hero-soft mt-1">${t('carStemSub')}</p>
                             </div>
                             <div class="flex items-center gap-2">
-                                <button onclick="scrollCarousel('carousel-stem', -320)" class="w-9 h-9 bg-slate-900 border border-slate-800 rounded-xl hover:bg-blue-600 text-white transition flex items-center justify-center text-xs">
-                                    <i class="fa-solid fa-chevron-left"></i>
-                                </button>
-                                <button onclick="scrollCarousel('carousel-stem', 320)" class="w-9 h-9 bg-slate-900 border border-slate-800 rounded-xl hover:bg-blue-600 text-white transition flex items-center justify-center text-xs">
-                                    <i class="fa-solid fa-chevron-right"></i>
-                                </button>
-                                <button onclick="navigateTo('stem')" class="text-xs text-blue-400 hover:underline font-semibold ml-2">Xem tất cả</button>
+                                <button onclick="scrollCarousel('carousel-stem', -320)" class="arrow-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                                <button onclick="scrollCarousel('carousel-stem', 320)" class="arrow-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                                <button onclick="navigateTo('stem')" class="text-xs font-semibold ml-2 hover:underline accent">${t('viewAll')}</button>
                             </div>
                         </div>
-
                         <div id="carousel-stem" class="flex gap-5 overflow-x-auto no-scrollbar scroll-smooth py-2">
                             ${stemList.length > 0 ? stemList.map((item, idx) => renderBlogCardSlide(item, 'stem', idx)).join('') : `
-                                <div class="w-full text-center py-10 bg-slate-900/40 rounded-2xl border border-slate-800/60 text-slate-500 text-xs">
-                                    Chưa có bài đăng hoạt động nào.
-                                </div>
+                                <div class="w-full text-center py-10 rounded-2xl border text-xs hero-soft" style="border-color:var(--on-bg-line)">${t('emptyStem')}</div>
                             `}
                         </div>
-                    </div>
+                    </section>
 
-                    <!-- 4. CAROUSEL: SẢN PHẨM KỸ THUẬT -->
-                    <div class="space-y-4">
-                        <div class="flex justify-between items-end">
+                    <!-- CAROUSEL: SẢN PHẨM -->
+                    <section class="space-y-4">
+                        <div class="flex justify-between items-end gap-3 flex-wrap">
                             <div>
-                                <h3 class="text-xl font-bold text-white flex items-center gap-2">
-                                    <i class="fa-solid fa-microchip text-emerald-400"></i> Các Sản Phẩm Kỹ Thuật Gần Đây
+                                <h3 class="text-2xl font-bold section-title flex items-center gap-2">
+                                    <i class="fa-solid fa-microchip accent"></i> ${t('carSpTitle')}
                                 </h3>
-                                <p class="text-xs text-slate-400">Các mô hình, sản phẩm do thành viên chế tạo</p>
+                                <p class="text-sm hero-soft mt-1">${t('carSpSub')}</p>
                             </div>
                             <div class="flex items-center gap-2">
-                                <button onclick="scrollCarousel('carousel-sp', -320)" class="w-9 h-9 bg-slate-900 border border-slate-800 rounded-xl hover:bg-emerald-600 text-white transition flex items-center justify-center text-xs">
-                                    <i class="fa-solid fa-chevron-left"></i>
-                                </button>
-                                <button onclick="scrollCarousel('carousel-sp', 320)" class="w-9 h-9 bg-slate-900 border border-slate-800 rounded-xl hover:bg-emerald-600 text-white transition flex items-center justify-center text-xs">
-                                    <i class="fa-solid fa-chevron-right"></i>
-                                </button>
-                                <button onclick="navigateTo('sp')" class="text-xs text-emerald-400 hover:underline font-semibold ml-2">Xem tất cả</button>
+                                <button onclick="scrollCarousel('carousel-sp', -320)" class="arrow-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                                <button onclick="scrollCarousel('carousel-sp', 320)" class="arrow-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                                <button onclick="navigateTo('sp')" class="text-xs font-semibold ml-2 hover:underline accent">${t('viewAll')}</button>
                             </div>
                         </div>
-
                         <div id="carousel-sp" class="flex gap-5 overflow-x-auto no-scrollbar scroll-smooth py-2">
                             ${spList.length > 0 ? spList.map((item, idx) => renderBlogCardSlide(item, 'sp', idx)).join('') : `
-                                <div class="w-full text-center py-10 bg-slate-900/40 rounded-2xl border border-slate-800/60 text-slate-500 text-xs">
-                                    Chưa có sản phẩm kỹ thuật nào.
-                                </div>
+                                <div class="w-full text-center py-10 rounded-2xl border text-xs hero-soft" style="border-color:var(--on-bg-line)">${t('emptySp')}</div>
                             `}
                         </div>
-                    </div>
+                    </section>
                 </div>
             `;
 
@@ -696,30 +958,24 @@
             const itemId = (item && item.id !== undefined && item.id !== null) ? item.id : (item.key !== undefined ? item.key : index);
             const firstImg = (item.images && item.images.length > 0) ? item.images[0] : 'STEM_THTHDHSP_LOGO.png';
             const isSP = category === 'sp';
-            const tagText = item.tag || (isSP ? 'Sản Phẩm Kỹ Thuật' : 'Hoạt Động Gần Đây');
-        
+            const tagText = tagLabel(item.tag || (isSP ? 'Sản Phẩm Kỹ Thuật' : 'Hoạt Động Gần Đây'));
+
             return `
-                <div class="min-w-[280px] max-w-[280px] sm:min-w-[320px] sm:max-w-[320px] glass-card rounded-2xl overflow-hidden border border-slate-800 flex flex-col shrink-0 cursor-pointer group" onclick="navigateTo('post/${category}/${itemId}')">
-                    <div class="relative h-44 overflow-hidden bg-slate-950">
+                <div class="min-w-[280px] max-w-[280px] sm:min-w-[320px] sm:max-w-[320px] card-bg card-hover rounded-2xl overflow-hidden flex flex-col shrink-0 cursor-pointer group" onclick="navigateTo('post/${category}/${itemId}')">
+                    <div class="relative h-44 overflow-hidden" style="background:var(--field)">
                         <img src="${firstImg}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='STEM_THTHDHSP_LOGO.png'">
-                        <span class="absolute top-3 left-3 px-2.5 py-1 ${isSP ? 'bg-emerald-500/80 text-emerald-100' : 'bg-blue-500/80 text-blue-100'} backdrop-blur-md rounded-lg text-[10px] font-bold uppercase tracking-wider shadow-md">
-                            ${tagText}
-                        </span>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider shadow-md ${isSP ? 'tag-sp' : 'tag-stem'}">${tagText}</span>
                     </div>
                     <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                         <div>
-                            <span class="text-[11px] text-slate-500 font-medium block mb-1">
-                                <i class="fa-regular fa-calendar-check"></i> ${item.date || 'Chưa cập nhật'}
+                            <span class="text-[11px] muted font-medium block mb-1">
+                                <i class="fa-regular fa-calendar-check"></i> ${item.date || t('notUpdated')}
                             </span>
-                            <h4 class="font-bold text-white text-sm line-clamp-2 group-hover:text-blue-400 transition">
-                                ${item.title || 'Bài viết'}
-                            </h4>
-                            <p class="text-xs text-slate-400 line-clamp-2 mt-1.5 leading-relaxed">
-                                ${item.summary || ''}
-                            </p>
+                            <h4 class="font-bold text-sm line-clamp-2">${loc(item, 'title') || t('postDefault')}</h4>
+                            <p class="text-xs muted line-clamp-2 mt-1.5 leading-relaxed">${loc(item, 'summary')}</p>
                         </div>
-                        <div class="pt-2 border-t border-slate-800/80 flex justify-between items-center text-xs font-semibold ${isSP ? 'text-emerald-400' : 'text-blue-400'}">
-                            <span>Xem chi tiết</span>
+                        <div class="pt-2 flex justify-between items-center text-xs font-semibold link-c" style="border-top:1px solid var(--line)">
+                            <span>${t('viewDetail')}</span>
                             <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition"></i>
                         </div>
                     </div>
@@ -732,72 +988,67 @@
             if (el) el.scrollBy({ left: offset, behavior: 'smooth' });
         }
 
+        // --- DANH SÁCH ---
         function renderListView(container, category) {
             const isSP = category === 'sp';
-            const title = isSP ? 'Sản Phẩm Kỹ Thuật' : 'Hoạt Động Gần Đây';
-            const icon = isSP ? 'fa-microchip text-emerald-400' : 'fa-camera text-blue-400';
+            const title = isSP ? t('listTitleSp') : t('listTitleStem');
+            const icon = isSP ? 'fa-microchip' : 'fa-camera';
             const items = appData[category] || [];
 
             container.innerHTML = `
-                <div class="space-y-6 fade-in">
-                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-slate-900/60 p-6 rounded-3xl border border-slate-800/80 backdrop-blur-md">
+                <div class="space-y-8 fade-in">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6" style="border-bottom:1px solid var(--on-bg-line)">
                         <div>
-                            <h2 class="text-2xl font-bold text-white flex items-center gap-3">
-                                <i class="fa-solid ${icon}"></i> ${title}
+                            <h2 class="text-3xl font-bold section-title flex items-center gap-3">
+                                <i class="fa-solid ${icon} accent"></i> ${title}
                             </h2>
-                            <p class="text-xs text-slate-400 mt-1">Danh sách tổng hợp các bài đăng thuộc chuyên mục ${title.toLowerCase()}</p>
+                            <p class="text-sm hero-soft mt-1">${t('listSub', title)}</p>
                         </div>
-
                         ${isAdmin ? `
-                            <button onclick="openItemModal(null, '${category}')" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-xs transition shadow-lg shadow-blue-600/30 flex items-center gap-2">
-                                <i class="fa-solid fa-plus"></i> Thêm Bài Mới
+                            <button onclick="openItemModal(null, '${category}')" class="btn-light !py-2.5 !px-4 !text-sm">
+                                <i class="fa-solid fa-plus"></i> ${t('addPost')}
                             </button>
                         ` : ''}
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         ${items.length > 0 ? items.map(item => `
-                            <div class="glass-card rounded-2xl overflow-hidden border border-slate-800 flex flex-col group relative">
+                            <div class="card-bg card-hover rounded-2xl overflow-hidden flex flex-col group relative">
                                 ${isAdmin ? `
                                     <div class="absolute top-3 right-3 z-20 flex gap-2">
-                                        <button onclick="editPost('${category}', '${item.id}')" class="w-8 h-8 bg-amber-500/80 hover:bg-amber-500 text-white rounded-lg text-xs flex items-center justify-center shadow-md">
+                                        <button onclick="editPost('${category}', '${item.id}')" class="w-8 h-8 rounded-lg text-xs flex items-center justify-center shadow-md" style="background:#FFB162;color:#1B2632">
                                             <i class="fa-solid fa-pen"></i>
                                         </button>
-                                        <button onclick="deletePost('${category}', '${item.id}')" class="w-8 h-8 bg-red-600/80 hover:bg-red-600 text-white rounded-lg text-xs flex items-center justify-center shadow-md">
+                                        <button onclick="deletePost('${category}', '${item.id}')" class="w-8 h-8 rounded-lg text-xs flex items-center justify-center shadow-md" style="background:#A35139;color:#EEE9DF">
                                             <i class="fa-solid fa-trash"></i>
                                         </button>
                                     </div>
                                 ` : ''}
 
-                                <div class="relative h-48 overflow-hidden bg-slate-950 cursor-pointer" onclick="navigateTo('post/${category}/${item.id}')">
+                                <div class="relative h-48 overflow-hidden cursor-pointer" style="background:var(--field)" onclick="navigateTo('post/${category}/${item.id}')">
                                     <img src="${(item.images && item.images.length > 0) ? item.images[0] : 'STEM_THTHDHSP_LOGO.png'}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='STEM_THTHDHSP_LOGO.png'">
-                                    <span class="absolute top-3 left-3 px-2.5 py-1 ${isSP ? 'bg-emerald-500/80 text-emerald-100' : 'bg-blue-500/80 text-blue-100'} backdrop-blur-md rounded-lg text-[10px] font-bold uppercase tracking-wider">
-                                        ${item.tag || (isSP ? 'Sản Phẩm Kỹ Thuật' : 'Hoạt Động Gần Đây')}
+                                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider ${isSP ? 'tag-sp' : 'tag-stem'}">
+                                        ${tagLabel(item.tag || (isSP ? 'Sản Phẩm Kỹ Thuật' : 'Hoạt Động Gần Đây'))}
                                     </span>
                                 </div>
 
                                 <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
                                     <div class="cursor-pointer" onclick="navigateTo('post/${category}/${item.id}')">
-                                        <span class="text-xs text-slate-500 font-medium block mb-1">
-                                            <i class="fa-regular fa-calendar-check"></i> ${item.date || 'Chưa cập nhật'}
+                                        <span class="text-xs muted font-medium block mb-1">
+                                            <i class="fa-regular fa-calendar-check"></i> ${item.date || t('notUpdated')}
                                         </span>
-                                        <h3 class="font-bold text-white text-base group-hover:text-blue-400 transition line-clamp-2">
-                                            ${item.title || 'Bài viết'}
-                                        </h3>
-                                        <p class="text-xs text-slate-400 line-clamp-3 mt-2 leading-relaxed">
-                                            ${item.summary || ''}
-                                        </p>
+                                        <h3 class="font-bold text-base line-clamp-2">${loc(item, 'title') || t('postDefault')}</h3>
+                                        <p class="text-xs muted line-clamp-3 mt-2 leading-relaxed">${loc(item, 'summary')}</p>
                                     </div>
-
-                                    <div class="pt-3 border-t border-slate-800/80 flex justify-between items-center text-xs font-semibold ${isSP ? 'text-emerald-400' : 'text-blue-400'} cursor-pointer" onclick="navigateTo('post/${category}/${item.id}')">
-                                        <span>Đọc tiếp nội dung</span>
+                                    <div class="pt-3 flex justify-between items-center text-xs font-semibold link-c cursor-pointer" style="border-top:1px solid var(--line)" onclick="navigateTo('post/${category}/${item.id}')">
+                                        <span>${t('readMore')}</span>
                                         <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition"></i>
                                     </div>
                                 </div>
                             </div>
                         `).join('') : `
-                            <div class="col-span-full text-center py-16 bg-slate-900/40 rounded-3xl border border-slate-800 text-slate-500 text-sm">
-                                Chưa có dữ liệu bài viết nào trong danh mục này.
+                            <div class="col-span-full text-center py-16 rounded-2xl border text-sm hero-soft" style="border-color:var(--on-bg-line)">
+                                ${t('noPosts')}
                             </div>
                         `}
                     </div>
@@ -805,56 +1056,55 @@
             `;
         }
 
+        // --- CHI TIẾT ---
         function renderDetailBlogView(container, category, id) {
             const list = appData[category] || [];
             const item = list.find(i => String(i.id) === String(id));
 
             if (!item) {
                 container.innerHTML = `
-                    <div class="text-center py-20 text-slate-400">
-                        <p class="text-lg">Bài viết không tồn tại hoặc đã bị xóa!</p>
-                        <button onclick="navigateTo('home')" class="mt-4 px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold">Về Trang Chủ</button>
+                    <div class="text-center py-20 hero-soft">
+                        <p class="text-lg">${t('notFound')}</p>
+                        <button onclick="navigateTo('home')" class="btn-light mt-4 !py-2.5 !px-4 !text-sm">${t('backHome')}</button>
                     </div>
                 `;
                 return;
             }
 
             const images = item.images && item.images.length > 0 ? item.images : ['STEM_THTHDHSP_LOGO.png'];
+            const summary = loc(item, 'summary');
+            const content = loc(item, 'content') || summary;
 
             container.innerHTML = `
-                <div class="max-w-4xl mx-auto space-y-8 fade-in">
-                    <button onclick="navigateTo('${category}')" class="px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 hover:text-white rounded-xl text-xs font-semibold flex items-center gap-2 transition">
-                        <i class="fa-solid fa-arrow-left"></i> Quay lại danh sách
+                <div class="max-w-4xl mx-auto space-y-6 fade-in">
+                    <button onclick="navigateTo('${category}')" class="btn-outline !py-2 !px-4 !text-xs">
+                        <i class="fa-solid fa-arrow-left"></i> ${t('backList')}
                     </button>
 
-                    <div class="glass-card rounded-3xl p-6 md:p-10 border border-slate-800 space-y-6">
+                    <div class="card-bg rounded-2xl p-6 md:p-10 space-y-6">
                         <div class="space-y-3">
-                            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 border border-blue-500/30 rounded-lg text-xs font-bold uppercase tracking-wider">
-                                ${item.tag || 'CLB STEM'}
+                            <span class="px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider ${category === 'sp' ? 'tag-sp' : 'tag-stem'}">
+                                ${tagLabel(item.tag || 'CLB STEM')}
                             </span>
-                            <h1 class="text-2xl md:text-4xl font-extrabold text-white leading-tight">
-                                ${item.title || 'Chi tiết bài viết'}
-                            </h1>
-                            <p class="text-xs text-slate-400 flex items-center gap-2">
-                                <i class="fa-regular fa-calendar-check"></i> Đăng ngày: ${item.date || 'Chưa cập nhật'}
+                            <h1 class="text-2xl md:text-4xl font-extrabold leading-tight">${loc(item, 'title') || t('postDefault')}</h1>
+                            <p class="text-xs muted flex items-center gap-2">
+                                <i class="fa-regular fa-calendar-check"></i> ${t('postedOn')} ${item.date || t('notUpdated')}
                             </p>
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                             ${images.map(img => `
-                                <div class="h-64 rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 cursor-zoom-in" onclick="openLightbox('${img}')">
+                                <div class="h-64 rounded-xl overflow-hidden cursor-zoom-in" style="background:var(--field);border:1px solid var(--line)" onclick="openLightbox('${img}')">
                                     <img src="${img}" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.src='STEM_THTHDHSP_LOGO.png'">
                                 </div>
                             `).join('')}
                         </div>
 
-                        <div class="p-4 bg-slate-950/60 rounded-2xl border border-slate-800/80 text-slate-300 text-sm font-medium leading-relaxed italic">
-                            "${item.summary || ''}"
+                        <div class="p-4 rounded-xl text-sm font-medium leading-relaxed italic" style="background:var(--field);border:1px solid var(--line)">
+                            "${summary}"
                         </div>
 
-                        <div class="blog-content pt-4 text-slate-300 text-base leading-relaxed whitespace-pre-line border-t border-slate-800">
-                            ${item.content || item.summary || ''}
-                        </div>
+                        <div class="pt-4 text-base leading-relaxed whitespace-pre-line" style="border-top:1px solid var(--line)">${content}</div>
                     </div>
                 </div>
             `;
@@ -868,23 +1118,25 @@
             document.getElementById('lightbox').classList.add('hidden');
         }
 
+        // --- FORM BÀI VIẾT ---
         async function handleFormSubmit(e) {
             e.preventDefault();
-            
+
             const id = document.getElementById('form-id').value;
             const category = document.getElementById('form-category').value;
             const title = document.getElementById('form-title').value.trim();
             const tag = document.getElementById('form-tag').value;
             const summary = document.getElementById('form-summary').value.trim();
             const content = document.getElementById('form-content').value.trim();
-        
+            const titleEn = document.getElementById('form-title-en').value.trim();
+            const summaryEn = document.getElementById('form-summary-en').value.trim();
+            const contentEn = document.getElementById('form-content-en').value.trim();
+
             const textUrls = document.getElementById('form-image-urls').value
-                .split('\n')
-                .map(u => u.trim())
-                .filter(u => u !== '');
-                
+                .split('\n').map(u => u.trim()).filter(u => u !== '');
+
             const finalImages = [...currentUploadedImages, ...textUrls];
-        
+
             const postObj = {
                 id: id ? Number(id) : Date.now(),
                 title,
@@ -894,25 +1146,28 @@
                 images: finalImages.length > 0 ? finalImages : ['STEM_THTHDHSP_LOGO.png'],
                 date: new Date().toLocaleDateString('vi-VN')
             };
-        
+            if (titleEn) postObj.titleEn = titleEn;
+            if (summaryEn) postObj.summaryEn = summaryEn;
+            if (contentEn) postObj.contentEn = contentEn;
+
             if (!appData[category]) appData[category] = [];
-        
+
             if (id) {
                 const idx = appData[category].findIndex(i => String(i.id) === String(id));
                 if (idx !== -1) appData[category][idx] = postObj;
             } else {
                 appData[category].unshift(postObj);
             }
-        
+
             try {
                 await saveData();
                 closeModal('item-modal');
                 renderCurrentView();
                 currentUploadedImages = [];
-                alert("✅ Đăng bài thành công!");
+                alert(t('alPostOk'));
             } catch (error) {
-                console.error("Lỗi chi tiết từ Firebase:", error);
-                alert("Lưu thất bại!\nMã lỗi: " + error.message);
+                console.error("Firebase error:", error);
+                alert(t('alSaveFail', error.message));
             }
         }
 
@@ -921,24 +1176,28 @@
             if (!item) return;
 
             openItemModal(id, category);
-            document.getElementById('modal-title').innerText = "Chỉnh Sửa Bài Viết";
+            document.getElementById('modal-title').innerText = t('mEdit');
             document.getElementById('form-id').value = item.id;
             document.getElementById('form-title').value = item.title || '';
             document.getElementById('form-tag').value = item.tag || 'Hoạt Động Gần Đây';
             document.getElementById('form-summary').value = item.summary || '';
             document.getElementById('form-content').value = item.content || '';
+            document.getElementById('form-title-en').value = item.titleEn || '';
+            document.getElementById('form-summary-en').value = item.summaryEn || '';
+            document.getElementById('form-content-en').value = item.contentEn || '';
             document.getElementById('form-image-urls').value = (item.images || []).join('\n');
             renderPreviewImages();
         }
 
         function deletePost(category, id) {
-            if (confirm("Bạn có chắc chắn muốn xóa bài viết này không?")) {
+            if (confirm(t('cfDel'))) {
                 appData[category] = (appData[category] || []).filter(i => String(i.id) !== String(id));
                 saveData();
                 handleRouting();
             }
         }
 
+        // --- AUTH (trá hình) ---
         async function hashPIN(pin) {
             const encoder = new TextEncoder();
             const data = encoder.encode(pin);
@@ -951,7 +1210,7 @@
                 isAdmin = false;
                 updateAdminAuthBtnText();
                 handleRouting();
-                alert("Đã đăng xuất khỏi chế độ Admin!");
+                alert(t('alLogout'));
             } else {
                 document.getElementById('admin-pin-input').value = '';
                 openModal('admin-login-modal');
@@ -968,41 +1227,41 @@
                 closeModal('admin-login-modal');
                 updateAdminAuthBtnText();
                 handleRouting();
-                alert("Đăng nhập Admin thành công!");
+                // Đăng nhập đúng: không hiện thông báo để không lộ
             } else {
-                alert("Mã PIN không chính xác!");
+                document.getElementById('admin-pin-input').value = '';
+                alert(t('alPinBad'));
             }
         }
 
         function updateAdminAuthBtnText() {
             const btnText = document.getElementById('admin-auth-text');
-            const btnIcon = document.getElementById('admin-auth-icon');
-            if (btnText) btnText.innerText = isAdmin ? 'Đăng Xuất Admin' : 'Login';
-            if (btnIcon) btnIcon.className = isAdmin ? 'fa-solid fa-right-from-bracket text-white' : 'fa-solid fa-lock text-white';
+            if (btnText) btnText.innerText = isAdmin ? t('authOut') : t('authIn');
         }
 
         function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
         function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-        
+
+        // --- UPLOAD ẢNH ---
         async function uploadMultipleFiles(event) {
             const files = event.target.files;
             if (!files.length) return;
-        
+
             const statusEl = document.getElementById('blog-upload-status');
-            statusEl.className = "text-xs font-medium text-amber-400";
-            statusEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Đang tối ưu & nén ${files.length} ảnh...`;
-        
+            statusEl.className = "text-xs font-medium link-c";
+            statusEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> ${t('upProcessing', files.length)}`;
+
             for (let i = 0; i < files.length; i++) {
                 try {
                     const compressedBase64 = await compressImageFile(files[i], 800, 0.7);
                     currentUploadedImages.push(compressedBase64);
                 } catch (err) {
-                    console.error("Lỗi nén ảnh:", err);
+                    console.error("Image compress error:", err);
                 }
             }
-        
-            statusEl.className = "text-xs font-medium text-emerald-400";
-            statusEl.innerHTML = `<i class="fa-solid fa-circle-check"></i> Đã xử lý ảnh thành công!`;
+
+            statusEl.className = "text-xs font-medium text-emerald-700";
+            statusEl.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${t('upDone')}`;
             renderPreviewImages();
         }
 
@@ -1014,22 +1273,18 @@
                     const img = new Image();
                     img.src = e.target.result;
                     img.onload = () => {
-                        const canvas = document.createElement('canvas');
+                        const cv = document.createElement('canvas');
                         let width = img.width;
                         let height = img.height;
-        
                         if (width > maxWidth) {
                             height = Math.round((height * maxWidth) / width);
                             width = maxWidth;
                         }
-        
-                        canvas.width = width;
-                        canvas.height = height;
-        
-                        const ctx = canvas.getContext('2d'); 
-                        ctx.drawImage(img, 0, 0, width, height);
-        
-                        resolve(canvas.toDataURL('image/jpeg', quality));
+                        cv.width = width;
+                        cv.height = height;
+                        const c = cv.getContext('2d');
+                        c.drawImage(img, 0, 0, width, height);
+                        resolve(cv.toDataURL('image/jpeg', quality));
                     };
                     img.onerror = (err) => reject(err);
                 };
@@ -1037,19 +1292,17 @@
             });
         }
 
-        function updatePreviewFromText() {
-            renderPreviewImages();
-        }
+        function updatePreviewFromText() { renderPreviewImages(); }
 
         function renderPreviewImages() {
             const textUrls = document.getElementById('form-image-urls').value.split('\n').map(u => u.trim()).filter(u => u !== '');
             const allImgs = [...currentUploadedImages, ...textUrls];
-            
+
             const container = document.getElementById('gallery-preview-container');
             container.innerHTML = allImgs.map((img, idx) => `
-                <div class="relative group aspect-video rounded-xl overflow-hidden border border-slate-800 bg-slate-900">
+                <div class="relative group aspect-video rounded-xl overflow-hidden" style="border:1px solid var(--line);background:var(--card)">
                     <img src="${img}" class="w-full h-full object-cover" onerror="this.src='STEM_THTHDHSP_LOGO.png'">
-                    <button type="button" onclick="removeImage(${idx})" class="absolute top-1 right-1 bg-red-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] opacity-80 hover:opacity-100">✕</button>
+                    <button type="button" onclick="removeImage(${idx})" class="absolute top-1 right-1 rounded-full w-5 h-5 flex items-center justify-center text-[10px] opacity-90 hover:opacity-100" style="background:#A35139;color:#EEE9DF">✕</button>
                 </div>
             `).join('');
         }
@@ -1073,14 +1326,17 @@
             document.getElementById('blog-upload-status').innerHTML = '';
             document.getElementById('gallery-preview-container').innerHTML = '';
             document.getElementById('form-category').value = category;
-            document.getElementById('modal-title').innerText = "Thêm Bài Viết Mới";
+            document.getElementById('modal-title').innerText = t('mAdd');
             openModal('item-modal');
         }
 
+        // --- BANNER ---
         function openHeroModal() {
             const hero = appData.hero || defaultData.hero;
-            document.getElementById('hero-title').value = hero.title || '';
-            document.getElementById('hero-desc').value = hero.desc || '';
+            document.getElementById('hero-title').value = heroText(hero, 'title', true);
+            document.getElementById('hero-desc').value = heroText(hero, 'desc', true);
+            document.getElementById('hero-title-en').value = hero.titleEn || '';
+            document.getElementById('hero-desc-en').value = hero.descEn || '';
             document.getElementById('hero-image-urls').value = (hero.images || []).join('\n');
             openModal('hero-modal');
         }
@@ -1089,6 +1345,8 @@
             e.preventDefault();
             const title = document.getElementById('hero-title').value.trim();
             const desc = document.getElementById('hero-desc').value.trim();
+            const titleEn = document.getElementById('hero-title-en').value.trim();
+            const descEn = document.getElementById('hero-desc-en').value.trim();
             const rawUrls = document.getElementById('hero-image-urls').value.split('\n').map(u => u.trim()).filter(u => u !== '');
 
             appData.hero = {
@@ -1096,11 +1354,17 @@
                 desc,
                 images: rawUrls.length > 0 ? rawUrls : ["STEM_THTHDHSP_LOGO.png"]
             };
+            if (titleEn) appData.hero.titleEn = titleEn;
+            if (descEn) appData.hero.descEn = descEn;
 
             saveData();
             closeModal('hero-modal');
             handleRouting();
         }
+
+        // --- KHỞI TẠO GIAO DIỆN ---
+        applyTheme();
+        applyLang();
     </script>
 </body>
 </html>
