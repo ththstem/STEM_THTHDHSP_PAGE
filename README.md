@@ -41,6 +41,11 @@ This is the official website of the **STEM Club** at **Experimental High School 
 
 The whole site is a **single static `index.html` file** with no build step. Content is stored in **Firebase Realtime Database** and updates in real time for every visitor.
 
+| Role | Member |
+|---|---|
+| **Website Founder** | Lai Lý Thủy Tiên |
+| **Website Co-Founder** | Nguyễn Hà Phương |
+
 ## Features
 
 - **Bilingual interface (VI / EN)**: one-click language switch. Posts can carry an optional English version.
@@ -201,6 +206,11 @@ Light and dark themes are defined in the `[data-theme="light"]` and `[data-theme
 Đây là website chính thức của **CLB STEM** trường **Trung học Thực hành Đại học Sư phạm TP.HCM (Experimental High School HCMUE)**. Website giới thiệu các hoạt động, sản phẩm kỹ thuật và đội ngũ của CLB, đồng thời giúp người truy cập liên hệ trực tiếp với CLB.
 
 Toàn bộ website là **một tệp `index.html` tĩnh**, không cần bước build. Nội dung được lưu trên **Firebase Realtime Database** và cập nhật theo thời gian thực cho mọi người truy cập.
+
+| Vai trò | Thành viên |
+|---|---|
+| **Website Founder** | Lai Lý Thủy Tiên |
+| **Website Co-Founder** | Nguyễn Hà Phương |
 
 ## Tính năng
 
